@@ -42,3 +42,14 @@ AI tool: Claude Code (Claude Opus 5.5).
 - AI: ran `git init` (local only, nothing published, no commit yet) and added Python folders to `.gitignore`. Recorded the weather choice in `analysis/MODEL.md`. Advised on what to publish on GitHub.
 - Student: approved the first commit. Chose to use all months of the year (option 3), arguing that mild winter days look like days outside the heating season, and that more days may help the model learn patterns.
 - AI: excluded the course's starter files from git in `.gitignore` (they stay in the folder), recorded the months choice in `analysis/MODEL.md`, and made the first commit. Raised the question of a "heating season" yes/no in the model.
+- AI: suggested choosing between calendar options by comparing their score on a validation season (2024-25) inside the training data, without opening the locked test set.
+- Student: proposed more calendar detail: one parameter per week (52); or months plus a yes/no for public holidays and one for Sundays (less heavy traffic); and asked about 3-hour periods within the day (noting the data is daily). Concerned that whole months are too coarse at the edges of seasons (October, April).
+- AI: explained that many rows do not mean many independent weeks (all stations share the same weather in a given week); that 3-hour parameters don't fit daily data; and that the heating-season yes/no splits October and April exactly. Suggested putting a few candidate models into the validation-season comparison.
+- Student: agreed to the contest and added a fourth candidate of their own: seasons + heating season + Sunday/holiday (no months or weeks, a third of the parameters of months).
+- AI: wrote the four candidates (A–D) and the contest rule in `analysis/MODEL.md`. Chose meteorological seasons (December–February = winter, etc.) as the definition of seasons. Offered options for what counts as an "active restriction".
+- Student: chose one weight for any active restriction level as the main answer, plus one weight per region as an extra if the data allows.
+- AI: recorded this in `analysis/MODEL.md` and offered options for the weather variables.
+- Student: chose six weather variables (temperature, wind, rain, boundary layer height, humidity, pressure). Proposed adding public transport strike days (about one a month in Milan) as a traffic factor.
+- AI: recorded the weather variables in `analysis/MODEL.md`. Explained that strike days are unrelated to restriction days, so leaving them out does not bias *b*, and offered options for including them.
+- Student: chose to add a strike yes/no if an orderly record exists (noting there are far fewer transport companies than municipalities), with leaving strikes out as the fallback. Liked the separate "NO2 in Milan on strike days" question as an idea for later.
+- AI: recorded this in `analysis/MODEL.md`. The model plan is now complete.
