@@ -15,6 +15,7 @@ link), and its license. Your agent should add to this as you go.
 | Restriction bulletins per province, Emilia-Romagna (PDF, three a week, October to March) | Arpae Emilia-Romagna: https://www.arpae.it/it/temi-ambientali/aria/liberiamo-laria/bollettino-misure-emergenziali (archive per season) | To check |
 | PM10 alert levels per municipality, Veneto | ARPAV: https://www.arpa.veneto.it/notizie/in-primo-piano/pm10-il-bollettino-dei-livelli-di-allerta (no archive found yet) | To check |
 | Municipal boundaries, to link each station to its municipality | ISTAT, "Confini delle unità amministrative a fini statistici" (exact link to confirm before downloading) | To check |
+| Daily limit values and guidelines (EU today, EU from 2030, WHO 2021) used as calibration thresholds | EEA, benchmark analysis of Directive (EU) 2024/2881: https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2025/benchmark-analysis-against-the-standards-in-the-revised-directive-eu-2024-2881 | CC BY 4.0 (EEA) |
 | Transport strikes in Italy (since December 2017) | Ministero delle Infrastrutture e dei Trasporti, open data: https://dati.mit.gov.it/catalog/dataset/scioperi-dei-trasporti | CC BY 4.0 |
 
 ## Used

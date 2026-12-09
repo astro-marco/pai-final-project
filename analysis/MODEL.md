@@ -130,6 +130,27 @@ Decided by the student on 2026-12-09.
   (*b* for Piedmont, *b* for Emilia-Romagna, and so on), to see whether some
   regions' rules work better than others.
 
+### Where only some bans apply
+
+Decided by the student on 2026-12-09. When a restriction level is active,
+some bans cover a whole province or zone (heating, wood stoves, manure) while
+traffic bans cover only some municipalities (for example over 30,000 people
+in Lombardy; Piedmont's record has a "traffic limits" column per
+municipality).
+
+- **Main answer:** one *P*, equal to 1 when *at least one* ban is active in
+  the station's municipality. *b* is then the average effect of whatever
+  switches on there. The student's guesses refer to this *b*.
+- **Extra:** two separate yes/no terms, one for "heating, wood and manure
+  bans" and one for "traffic ban", each with its own weight. In towns with
+  both, the total effect is the sum of the two.
+- **Rule, fixed before looking at any pollution value:** the extra is done
+  only if the "heating bans without traffic ban" case is common enough: at
+  least 10 different stations and at least 10% of the station-days with an
+  active level. This is counted from the record of restrictions and the
+  stations' locations only. If the rule is not met, the extra is skipped and
+  the writeup says why.
+
 ## Weather variables
 
 Decided by the student on 2026-12-09 (option 2), one daily value each, from
@@ -232,21 +253,70 @@ same rows:
   2024-25; the higher score wins, and the winner is fitted again on all four
   training seasons.
 
+## How sure we are of *b*
+
+Decided by the student on 2026-12-09. Stations on the same day share the same
+air, and neighbouring days are alike, so a formula that treats every row as
+independent would make us overconfident. Instead we use a simulation: the
+bootstrap (course book, chapter 4.5), resampling whole blocks of days instead
+of single rows:
+
+1. Cut the training period (2021-07-01 to 2025-06-30) into **7-day windows
+   that can start on any day** (the student's idea): Monday 1 to Sunday 7,
+   Tuesday 2 to Monday 8, and so on. Each window keeps all stations and all
+   seven days together.
+2. Build a new data set of about the same length by picking windows at
+   random, with repeats allowed, and fit the model again to get a new *b*.
+3. Repeat this many times (about 1,000). The spread of the *b* values tells
+   us how sure we are. For example, the middle 80% of them gives a range that
+   we are about 80% sure contains the true effect.
+
+These ranges are what the student's guesses are compared with. Days at the
+very start and end of the period fall into fewer windows, so they are picked
+a little less often; with four years of data this matters very little.
+
+## The final test (on the locked test set, opened once)
+
+Decided by the student on 2026-12-09. For each of the three models:
+
+1. **Score on new data.** The mean score per row on the locked test set
+   (2025-26), next to the mean score per row on the training data. If they are
+   close, the model works on a winter it has never seen.
+2. **Comparison with a reference model** (the student's design): a simpler
+   model with only the station baseline *a(s)*, the past days (the version
+   that won the contest), daily temperature, daily rain (mm per day) and the
+   restriction *P*. No calendar, no wind, no boundary layer, no humidity, no
+   pressure. Both models are scored on the same test rows. The difference
+   shows how much the less obvious weather variables and the calendar add.
+   Rain may act two ways at once (it washes particles out, but more people
+   drive when it rains); the model only sees the net effect.
+3. **Calibration at the daily thresholds set by different bodies** (the
+   student's "extended option 2"). For each threshold, the model gives each
+   day a chance of going over it; days are grouped by that chance and
+   compared with how often the threshold was really passed. The calibration
+   number is the course's **average gap** (exact definition to be taken from
+   the course material).
+
+| Pollutant | Daily threshold | Set by |
+| --- | --- | --- |
+| PM10 | 50 µg/m³ | EU limit today (Directive 2008/50/EC, applied in Italy), also the level behind the regional traffic-light systems |
+| PM10 | 45 µg/m³ | EU limit from 2030 (Directive 2024/2881) and WHO 2021 guideline |
+| PM2.5 | 25 µg/m³ | EU limit from 2030 (no daily EU limit today) |
+| PM2.5 | 15 µg/m³ | WHO 2021 guideline |
+| NO₂ | 50 µg/m³ | EU limit from 2030 (no daily EU limit today) |
+| NO₂ | 25 µg/m³ | WHO 2021 guideline |
+
+Sources for the thresholds: EEA, "Benchmark analysis against the standards in
+the revised directive (EU) 2024/2881",
+https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2025/benchmark-analysis-against-the-standards-in-the-revised-directive-eu-2024-2881
+(checked on 2026-12-09).
+
 ## Still to decide (found in the review of 2026-12-09)
 
-1. **How sure we are of *b*.** The plan does not yet say how to measure the
-   uncertainty of *b*, which the guesses and the "How sure are you?" section
-   need. Stations on the same day share the same air, so a formula that
-   treats every row as independent would make us overconfident.
-2. **What we compute on the locked test set.** The plan does not yet say
-   which numbers the final test reports: the score, compared with what, and
-   a calibration check with the course's average gap (for example on the
-   chance of going over a daily limit).
-3. **What *P* means in small towns.** Some bans cover a whole province or
-   zone (wood stoves, manure), while traffic bans cover only some
-   municipalities (for example over 30,000 people in Lombardy; Piedmont's
-   record has a "traffic limits" column). Is *P* = 1 for a station in a town
-   where only some of the bans apply?
+1. ~~How sure we are of *b*~~: decided, see above.
+2. ~~What we compute on the locked test set~~: decided, see above.
+3. ~~What *P* means in small towns~~: decided, see "Where only some bans
+   apply" below.
 4. **Which past-days version the first round uses.** The calendar contest
    (first round) runs before the past-days contest (second round), so it
    needs a past-days version to start with.
