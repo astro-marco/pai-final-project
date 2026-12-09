@@ -24,10 +24,10 @@ each monitoring station *s* and each day *t*:
    - the day's **weather**: each weather variable has its own weight *w*;
    - the **calendar** (months, weeks or seasons, heating season, Sunday or
      public holiday): each has its own weight *g*; which ones is decided by
-     the first round of the contest below;
+     the contest below;
    - the **previous days' pollution** at the same station: each past day (or
      the mean of a past week) has its own weight *c*; how many is decided by
-     the second round of the contest below;
+     the same contest;
    - a **public transport strike** that day, with weight *h*, if a record of
      strikes exists;
    - the **restriction**: *P(s, t)* is 1 if a restriction is active that day
@@ -89,7 +89,7 @@ weather variables work if it sees their whole range. Restrictions only happen
 in the cold season, so *b* is learned from those months; the summer days help
 with the station baselines and the weather weights.
 
-## Calendar parameters: chosen by a contest
+## Calendar and past days: chosen by one contest
 
 Decided by the student on 2026-12-09. Pollution also depends on the calendar
 (heating, traffic, sunlight, farming). Four candidate models add different
@@ -107,14 +107,28 @@ calendar parameters to the story above; all four include a yes/no for
   (most of the Po Valley), no otherwise. Usually 15 October to 15 April; in
   2022-23 the energy-crisis decree (DM 383/2022) shortened it to 22 October
   2022 to 7 April 2023. It splits October and April at the right day.
+- **Holidays** (decided by the student on 2026-12-09): the national public
+  holidays, plus the patron saint's day of every municipality that has at
+  least one station, counted only for the stations in that municipality. So
+  the "Sunday or holiday" yes/no can differ between stations on the same
+  day, while its weight *g* is shared. There is no single official list, so
+  each date is taken from the municipality's official website, or else from
+  its Italian Wikipedia page, and the file of dates records the source of
+  each one. Dates that move every year (for example Asti, first Tuesday of
+  May) are worked out year by year.
 - **Seasons**: meteorological seasons (winter = December to February, spring
   = March to May, summer = June to August, autumn = September to November).
 
-**The contest.** Each candidate is fitted on the seasons 2021-22 to 2023-24,
-and scored on the 2024-25 season, which none of them has seen. The candidate
+**The contest.** Calendar and past days overlap (yesterday's pollution
+already says "it is winter"), so the best calendar may depend on which
+past-days version is in the model. Decided by the student on 2026-12-09: no
+order between the two; every calendar candidate is tried with every
+past-days version (below), which makes **8 combinations** (4 × 2). Each is
+fitted on the seasons 2021-22 to 2023-24 and scored on the 2024-25 season,
+which none of them has seen, all on exactly the same rows. The combination
 with the highest score wins and is fitted again on all four training seasons.
 The locked test set (2025-26) is not used for this. We keep the contest to
-these four, because with many candidates one can win by luck.
+these eight, because with many candidates one can win by luck.
 
 ## What counts as an active restriction
 
@@ -150,6 +164,27 @@ municipality).
   active level. This is counted from the record of restrictions and the
   stations' locations only. If the rule is not met, the extra is skipped and
   the writeup says why.
+
+### Which municipality each station is in
+
+Decided by the student on 2026-12-09, simplest way first:
+
+1. Use the municipality name already written in the station data (EEA or
+   regional agency), if it is there.
+2. Check each name against the official ISTAT list of municipalities, and
+   check a sample of stations by their coordinates against the ISTAT
+   municipal boundaries.
+3. Only if names are missing or the checks find mistakes, link every
+   station by its coordinates and the boundaries.
+
+### Is the restriction already in the pollution data?
+
+The student asked on 2026-12-09 to check, for Pordenone and for every other
+data source, whether the rows of pollution data already say if a restriction
+was active that day. This is checked from the column names and the
+documentation only, before any pollution value is looked at. If a source has
+such a column, it may replace or confirm the separate record of
+restrictions.
 
 ## Weather variables
 
@@ -233,25 +268,20 @@ people drive, so traffic and NO₂ may go up.
 - **Idea for later:** a small separate question, "how much does NO₂ rise in
   Milan on strike days?"
 
-## Past days: a second round of the contest
+## Past days: the two versions in the contest
 
 Decided by the student on 2026-12-09. Restrictions switch on after several
-polluted days, so the model sees more than yesterday. Two versions compete,
-each using the calendar candidate that won the first round:
+polluted days, so the model sees more than yesterday. Two versions take part
+in the contest above, each paired with all four calendar candidates:
 
 | Version | Past pollution in the model | How many weights |
 | --- | --- | --- |
 | Four days | each of the last 4 days, one by one | 4 |
 | Seven days + week before (the student's idea) | each of the last 7 days, one by one, plus the mean of the 7 days before those | 8 |
 
-Rules, the same for both, so that the two scores are compared on exactly the
-same rows:
-
-- a row is used only if its station has all of the last 7 days, and at least
-  4 of the 7 days before those;
-- both versions are fitted on the seasons 2021-22 to 2023-24 and scored on
-  2024-25; the higher score wins, and the winner is fitted again on all four
-  training seasons.
+Rule, the same for all 8 combinations, so that their scores are compared on
+exactly the same rows: a row is used only if its station has all of the last
+7 days, and at least 4 of the 7 days before those.
 
 ## How sure we are of *b*
 
@@ -316,16 +346,16 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
 1. ~~How sure we are of *b*~~: decided, see above.
 2. ~~What we compute on the locked test set~~: decided, see above.
 3. ~~What *P* means in small towns~~: decided, see "Where only some bans
-   apply" below.
-4. **Which past-days version the first round uses.** The calendar contest
-   (first round) runs before the past-days contest (second round), so it
-   needs a past-days version to start with.
-5. **Which holidays count.** National public holidays only, or also each
-   town's patron saint's day (for example 7 December in Milan, 24 June in
-   Turin)?
-6. **Linking stations to municipalities.** To know *P* for a station we need
-   the municipality it stands in, from its coordinates and the official
-   municipal boundaries (ISTAT), which is one more data source.
+   apply" above.
+4. ~~Which past-days version the first round uses~~: decided, the two
+   rounds became one contest of 8 combinations (see above).
+5. ~~Which holidays count~~: decided, see "Holidays" above.
+6. ~~Linking stations to municipalities~~: decided, see "Which
+   municipality each station is in" below.
+7. **Heating season by climate zone.** The student noted on 2026-12-09 that
+   the legal heating period depends on the climate zone of each
+   municipality, not only on zone E. Still to decide how the heating-season
+   yes/no handles this.
 
 Ideas for later, not decided:
 
