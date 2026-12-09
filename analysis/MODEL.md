@@ -103,10 +103,23 @@ calendar parameters to the story above; all four include a yes/no for
 | C | weeks of the year + Sunday/holiday | 52 + 1 |
 | D | seasons + heating season + Sunday/holiday | 4 + 1 + 1 |
 
-- **Heating season**: yes during the legal heating period for climate zone E
-  (most of the Po Valley), no otherwise. Usually 15 October to 15 April; in
-  2022-23 the energy-crisis decree (DM 383/2022) shortened it to 22 October
-  2022 to 7 April 2023. It splits October and April at the right day.
+- **Heating season** (by climate zone, decided by the student on
+  2026-12-09): yes during the legal heating period of the climate zone of
+  the station's municipality (DPR 74/2013, article 4), no otherwise. Zone E,
+  most of the Po Valley, is usually 15 October to 15 April; zone D is
+  shorter; in 2022-23 the energy-crisis decree (DM 383/2022) shortened the
+  periods. The exact dates of each zone and year are checked on the official
+  texts before use. Zone F (mountains) has no legal period: there the yes/no
+  is always yes, so it adds nothing and temperature does the work. It splits
+  October and April at the right day.
+- **Mayors' ordinances** that extend or bring forward heating (DPR 74/2013,
+  article 5) are not in the model. A search on 2026-12-09 found no central
+  record: each municipality publishes its own, often only for a few weeks.
+  The law gives no temperature threshold for them, so their days cannot be
+  worked out from the weather either. This is an approximation, stated in
+  the writeup. It touches only a few mild days at the edges of the season,
+  and the daily temperature in the model already captures the extra
+  heating on cold days.
 - **Holidays** (decided by the student on 2026-12-09): the national public
   holidays, plus the patron saint's day of every municipality that has at
   least one station, counted only for the stations in that municipality. So
@@ -352,10 +365,7 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
 5. ~~Which holidays count~~: decided, see "Holidays" above.
 6. ~~Linking stations to municipalities~~: decided, see "Which
    municipality each station is in" below.
-7. **Heating season by climate zone.** The student noted on 2026-12-09 that
-   the legal heating period depends on the climate zone of each
-   municipality, not only on zone E. Still to decide how the heating-season
-   yes/no handles this.
+7. ~~Heating season by climate zone~~: decided, see "Heating season" above.
 
 Ideas for later, not decided:
 
