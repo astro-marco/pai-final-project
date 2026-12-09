@@ -1,0 +1,25 @@
+node_modules
+dist
+.DS_Store
+__pycache__/
+.venv/
+
+# Course starter files: written by the course, not by the student, and with no
+# license we know of. They stay in this folder (and the AI agent still reads
+# AGENTS.md), but they are not committed, so they won't end up on GitHub.
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+QWEN.md
+PROMPT.md
+AI-POLICY.md
+README.md
+tools/
+app/
+dev/
+index.html
+package.json
+vite.config.js
+thumbnail/thumbnail-template.*
+video/VIDEO-SCRIPT.md
+writeup/WRITEUP-TEMPLATE.md

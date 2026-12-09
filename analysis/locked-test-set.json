@@ -1,0 +1,15 @@
+{
+  "note": "Locked test set rule, decided by the student on 2026-12-09 before downloading or looking at any data. Every analysis script must read this file. Rows dated inside 'locked_test' are not loaded, plotted or summarised until the final test, which is run once.",
+  "train": {
+    "from": "2021-07-01",
+    "to": "2025-06-30",
+    "seasons": ["2021-22", "2022-23", "2023-24", "2024-25"]
+  },
+  "locked_test": {
+    "from": "2025-07-01",
+    "to": "2026-06-30",
+    "seasons": ["2025-26"]
+  },
+  "not_used": "Days before 2021-07-01 (Piedmont's history of restrictions starts on 2021-03-01, so the 2020-21 season is incomplete) and days after 2026-06-30 (the 2026-27 season is still going on).",
+  "opened": false
+}
