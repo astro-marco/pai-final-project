@@ -45,7 +45,7 @@ y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·s
 | --- | --- |
 | *a(s)*, one per station | The station's baseline |
 | *w*, one per weather variable (8) | How much that variable raises or lowers pollution |
-| *g*, one per calendar term (6 to 53, by contest) | How much that part of the calendar raises or lowers pollution |
+| *g*, one per calendar term (5 to 52, by contest) | How much that part of the calendar raises or lowers pollution |
 | *c*, one per past day or past week (4 or 8, by contest) | How much of the previous days' pollution carries over to today |
 | *h* (if strike data exists) | How much a public transport strike changes pollution |
 | *b* | **The effect of the restriction.** As a percentage: (10^b − 1) × 100 |
@@ -76,7 +76,9 @@ what the guesses are checked against.
 
 Decided by the student on 2026-12-09: the main source is a weather
 reanalysis (ERA5 from Copernicus, a reconstruction of past weather on a grid
-of about 25 km, through Open-Meteo), taken at each station's location. As a check, for the
+of about 25 km, through Open-Meteo), taken at each station's location.
+Open-Meteo's default mixes several weather models, so we ask for ERA5 alone
+(found in the audit of 2026-12-09). As a check, for the
 stations that also measure weather on site, we estimate *b* again with the
 on-site weather. If the two estimates are close, the reanalysis is good
 enough.
@@ -98,10 +100,10 @@ calendar parameters to the story above; all four include a yes/no for
 
 | Candidate | Calendar parameters | How many |
 | --- | --- | --- |
-| A | months + Sunday/holiday | 12 + 1 |
-| B | months + heating season + Sunday/holiday | 12 + 1 + 1 |
-| C | weeks of the year + Sunday/holiday | 52 + 1 |
-| D | seasons + heating season + Sunday/holiday | 4 + 1 + 1 |
+| A | months + Sunday/holiday | 11 + 1 |
+| B | months + heating season + Sunday/holiday | 11 + 1 + 1 |
+| C | weeks of the year + Sunday/holiday | 51 + 1 |
+| D | seasons + heating season + Sunday/holiday | 3 + 1 + 1 |
 
 - **Heating season** (by climate zone, decided by the student on
   2026-12-09): yes during the legal heating period of the climate zone of
@@ -129,6 +131,13 @@ calendar parameters to the story above; all four include a yes/no for
   its Italian Wikipedia page, and the file of dates records the source of
   each one. Dates that move every year (for example Asti, first Tuesday of
   May) are worked out year by year.
+- **One month, week or season is the reference** and has no weight of its
+  own (found in the audit of 2026-12-09): every station already has its own
+  baseline *a(s)*, so a weight for all twelve months would say the same thing
+  twice. The other weights say how much higher or lower each month is than
+  the reference one.
+- **Weeks of the year**: week 1 is 1 to 7 January, week 2 is 8 to 14
+  January, and so on; the last one or two days of the year join week 52.
 - **Seasons**: meteorological seasons (winter = December to February, spring
   = March to May, summer = June to August, autumn = September to November).
 
@@ -174,7 +183,7 @@ municipality).
 - **Rule, fixed before looking at any pollution value:** the extra is done
   only if the "heating bans without traffic ban" case is common enough: at
   least 10 different stations and at least 10% of the station-days with an
-  active level. This is counted from the record of restrictions and the
+  active level, counted on the training seasons only. This is counted from the record of restrictions and the
   stations' locations only. If the rule is not met, the extra is skipped and
   the writeup says why.
 
@@ -217,16 +226,33 @@ ERA5 at each station's location:
 
 Wind direction is added as two numbers, "how much wind blows from the east"
 and "how much from the north", because an average of compass angles does not
-work (the average of 350° and 10° is not 180°).
+work (the average of 350° and 10° is not 180°). Open-Meteo gives hourly wind
+speed and direction, so we compute the two parts for each hour and then take
+the daily mean.
 
 Some of these move together (high pressure often comes with a low boundary
 layer), so the model can't cleanly split the credit between them. This does
 not spoil *b*, but the writeup should not read meaning into each weather
 weight on its own.
 
-Still to check when downloading: whether Open-Meteo provides the past
-boundary layer height; if not, it comes straight from Copernicus (free
-account, to be created by the student).
+Still to check when downloading (several found in the audit of
+2026-12-09):
+
+- whether Open-Meteo provides the past boundary layer height; if not, it
+  comes straight from Copernicus (free account, to be created by the
+  student);
+- whether air pressure is the sea-level or the surface value (the same one
+  is used everywhere);
+- which time zone each source uses for its hours (the EEA, Open-Meteo,
+  the regional records), so that "a day" means the same in all of them;
+- whether the verified EEA data (E1a) for Italy up to mid-2025 is already
+  published;
+- how often Emilia-Romagna's bulletins came out, and how much manual work it
+  is to turn them, province by province, into a day-by-day record;
+- the licenses still marked "To check" in `SOURCES.md`;
+- that every municipality has a climate zone, including towns created by
+  mergers after 1993 (municipalities are taken from ISTAT's list at one
+  fixed date).
 
 ## Area
 
@@ -262,6 +288,16 @@ rules apply to training data and to the locked test set.
 - Negative values are dropped.
 - A daily mean made from hourly values (as for NO₂) counts only if at least
   18 of the 24 hours are present (the European 75% rule).
+- If a station has several sampling points for the same pollutant, we keep
+  the one with the most valid days in the training seasons, so that one row
+  is still one station on one day (added after the audit of 2026-12-09).
+- A station with no valid days in the training seasons has no baseline
+  *a(s)*, so it is left out of the test too.
+- A season runs from 1 July to 30 June. Rows whose past days would fall
+  before 2021-07-01 are dropped (the first two weeks of July 2021, with no
+  restrictions). In July 2025, test rows use June 2025 values as past days:
+  that is fine, because they are known inputs, not the values being
+  predicted.
 
 The 2026 part of the locked test set is unverified data, so it may still hold
 a few wrong values. If the model does well on it, its real performance is
@@ -364,8 +400,44 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
    rounds became one contest of 8 combinations (see above).
 5. ~~Which holidays count~~: decided, see "Holidays" above.
 6. ~~Linking stations to municipalities~~: decided, see "Which
-   municipality each station is in" below.
+   municipality each station is in" above.
 7. ~~Heating season by climate zone~~: decided, see "Heating season" above.
+
+## Limits to state in the writeup (found in the audit of 2026-12-09)
+
+- **Restrictions follow forecasts.** Restrictions switch on when pollution is
+  *expected* to stay high, using forecasts and the zone's reference
+  stations, not only this station's past days. The model cannot see that
+  expectation, so *b* may come out closer to zero than the true effect.
+- **Neighbours.** A town without restrictions may breathe cleaner air thanks
+  to its neighbours' restrictions, which also pushes *b* towards zero.
+- **The contest is not repeated inside the bootstrap**, so the ranges for
+  *b* are slightly too narrow.
+- **Scores** are compared only within one pollutant and on the same rows.
+
+## Still to decide (found in the audit of 2026-12-09)
+
+1. **Past PM10 in the PM2.5 and NO₂ models.** Restrictions switch on from
+   PM10, but those two models only see their own pollutant's past days.
+2. **Values of zero or below the detection limit**, whose logarithm cannot
+   be taken.
+3. **A trend across the years** (newer, cleaner cars), which the model does
+   not have.
+4. **Length of the bootstrap windows**: smog episodes can last about 20
+   days, longer than 7.
+5. **One σ for all months, or one per season.**
+6. **Calibration**: all days or only October to March, how many groups, and
+   the formula (chance of passing a threshold *T* = 1 − Normal cumulative
+   chance of (log₁₀ *T* − expected value) / σ).
+7. **How the guesses are judged** against the bootstrap ranges.
+8. **Days when only part of a ban applies** (for example traffic bans that
+   do not apply at weekends).
+9. **Which time zone defines "a day"** for all sources.
+10. **What fits in two pages**: the audit suggests keeping the three *b* with
+    their ranges, one figure, the test score against the reference model and
+    calibration at one threshold, and moving the extras to one line each.
+11. **Meteorological seasons** in candidate D were suggested by the AI: the
+    student should confirm them.
 
 Ideas for later, not decided:
 
@@ -373,6 +445,3 @@ Ideas for later, not decided:
   active (for example one weight for its first days and one for later days).
 - Comparing traffic, background and industrial stations (the EEA labels each
   station's type): a traffic ban should show more at traffic stations.
-- To discuss when we read the results: because the model uses past days'
-  pollution, *b* is the effect on a single day. If a restriction lasts several
-  days, the effect builds up and ends up larger than *b*.

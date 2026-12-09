@@ -23,3 +23,7 @@ vite.config.js
 thumbnail/thumbnail-template.*
 video/VIDEO-SCRIPT.md
 writeup/WRITEUP-TEMPLATE.md
+
+# Downloaded data: it stays on this computer and is not published,
+# because each source has its own license.
+data/

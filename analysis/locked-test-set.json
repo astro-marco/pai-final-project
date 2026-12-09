@@ -3,12 +3,27 @@
   "train": {
     "from": "2021-07-01",
     "to": "2025-06-30",
-    "seasons": ["2021-22", "2022-23", "2023-24", "2024-25"]
+    "seasons": [
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ]
+  },
+  "validation": {
+    "from": "2024-07-01",
+    "to": "2025-06-30",
+    "seasons": [
+      "2024-25"
+    ],
+    "note": "Part of 'train'. Used only to score the contest between the 8 combinations, which are fitted on 2021-22 to 2023-24. After the contest, the winner is fitted again on all of 'train'."
   },
   "locked_test": {
     "from": "2025-07-01",
     "to": "2026-06-30",
-    "seasons": ["2025-26"]
+    "seasons": [
+      "2025-26"
+    ]
   },
   "not_used": "Days before 2021-07-01 (Piedmont's history of restrictions starts on 2021-03-01, so the 2020-21 season is incomplete) and days after 2026-06-30 (the 2026-27 season is still going on).",
   "opened": false
