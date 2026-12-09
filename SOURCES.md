@@ -7,11 +7,14 @@ link), and its license. Your agent should add to this as you go.
 
 | Data | Where it comes from | License |
 | --- | --- | --- |
-| Daily PM10 and NO₂ at each monitoring station | European Environment Agency (EEA), Air Quality Download Service: https://eeadmz1-downloads-api-appservice.azurewebsites.net/swagger/index.html (verified "E1a" data up to 2025; unverified "E2a" data for 2026) | CC BY 4.0, credit the EEA: https://www.eea.europa.eu/en/legal-notice |
-| Weather (ERA5 reanalysis, about 25 km grid, hourly) | Open-Meteo Historical Weather API: https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0, "Weather data by Open-Meteo.com": https://open-meteo.com/en/licence |
+| Daily PM10, PM2.5 and NO₂ at each monitoring station, with station type and coordinates | European Environment Agency (EEA), Air Quality Download Service: https://eeadmz1-downloads-api-appservice.azurewebsites.net/swagger/index.html (verified "E1a" data up to 2025; unverified "E2a" data for 2026) | CC BY 4.0, credit the EEA: https://www.eea.europa.eu/en/legal-notice |
+| Weather (ERA5 reanalysis, about 25 km grid, hourly) | Open-Meteo Historical Weather API: https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0, "Weather data by Open-Meteo.com": https://open-meteo.com/en/licence. The underlying ERA5 data also needs credit to the Copernicus Climate Change Service (C3S) |
 | Anti-smog traffic-light levels per municipality and day, Piedmont (tab "Storico dei livelli": date range and CSV export; about 1.1 million rows) | Arpa Piemonte: https://www.arpa.piemonte.it/rischi_naturali/snippets_arpa/livelli_semaforo/ (found by the student) | Not stated on the page; to check in Arpa Piemonte's legal notes |
 | Measured air quality (and possibly on-site weather) at Piedmont's stations, for the check | Regione Piemonte, "Accesso ai dati misurati": https://aria.ambiente.piemonte.it/qualita-aria/dati (at most 365 days per request) | To check (the older AriaWEB service was listed as CC BY 4.0 on dati.piemonte.it) |
-| RespiriAmo emergency measures, 14 municipalities around Pordenone | Comune di Pordenone: https://www.comune.pordenone.it/it/argomenti/aria/respiriamo (no day-by-day archive found) | To check |
+| RespiriAmo emergency measures, 14 municipalities around Pordenone | Comune di Pordenone: https://www.comune.pordenone.it/it/argomenti/aria/respiriamo (the archive of activation and revocation notices exists under /respiriamo/avvisi/archivio/ but asked for a login on 2026-12-09) | To check |
+| Restriction bulletins per province, Emilia-Romagna (PDF, three a week, October to March) | Arpae Emilia-Romagna: https://www.arpae.it/it/temi-ambientali/aria/liberiamo-laria/bollettino-misure-emergenziali (archive per season) | To check |
+| PM10 alert levels per municipality, Veneto | ARPAV: https://www.arpa.veneto.it/notizie/in-primo-piano/pm10-il-bollettino-dei-livelli-di-allerta (no archive found yet) | To check |
+| Municipal boundaries, to link each station to its municipality | ISTAT, "Confini delle unità amministrative a fini statistici" (exact link to confirm before downloading) | To check |
 | Transport strikes in Italy (since December 2017) | Ministero delle Infrastrutture e dei Trasporti, open data: https://dati.mit.gov.it/catalog/dataset/scioperi-dei-trasporti | CC BY 4.0 |
 
 ## Used

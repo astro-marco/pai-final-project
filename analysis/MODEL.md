@@ -6,38 +6,48 @@ downloading any data.
 
 ## The question
 
-On days with anti-smog restrictions, is the daily mean of PM10 and of NO₂
-lower than the weather and the previous day's pollution predict? By how much,
-as a percentage?
+On days with anti-smog restrictions, is the daily mean of PM10, PM2.5 and NO₂
+lower than the weather, the calendar and the previous days' pollution
+predict? By how much, as a percentage?
 
 ## The story
 
 There are three separate models with the same story: one for PM10, one for
 PM2.5 (added by the student on 2026-12-09: the finest particles, the most
-harmful to health and the main product of burning wood) and one for NO₂. For each monitoring station *s* and each day *t*:
+harmful to health and the main product of burning wood) and one for NO₂. For
+each monitoring station *s* and each day *t*:
 
 1. Take the pollutant's daily mean and its base-10 logarithm: *y(s, t)*. This
    turns every effect into a percentage.
-2. The expected value of *y(s, t)* is the sum of four parts:
+2. The expected value of *y(s, t)* is the sum of these parts:
    - the station's **baseline**, *a(s)*: how polluted it usually is;
    - the day's **weather**: each weather variable has its own weight *w*;
-   - **yesterday's pollution**, *y(s, t−1)*, with weight *c*;
+   - the **calendar** (months, weeks or seasons, heating season, Sunday or
+     public holiday): each has its own weight *g*; which ones is decided by
+     the first round of the contest below;
+   - the **previous days' pollution** at the same station: each past day (or
+     the mean of a past week) has its own weight *c*; how many is decided by
+     the second round of the contest below;
+   - a **public transport strike** that day, with weight *h*, if a record of
+     strikes exists;
    - the **restriction**: *P(s, t)* is 1 if a restriction is active that day
-     in the station's municipality, and 0 otherwise. Its weight is *b*.
+     for the station's municipality, and 0 otherwise. Its weight is *b*.
 3. The actual value is the expected value plus random noise that follows a
    Normal with mean 0 and standard deviation *σ*.
 
 In one line:
 
-y(s, t) ~ Normal( a(s) + Σ w·weather(s, t) + c·y(s, t−1) + b·P(s, t) ,  σ )
+y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·strike + b·P(s, t) ,  σ )
 
 ## The parameters, in words
 
 | Parameter | What it means |
 | --- | --- |
 | *a(s)*, one per station | The station's baseline |
-| *w*, one per weather variable | How much that variable raises or lowers pollution |
-| *c* | How much of yesterday's pollution carries over to today |
+| *w*, one per weather variable (8) | How much that variable raises or lowers pollution |
+| *g*, one per calendar term (6 to 53, by contest) | How much that part of the calendar raises or lowers pollution |
+| *c*, one per past day or past week (4 or 8, by contest) | How much of the previous days' pollution carries over to today |
+| *h* (if strike data exists) | How much a public transport strike changes pollution |
 | *b* | **The effect of the restriction.** As a percentage: (10^b − 1) × 100 |
 | *σ* | How much days vary even when everything else is the same |
 
@@ -66,7 +76,7 @@ what the guesses are checked against.
 
 Decided by the student on 2026-12-09: the main source is a weather
 reanalysis (ERA5 from Copernicus, a reconstruction of past weather on a grid
-of about 10–25 km), taken at each station's location. As a check, for the
+of about 25 km, through Open-Meteo), taken at each station's location. As a check, for the
 stations that also measure weather on site, we estimate *b* again with the
 on-site weather. If the two estimates are close, the reanalysis is good
 enough.
@@ -93,9 +103,10 @@ calendar parameters to the story above; all four include a yes/no for
 | C | weeks of the year + Sunday/holiday | 52 + 1 |
 | D | seasons + heating season + Sunday/holiday | 4 + 1 + 1 |
 
-- **Heating season**: yes from 15 October to 15 April (the legal heating
-  period for most of the Po Valley), no otherwise. It splits October and April
-  at the right day.
+- **Heating season**: yes during the legal heating period for climate zone E
+  (most of the Po Valley), no otherwise. Usually 15 October to 15 April; in
+  2022-23 the energy-crisis decree (DM 383/2022) shortened it to 22 October
+  2022 to 7 April 2023. It splits October and April at the right day.
 - **Seasons**: meteorological seasons (winter = December to February, spring
   = March to May, summer = June to August, autumn = September to November).
 
@@ -163,6 +174,14 @@ of *P*: the calendar parameters and the station baseline absorb them. The Adige
 valley is left out: it is not part of the Po basin and has no regional
 traffic-light system.
 
+The four regions are the goal. A region (or province) enters the analysis
+only if we find a day-by-day record of its restrictions; any area left out is
+named in the writeup, with the reason. So far: Piedmont has a full record
+(Arpa Piemonte CSV), Emilia-Romagna has PDF bulletins per season, and no
+archive has been found yet for Lombardy or Veneto. Monitoring stations in
+zones that the restriction system does not cover (for example mountain zones
+in Piedmont) are left out, as decided.
+
 ## Data cleaning rules
 
 Decided by the student on 2026-12-09, before downloading any data. The same
@@ -213,11 +232,37 @@ same rows:
   2024-25; the higher score wins, and the winner is fitted again on all four
   training seasons.
 
-## Still to decide
+## Still to decide (found in the review of 2026-12-09)
 
-- Possible extra: whether the effect of a restriction changes with how many
-  days it has been active (for example one weight for its first days and one
-  for later days).
+1. **How sure we are of *b*.** The plan does not yet say how to measure the
+   uncertainty of *b*, which the guesses and the "How sure are you?" section
+   need. Stations on the same day share the same air, so a formula that
+   treats every row as independent would make us overconfident.
+2. **What we compute on the locked test set.** The plan does not yet say
+   which numbers the final test reports: the score, compared with what, and
+   a calibration check with the course's average gap (for example on the
+   chance of going over a daily limit).
+3. **What *P* means in small towns.** Some bans cover a whole province or
+   zone (wood stoves, manure), while traffic bans cover only some
+   municipalities (for example over 30,000 people in Lombardy; Piedmont's
+   record has a "traffic limits" column). Is *P* = 1 for a station in a town
+   where only some of the bans apply?
+4. **Which past-days version the first round uses.** The calendar contest
+   (first round) runs before the past-days contest (second round), so it
+   needs a past-days version to start with.
+5. **Which holidays count.** National public holidays only, or also each
+   town's patron saint's day (for example 7 December in Milan, 24 June in
+   Turin)?
+6. **Linking stations to municipalities.** To know *P* for a station we need
+   the municipality it stands in, from its coordinates and the official
+   municipal boundaries (ISTAT), which is one more data source.
+
+Ideas for later, not decided:
+
+- Whether the effect of a restriction changes with how many days it has been
+  active (for example one weight for its first days and one for later days).
+- Comparing traffic, background and industrial stations (the EEA labels each
+  station's type): a traffic ban should show more at traffic stations.
 - To discuss when we read the results: because the model uses past days'
   pollution, *b* is the effect on a single day. If a restriction lasts several
   days, the effect builds up and ends up larger than *b*.
