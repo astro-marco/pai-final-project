@@ -25,6 +25,6 @@
       "2025-26"
     ]
   },
-  "not_used": "Days before 2021-07-01 (Piedmont's history of restrictions starts on 2021-03-01, so the 2020-21 season is incomplete) and days after 2026-06-30 (the 2026-27 season is still going on).",
+  "not_used": "Days before 2021-07-01 (Piedmont's history of restrictions starts on 2021-03-01, so the 2020-21 season is incomplete) and days after 2026-06-30 (the 2026-27 season is still going on). The 14 days before the start of 'train' may be loaded only as past-days inputs for the first rows, never as rows.",
   "opened": false
 }

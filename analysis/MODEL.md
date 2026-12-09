@@ -27,9 +27,21 @@ each monitoring station *s* and each day *t*:
      the contest below;
    - the **previous days' pollution** at the same station: each past day (or
      the mean of a past week) has its own weight *c*; how many is decided by
-     the same contest;
+     the same contest. The PM2.5 and NO₂ models also get the previous days'
+     **PM10** at the same station, in the same version, because PM10 is what
+     switches restrictions on (decided by the student on 2026-12-09);
    - a **public transport strike** that day, with weight *h*, if a record of
      strikes exists;
+   - a **trend across the years**: one weight for how much pollution changes
+     in one year, in %, everything else equal (newer cars, boilers and
+     industry; it cannot tell these causes apart). Decided by the student on
+     2026-12-09;
+   - an **extraordinary period**: a yes/no that is "yes" on days when
+     national extraordinary measures changed how people move and work. In
+     our data this is the COVID-19 state of emergency, which ended on
+     31 March 2022. The student defined it as "extraordinary measures", not
+     only COVID. It is an approximation: habits such as working from home
+     faded out slowly after that date;
    - the **restriction**: *P(s, t)* is 1 if a restriction is active that day
      for the station's municipality, and 0 otherwise. Its weight is *b*.
 3. The actual value is the expected value plus random noise that follows a
@@ -37,7 +49,7 @@ each monitoring station *s* and each day *t*:
 
 In one line:
 
-y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·strike + b·P(s, t) ,  σ )
+y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·strike + k·years + e·extraordinary + b·P(s, t) ,  σ )
 
 ## The parameters, in words
 
@@ -46,8 +58,10 @@ y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·s
 | *a(s)*, one per station | The station's baseline |
 | *w*, one per weather variable (8) | How much that variable raises or lowers pollution |
 | *g*, one per calendar term (5 to 52, by contest) | How much that part of the calendar raises or lowers pollution |
-| *c*, one per past day or past week (4 or 8, by contest) | How much of the previous days' pollution carries over to today |
+| *c*, one per past day or past week (4 or 8, by contest; twice as many in the PM2.5 and NO₂ models, which also see past PM10) | How much of the previous days' pollution carries over to today |
 | *h* (if strike data exists) | How much a public transport strike changes pollution |
+| *k* | The trend: how much pollution changes in one year |
+| *e* | How different the extraordinary period (COVID-19 state of emergency) was |
 | *b* | **The effect of the restriction.** As a percentage: (10^b − 1) × 100 |
 | *σ* | How much days vary even when everything else is the same |
 
@@ -271,11 +285,42 @@ traffic-light system.
 
 The four regions are the goal. A region (or province) enters the analysis
 only if we find a day-by-day record of its restrictions; any area left out is
-named in the writeup, with the reason. So far: Piedmont has a full record
-(Arpa Piemonte CSV), Emilia-Romagna has PDF bulletins per season, and no
-archive has been found yet for Lombardy or Veneto. Monitoring stations in
+named in the writeup, with the reason. So far (search of 2026-12-09):
+Piedmont has a full record per municipality from 1 March 2021 (Arpa Piemonte
+CSV; the earlier semaforo had different rules and no record was found);
+Emilia-Romagna has an official archive of PDF bulletins per province from
+the 2020-21 season; Veneto shows alert levels per area only for the current
+season; Lombardy publishes its rules but no record of activations. No
+pollution dataset was found that marks restriction days. Monitoring stations in
 zones that the restriction system does not cover (for example mountain zones
 in Piedmont) are left out, as decided.
+
+### Area used (decided by the student on 2026-12-09, after the search)
+
+- **Main answer: Piedmont and Emilia-Romagna**, the two regions with an
+  official day-by-day record. Lombardy, Veneto and Pordenone are named in the
+  writeup as left out, with the reason. Data start on 1 July 2021 (the
+  student's "earlier start" option was dropped: no earlier record follows the
+  current rules, and 2020-21 is a COVID winter).
+- **Extra: Lombardy with a rebuilt record.** Lombardy publishes its rules
+  (checks on Monday and Thursday, level 1 and level 2 after a number of
+  days over 50 µg/m³ of PM10, per province), so its levels can be rebuilt
+  by applying those rules to the measured PM10, with the version of the
+  rules in force in each season (sources disagree between 4/10 and 2/7 days,
+  so the official resolutions must be found first). The association
+  Cittadini per l'aria did something similar for 2018-2024, without
+  publishing data. The rebuilt record is a fixed rule applied to the data,
+  not a probability model, and it does not predict the future: it repeats
+  a past decision. Test (decided by the student on 2026-12-09): the same
+  method is applied to Piedmont and to Emilia-Romagna, where the true record
+  is known, and the writeup reports, next to the Lombardy *b*, how many true
+  restriction days it finds, how many it adds that were not there (false
+  positives) and how many it misses (false negatives). Accuracy alone is not
+  used, because most days have no restriction. There is no pass mark: the
+  extra is always run and the reader judges. Caveats:
+  since 2021 Piedmont decides on forecasts, so the test is harder there than
+  in Lombardy; and a rebuilt *P* is only an estimate of the true one, so
+  this *b* is reported apart from the main answer.
 
 ## Data cleaning rules
 
@@ -286,6 +331,14 @@ rules apply to training data and to the locked test set.
   no valid daily value that day; other stations are not affected.
 - Values flagged as not valid by the EEA are dropped.
 - Negative values are dropped.
+- Values below 1 µg/m³, including 0, are set to 1 µg/m³, because the
+  logarithm of 0 does not exist and instruments cannot measure well below
+  about 1–2 µg/m³ (decided by the student on 2026-12-09). **Check, fixed
+  now:** the final model is fitted a second time with 0.37 µg/m³ instead.
+  That is *L*/e for a detection limit *L* = 1: if the true value is equally
+  likely anywhere between 0 and *L*, the mean of its logarithm is log₁₀(*L*/e).
+  Both values of *b* are reported, whatever they are; the main answer uses 1.
+  We also report how many rows the floor touched.
 - A daily mean made from hourly values (as for NO₂) counts only if at least
   18 of the 24 hours are present (the European 75% rule).
 - If a station has several sampling points for the same pollutant, we keep
@@ -293,11 +346,12 @@ rules apply to training data and to the locked test set.
   is still one station on one day (added after the audit of 2026-12-09).
 - A station with no valid days in the training seasons has no baseline
   *a(s)*, so it is left out of the test too.
-- A season runs from 1 July to 30 June. Rows whose past days would fall
-  before 2021-07-01 are dropped (the first two weeks of July 2021, with no
-  restrictions). In July 2025, test rows use June 2025 values as past days:
-  that is fine, because they are known inputs, not the values being
-  predicted.
+- A season runs from 1 July to 30 June. The first rows of the period use
+  the 14 days before its start only as past days (the student asked on
+  2026-12-09 to keep the first two weeks of July 2021); those earlier days
+  are never rows themselves. In the same way, test rows in July 2025 use June
+  2025 values as past days: that is fine, because they are known inputs, not
+  the values being predicted.
 
 The 2026 part of the locked test set is unverified data, so it may still hold
 a few wrong values. If the model does well on it, its real performance is
@@ -417,12 +471,11 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
 
 ## Still to decide (found in the audit of 2026-12-09)
 
-1. **Past PM10 in the PM2.5 and NO₂ models.** Restrictions switch on from
-   PM10, but those two models only see their own pollutant's past days.
-2. **Values of zero or below the detection limit**, whose logarithm cannot
-   be taken.
-3. **A trend across the years** (newer, cleaner cars), which the model does
-   not have.
+1. ~~Past PM10 in the PM2.5 and NO₂ models~~: decided, yes (see the
+   story).
+2. ~~Values of zero or below the detection limit~~: decided, see "Data
+   cleaning rules".
+3. ~~A trend across the years~~: decided, see the story.
 4. **Length of the bootstrap windows**: smog episodes can last about 20
    days, longer than 7.
 5. **One σ for all months, or one per season.**
