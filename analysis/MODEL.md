@@ -267,6 +267,12 @@ weight on its own.
 Still to check when downloading (several found in the audit of
 2026-12-09):
 
+- **first of all, how many days with a restriction there are**, per region
+  and season, and in how many separate episodes, from the restriction
+  records alone (training seasons only, no pollution values). If they are
+  few, the range for *b* will be wide, and "the data cannot tell" is a
+  possible answer;
+- whether a region changed its activation rules during the period;
 - whether Open-Meteo provides the past boundary layer height; if not, it
   comes straight from Copernicus (free account, to be created by the
   student);
@@ -439,6 +445,8 @@ of single rows:
    how much the length matters.
 2. Build a new data set of about the same length by picking windows at
    random, with repeats allowed, and fit the model again to get a new *b*.
+   Each row keeps its real past days, worked out before the windows are
+   cut, so a window never takes its past days from an unrelated one.
 3. Repeat this many times (about 1,000). The spread of the *b* values tells
    us how sure we are. For example, the middle 80% of them gives a range that
    we are about 80% sure contains the true effect.

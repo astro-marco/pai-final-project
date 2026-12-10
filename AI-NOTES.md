@@ -127,3 +127,4 @@ AI tool: Claude Code (Claude Opus 5.5).
 - Student: chose what goes in the two pages: the main answer with two figures, one line per extra, and the details on GitHub.
 - AI: wrote it in `analysis/MODEL.md`. All eleven open questions from the second audit are now closed.
 - Student: wants the PDF writeup to be made with LaTeX.
+- AI: reread the whole plan when the student asked if another audit was needed. Suggested two targeted audits instead (the code before the locked test is opened, the PDF before it is submitted). Added two technical points to `analysis/MODEL.md`: past days are worked out before the bootstrap windows are cut, and the first thing to check after downloading is how many restriction days and episodes there are. Found one open question: what to do with stations that do not measure PM10. Checked that no working LaTeX is installed on the student's computer.
