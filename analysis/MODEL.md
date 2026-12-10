@@ -45,11 +45,14 @@ each monitoring station *s* and each day *t*:
    - the **restriction**: *P(s, t)* is 1 if a restriction is active that day
      for the station's municipality, and 0 otherwise. Its weight is *b*.
 3. The actual value is the expected value plus random noise that follows a
-   Normal with mean 0 and standard deviation *σ*.
+   Normal with mean 0 and standard deviation *σ*. There are two values of
+   *σ*, one for October to March and one for April to September, because
+   winter days may be harder to predict than summer days (decided by the
+   student on 2026-12-10).
 
 In one line:
 
-y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·strike + k·years + e·extraordinary + b·P(s, t) ,  σ )
+y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·strike + k·years + e·extraordinary + b·P(s, t) ,  σ(half-year) )
 
 ## The parameters, in words
 
@@ -63,14 +66,17 @@ y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·s
 | *k* | The trend: how much pollution changes in one year |
 | *e* | How different the extraordinary period (COVID-19 state of emergency) was |
 | *b* | **The effect of the restriction.** As a percentage: (10^b − 1) × 100 |
-| *σ* | How much days vary even when everything else is the same |
+| *σ* (2: October to March, April to September) | How much days vary even when everything else is the same |
 
 ## How we find the parameters
 
 We climb the score (log₁₀ likelihood) on the training days (2021-07-01 to
 2025-06-30, see `locked-test-set.json`). For a Normal, the parameters that
 raise the score the most are the same ones that make the squared errors
-smallest, so they can also be found with a formula.
+smallest, so they can also be found with a formula. Because there are two
+values of *σ*, errors in the half-year with the larger *σ* count a little
+less: we fit, measure the two *σ*, fit again with those, and repeat until
+nothing changes. The contest and the reference model do the same.
 
 ## Comparison with the student's guess
 
@@ -85,6 +91,11 @@ lower pollution is on a single day with a restriction, everything else being
 equal. The effect after many days in a row (smog episodes can last about
 twenty days) may be shown in the writeup as an illustration, but it is not
 what the guesses are checked against.
+
+**How the guesses are judged** (decided by the student on 2026-12-10): for
+each pollutant, the share of the bootstrap's *b* values that fall inside the
+student's range, next to how sure the student was. Three guesses are too few
+to say whether the student is calibrated in general.
 
 ## Weather data
 
@@ -193,7 +204,11 @@ municipality).
   switches on there. The student's guesses refer to this *b*.
 - **Extra:** two separate yes/no terms, one for "heating, wood and manure
   bans" and one for "traffic ban", each with its own weight. In towns with
-  both, the total effect is the sum of the two.
+  both, the total effect is the sum of the two. The "traffic ban" term is 1
+  only on days when the region's rules really stop some vehicles in that
+  town, for at least part of the day; if a level is active but vehicles may
+  circulate that day (for example on a Sunday, if the rules say so), it is 0
+  (decided by the student on 2026-12-10).
 - **Rule, fixed before looking at any pollution value:** the extra is done
   only if the "heating bans without traffic ban" case is common enough: at
   least 10 different stations and at least 10% of the station-days with an
@@ -329,6 +344,10 @@ rules apply to training data and to the locked test set.
 
 - One row is one station on one day. A row is "missing" when that station has
   no valid daily value that day; other stations are not affected.
+- **What "a day" is:** the same day the EEA uses for its daily values,
+  because those values cannot be cut again. Hourly data (NO₂, weather) are
+  cut to match. The time zone is read from the EEA's documentation when
+  downloading. (Technical default set by the AI on 2026-12-10.)
 - Values flagged as not valid by the EEA are dropped.
 - Negative values are dropped.
 - Values below 1 µg/m³, including 0, are set to 1 µg/m³, because the
@@ -346,6 +365,13 @@ rules apply to training data and to the locked test set.
   is still one station on one day (added after the audit of 2026-12-09).
 - A station with no valid days in the training seasons has no baseline
   *a(s)*, so it is left out of the test too.
+- **Mobile stations are kept** (decided by the student on 2026-12-10).
+  Regional agencies move some laboratories around, usually for 8 weeks a
+  year in one place. Each position counts as a separate station with its own
+  baseline *a(s)*, checked from the coordinates, even if the station code
+  stays the same. They are a small share of the rows, and a poorly known
+  baseline mostly cancels out of *b*, which compares days with and without
+  a restriction at the same station.
 - A season runs from 1 July to 30 June. The first rows of the period use
   the 14 days before its start only as past days (the student asked on
   2026-12-09 to keep the first two weeks of July 2021); those earlier days
@@ -394,10 +420,23 @@ independent would make us overconfident. Instead we use a simulation: the
 bootstrap (course book, chapter 4.5), resampling whole blocks of days instead
 of single rows:
 
-1. Cut the training period (2021-07-01 to 2025-06-30) into **7-day windows
-   that can start on any day** (the student's idea): Monday 1 to Sunday 7,
-   Tuesday 2 to Monday 8, and so on. Each window keeps all stations and all
-   seven days together.
+1. Cut the training period (2021-07-01 to 2025-06-30) into **windows of
+   consecutive days that can start on any day** (the student's idea): for
+   7-day windows, Monday 1 to Sunday 7, Tuesday 2 to Monday 8, and so on.
+   Each window keeps all stations and all its days together.
+   **Window length** (decided by the student on 2026-12-09, after the
+   audit): smog episodes last up to about 20 days, so the length comes from
+   the data. After the final fit on the training data, we find *N*, the
+   number of days after which the model's errors at a station stop being
+   related to each other: the first lag at which their correlation,
+   averaged over stations, falls below 0.1. The window length is *N*
+   rounded up to a whole number of weeks (so each window has the same mix
+   of weekdays), and at most 56 days, because with longer windows each
+   resampled data set would hold too few windows. If *N* is over 56, the
+   writeup says that the model leaves some slow pattern unexplained. This
+   uses only training data and does not look at *b*. The writeup also
+   gives, in one line, the ranges with 7-, 14- and 28-day windows, to show
+   how much the length matters.
 2. Build a new data set of about the same length by picking windows at
    random, with repeats allowed, and fit the model again to get a new *b*.
 3. Repeat this many times (about 1,000). The spread of the *b* values tells
@@ -427,8 +466,22 @@ Decided by the student on 2026-12-09. For each of the three models:
    student's "extended option 2"). For each threshold, the model gives each
    day a chance of going over it; days are grouped by that chance and
    compared with how often the threshold was really passed. The calibration
-   number is the course's **average gap** (exact definition to be taken from
-   the course material).
+   number is the course's **average gap**. How it is computed (decided by
+   the student on 2026-12-10):
+   - the chance of going over a threshold *T* is 1 minus the Normal's chance
+     of being below log₁₀ *T*, with the day's expected value and its *σ*;
+   - all days of the test year are used, summer included, in 10 groups of
+     predicted chance (0–10%, 10–20%, up to 90–100%);
+   - in each group, the gap is the distance between the mean predicted
+     chance and the share of days that really went over;
+   - the average gap is the plain mean of the groups' gaps: every group
+     counts the same, so the many days when the model is almost sure do not
+     hide the others. A group with fewer than 100 rows joins its neighbour;
+   - the writeup also gives, in one line, the same number for October to
+     March and for April to September.
+
+   The course files and book do not define the average gap. If the lectures
+   define it differently, we use the lectures' definition.
 
 | Pollutant | Daily threshold | Set by |
 | --- | --- | --- |
@@ -444,7 +497,7 @@ the revised directive (EU) 2024/2881",
 https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2025/benchmark-analysis-against-the-standards-in-the-revised-directive-eu-2024-2881
 (checked on 2026-12-09).
 
-## Still to decide (found in the review of 2026-12-09)
+## Questions from the review of 2026-12-09 (all decided)
 
 1. ~~How sure we are of *b*~~: decided, see above.
 2. ~~What we compute on the locked test set~~: decided, see above.
@@ -456,6 +509,22 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
 6. ~~Linking stations to municipalities~~: decided, see "Which
    municipality each station is in" above.
 7. ~~Heating season by climate zone~~: decided, see "Heating season" above.
+
+## What goes in the writeup (two pages)
+
+Decided by the student on 2026-12-10. The main answer is computed first; any
+extra that is not done in time is named as not done.
+
+- **Text:** the question and the guesses, the data, the model, the final
+  test, the limits, the sources.
+- **Figure 1:** the effect of restrictions on the three pollutants, with
+  the ranges.
+- **Figure 2:** calibration for PM10 above 50 µg/m³.
+- **One line each:** calibration at the other five thresholds; Lombardy
+  with a rebuilt record; the two separate terms (heating bans, traffic
+  ban); one *b* per region; the check with on-site weather; the check with
+  the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows.
+- **On GitHub, linked from the PDF:** all the details and full numbers.
 
 ## Limits to state in the writeup (found in the audit of 2026-12-09)
 
@@ -469,28 +538,25 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
   *b* are slightly too narrow.
 - **Scores** are compared only within one pollutant and on the same rows.
 
-## Still to decide (found in the audit of 2026-12-09)
+## Questions from the audit of 2026-12-09 (all decided)
 
 1. ~~Past PM10 in the PM2.5 and NO₂ models~~: decided, yes (see the
    story).
 2. ~~Values of zero or below the detection limit~~: decided, see "Data
    cleaning rules".
 3. ~~A trend across the years~~: decided, see the story.
-4. **Length of the bootstrap windows**: smog episodes can last about 20
-   days, longer than 7.
-5. **One σ for all months, or one per season.**
-6. **Calibration**: all days or only October to March, how many groups, and
-   the formula (chance of passing a threshold *T* = 1 − Normal cumulative
-   chance of (log₁₀ *T* − expected value) / σ).
-7. **How the guesses are judged** against the bootstrap ranges.
-8. **Days when only part of a ban applies** (for example traffic bans that
-   do not apply at weekends).
-9. **Which time zone defines "a day"** for all sources.
-10. **What fits in two pages**: the audit suggests keeping the three *b* with
-    their ranges, one figure, the test score against the reference model and
-    calibration at one threshold, and moving the extras to one line each.
-11. **Meteorological seasons** in candidate D were suggested by the AI: the
-    student should confirm them.
+4. ~~Length of the bootstrap windows~~: decided, see "How sure we are of
+   *b*".
+5. ~~One σ for all months, or one per season~~: decided, two (see the
+   story).
+6. ~~Calibration~~: decided, see "The final test".
+7. ~~How the guesses are judged~~: decided, see "Comparison with the
+   student's guess".
+8. ~~Days when only part of a ban applies~~: decided, see "Where only some
+   bans apply".
+9. ~~Which time zone defines "a day"~~: set, see "Data cleaning rules".
+10. ~~What fits in two pages~~: decided, see "What goes in the writeup".
+11. ~~Meteorological seasons~~: confirmed by the student on 2026-12-10.
 
 Ideas for later, not decided:
 

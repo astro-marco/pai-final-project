@@ -106,3 +106,24 @@ AI tool: Claude Code (Claude Opus 5.5).
 - AI: wrote the area and the rebuilt-record method in `analysis/MODEL.md` (rules per season, tested first on Piedmont, *b* reported apart), with the caveats, and added the two studies found to `SOURCES.md`.
 - Student: asked whether the rebuilt record is a deterministic system that predicts activations; chose to always run the Lombardy extra and report the test numbers (option 1), testing the method on both Piedmont and Emilia-Romagna.
 - AI: explained that the rebuilt record is a fixed rule that repeats past decisions, not a probability model, and that Emilia-Romagna's bulletins must be transcribed anyway for the main answer, so testing there costs little. Wrote the test in `analysis/MODEL.md` (true days found, false positives, false negatives; no pass mark) and committed.
+- Student: asked what the bootstrap windows are for, whether to average the three lengths, and for best practices; chose a window length taken from the data, and improved the AI's proposal: use min(N, 56) days instead of jumping to a fixed 56. Asked what the model's architecture is called and pointed out that Lombardy has mobile stations that change between seasons.
+- AI: explained why averaging intervals is not done (short windows are biased narrow), named the standard options (data-driven length, Politis and White 2004; stationary bootstrap, Politis and Romano 1994; sensitivity line), and named the model (log-linear regression with station fixed effects and lagged terms, ARX; Nickell bias negligible with about 1,400 days per station). Wrote the window rule in `analysis/MODEL.md` (N rounded up to whole weeks, at most 56, plus a line with 7, 14 and 28 days).
+- Student: before deciding on mobile stations, asked to check official sources on how they are managed and how many there are compared with fixed stations.
+- AI: searched official sources. ARPA Lombardia: campaigns usually 8 weeks a year in two 4-week periods (winter and summer), as "indicative measurements"; 8 mobile labs (2020) against 85 fixed stations (2024). Arpa Piemonte: 6 mobile labs against about 58-68 fixed stations (older reports, 2011-2015). Arpae: 47 fixed stations; mobile-lab campaigns exist, number not found. The EEA metadata has an "assessment type" field (fixed, indicative, modelled...).
+
+## 2026-12-10
+
+- Student: questioned why mobile stations should be left out and why baselines matter so much, and decided to keep all stations, with each position of a mobile station counted as its own station.
+- AI: admitted it had overstated the problem (an error in a station's baseline mostly cancels out of *b*, and mobile stations are an estimated 2% of rows in Lombardy), dropped its own 180-day proposal, and wrote the rule in `analysis/MODEL.md`.
+- Student: asked how σ differs from the heating-season yes/no, and chose two values of σ (October to March, April to September).
+- AI: explained that the yes/no moves the bell curve while σ changes its width; wrote the two σ in `analysis/MODEL.md`.
+- Student: did not want to leave summer out of the calibration check, asked whether it could count less and what researchers would do. Chose all days, 10 groups of predicted chance that count the same, plus one line for each half of the year.
+- AI: had first suggested October to March only, with bigger groups counting more; agreed that this was not the best choice, and proposed equal groups after the student's question. Wrote the rule in `analysis/MODEL.md`.
+- Student: chose to judge the guesses by the share of the bootstrap's *b* values inside each guessed range, next to the stated confidence.
+- AI: wrote it in `analysis/MODEL.md`.
+- Student: decided that the separate "traffic ban" term is 0 on days when a level is active but vehicles may circulate.
+- AI: wrote it in `analysis/MODEL.md`, and set a technical default: "a day" is the day the EEA uses for its daily values, and hourly data are cut to match.
+- Student: confirmed meteorological seasons for calendar D.
+- Student: chose what goes in the two pages: the main answer with two figures, one line per extra, and the details on GitHub.
+- AI: wrote it in `analysis/MODEL.md`. All eleven open questions from the second audit are now closed.
+- Student: wants the PDF writeup to be made with LaTeX.
