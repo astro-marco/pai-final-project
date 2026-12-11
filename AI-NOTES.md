@@ -185,3 +185,13 @@ AI tool: Claude Code (Claude Opus 5.5).
 - Student: asked whether the window length could be found in both ways; decided to use the longer of the two.
 - AI: at the student's question, estimated from restrictions, weather and dates only (no pollution value) how much leaving out the five long strikes could shift *b*: about 0.2 percentage points if those strikes changed smog by 10%.
 - Student: pointed out that the five long general strikes were probably only a reduced service, asked for the pros and cons, and decided to leave them out.
+- AI: made the final table (`analysis/table.py`), one row per pollutant, station and day, and rebuilt every row with separate code: no difference. Corrected its own first claim of "zero errors", which rested on a check that shared code with the table.
+- Student: asked for one more general audit, done by another AI model before any fit. It found no error in the table.
+- Student: proposed to calibrate new instruments against old ones; since they never measure together at those stations, chose one baseline per instrument and a check without the new ones.
+- AI: tested two of its own suggestions on days without restrictions only (2021-22 to 2023-24). The logarithm of rain and wind gave no clear gain in score, and weights learned all year predicted winter as well as or better than winter-only ones. It withdrew both suggestions.
+- Student: kept all the months of the year, without the extra October-to-March check.
+- Student: noticed that the bias is a parameter too (it is already in the model, one per station), and kept the rule that drops the rows with missing past PM10.
+- Student: chose the 95% range for *b* after seeing what 80% and 95% would mean, and the same range for the warning check.
+- Student: wondered whether the model has too many features and whether a second layer made sense; chose to keep the linear model as the main one and a small neural network as a check.
+- AI: rebuilt the table with both instruments where a station changed one (`analysis/instruments.csv` lists them) and checked every row again with separate code.
+- Student: believed that the weather was measured at the stations, and asked what had been decided. The AI found the decision of 2026-12-09 (ERA5 as the main source, weather measured at the stations as a check) and admitted that a sentence of its own on 2026-12-10 had made it sound measured.

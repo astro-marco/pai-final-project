@@ -21,7 +21,9 @@ each monitoring station *s* and each day *t*:
 1. Take the pollutant's daily mean and its base-10 logarithm: *y(s, t)*. This
    turns every effect into a percentage.
 2. The expected value of *y(s, t)* is the sum of these parts:
-   - the station's **baseline**, *a(s)*: how polluted it usually is;
+   - the station's **baseline**, *a(s)*: how polluted it usually is (often
+     called the *bias* of a model; here each station has its own, so there is
+     no extra one for all);
    - the day's **weather**: each weather variable has its own weight *w*,
      plus one extra weight for *station altitude × boundary layer height*
      (see "Weather variables");
@@ -539,6 +541,16 @@ rules apply to training data and to the locked test set.
 - If a station has several sampling points for the same pollutant, we keep
   the one with the most valid days in the training seasons, so that one row
   is still one station on one day (added after the audit of 2026-12-09).
+  This is about instruments that measure *at the same time*.
+- **When a new instrument replaces the old one** (decided by the student on
+  2026-12-11), both are kept, each with its own baseline *a*, because one may
+  always read a little more than the other. The two never measure together at
+  these stations, so they cannot be calibrated against each other, and at six
+  other stations where two instruments ran together in 2021 the difference went
+  from -6.5% to +5.5%: too different to be reused. The past days may come from
+  the old instrument. An instrument that starts in 2025 has no baseline in the
+  contest, so its rows are left out of the contest only. **Check:** *b* is
+  computed again without the rows of the new instruments.
 - A station with no valid days in the training seasons has no baseline
   *a(s)*, so it is left out of the test too.
 - **Mobile stations are kept** (decided by the student on 2026-12-10).
@@ -644,9 +656,11 @@ of single rows:
    random, with repeats allowed, and fit the model again to get a new *b*.
    Each row keeps its real past days, worked out before the windows are
    cut, so a window never takes its past days from an unrelated one.
-3. Repeat this many times (about 1,000). The spread of the *b* values tells
-   us how sure we are. For example, the middle 80% of them gives a range that
-   we are about 80% sure contains the true effect.
+3. Repeat this 1,000 times. The spread of the *b* values tells us how sure we
+   are. **The range we report is the middle 95%** of them, without the 25
+   lowest and the 25 highest (decided by the student on 2026-12-11, before any
+   fit): it is a confidence interval, made by a method that should miss the
+   true effect about once in 20 times.
 
 These ranges are what the student's guesses are compared with. Days at the
 very start and end of the period fall into fewer windows, so they are picked
@@ -662,12 +676,29 @@ tomorrow" (*P* is 0 today and 1 tomorrow at that station). No restriction is
 active on that day, so its weight cannot be an effect of one.
 
 - If the weight is close to zero, there is no warning.
-- If it is clearly above zero, restrictions come on days already more polluted
+- If it is clearly above zero (its whole 95% range, from the same bootstrap,
+  is above zero: decided by the student on 2026-12-11), restrictions come on days already more polluted
   than the model expects, and the writeup says that *b* is probably pushed
   upwards.
 
 It is a warning, not a proof: that day's smog also helped to shape the
 forecast, so there can be false alarms. The main answer is never changed by it.
+
+## Check with a small neural network
+
+Decided by the student on 2026-12-11, before any fit (option 2 of 3). The main
+model uses straight lines only. On days *without* restrictions (fitted on
+2021-22 and 2022-23, looked at on 2023-24) it predicts a little too little
+PM10 and PM2.5 when the boundary layer is at its lowest (about 2% and 4%), and
+restrictions fall on such days. So each model is fitted a second time, with a
+small neural network that can learn curves:
+
+*y* = baseline + neural network(weather, calendar, past days) + *b*·*P*
+
+*P* stays outside the network, so *b* is still one number. If the two *b* are
+close, the straight lines are good enough; if not, the writeup says so. Both
+are reported, whatever they are. The size of the network is fixed before it is
+trained.
 
 ## The final test (on the locked test set, opened once)
 
