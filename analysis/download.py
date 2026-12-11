@@ -1,0 +1,271 @@
+"""Download the raw data into data/raw/, one folder per source.
+
+Run from the project folder, with the name of one source:
+
+    .venv/bin/python -I analysis/download.py piedmont
+    .venv/bin/python -I analysis/download.py emilia
+    .venv/bin/python -I analysis/download.py istat
+    .venv/bin/python -I analysis/download.py eea
+    .venv/bin/python -I analysis/download.py stations
+    .venv/bin/python -I analysis/download.py weather    (after analysis/stations.py)
+    .venv/bin/python -I analysis/download.py strikes
+
+Pollution is asked for only up to the end of the training period, so the
+locked test set stays on the EEA's server until the final test.
+"""
+
+import csv
+import json
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parent.parent
+RAW = PROJECT / "data" / "raw"
+LOCK = json.loads((PROJECT / "analysis" / "locked-test-set.json").read_text())
+
+ARPAE = (
+    "https://www.arpae.it/it/temi-ambientali/aria/liberiamo-laria/"
+    "bollettino-misure-emergenziali/archivio-bollettini-emergenziali/"
+)
+# Season -> folder name on Arpae's site.
+ARPAE_SEASONS = {
+    "2021-22": "stagione-2021-2022",
+    "2022-23": "stagione-2022-2023-1",
+    "2023-24": "stagione-2023-2024",
+    "2024-25": "stagione-2024-2025",
+}
+ARPAE_DATA = "https://dati.arpae.it/api/explore/v2.1/catalog/datasets/"
+WEATHER = "https://archive-api.open-meteo.com/v1/archive"
+WEATHER_VARIABLES = (
+    "temperature_2m,relative_humidity_2m,precipitation,pressure_msl,"
+    "boundary_layer_height,wind_speed_10m,wind_direction_10m"
+)
+STRIKES = "https://cgsse.it/calendario-scioperi"
+EEA = "https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile"
+
+
+def read_url(url, body=None, timeout=120):
+    """Return the bytes at a web address (a POST request if body is given).
+
+    We use curl, because this Python has no list of trusted certificates
+    and curl uses the one that comes with the computer.
+    """
+    command = ["curl", "--silent", "--show-error", "--fail", "--location"]
+    command += ["--globoff", "--max-time", str(timeout)]
+    if body is not None:
+        command += ["--header", "Content-Type: application/json"]
+        command += ["--data", json.dumps(body)]
+    return subprocess.run(command + ["--", url], check=True, stdout=subprocess.PIPE).stdout
+
+
+def save(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(content)
+    print(f"{path.relative_to(PROJECT)}  {len(content) / 1e6:.2f} MB", flush=True)
+
+
+def piedmont():
+    url = "https://www.arpa.piemonte.it/rischi_naturali/semaforo.storico.json"
+    save(RAW / "piedmont" / "semaforo.storico.json", read_url(url, timeout=600))
+
+
+def istat():
+    base = "https://www.istat.it/storage/"
+    save(
+        RAW / "istat" / "Elenco-comuni-italiani.csv",
+        read_url(base + "codici-unita-amministrative/Elenco-comuni-italiani.csv"),
+    )
+    save(
+        RAW / "istat" / "Limiti01012025_g.zip",
+        read_url(
+            base + "cartografia/confini_amministrativi/generalizzati/2025/"
+            "Limiti01012025_g.zip",
+            timeout=600,
+        ),
+    )
+
+
+def emilia():
+    for season, folder in ARPAE_SEASONS.items():
+        links = set()
+        for start in range(0, 300, 30):
+            page = read_url(f"{ARPAE}{folder}?b_start:int={start}").decode("utf-8")
+            pattern = re.escape(ARPAE + folder) + r"/[^\"/]+?(?=/view\")"
+            found = set(re.findall(r'href="(' + pattern + r")", page))
+            if not found - links:
+                break
+            links |= found
+            time.sleep(0.5)
+        print(season, len(links), "bulletins listed", flush=True)
+        for link in sorted(links):
+            name = link.rsplit("/", 1)[1]
+            if not name.endswith(".pdf"):
+                name += ".pdf"
+            path = RAW / "emilia" / season / name
+            if path.exists():
+                continue
+            content = read_url(link + "/@@download/file")
+            if not content.startswith(b"%PDF"):
+                print("NOT A PDF, skipped:", link, flush=True)
+                continue
+            save(path, content)
+            time.sleep(0.4)
+
+
+def eea_period(pollutant, begin, end):
+    """Download one pollutant from begin to end (midnight).
+
+    The EEA keeps a value only if its interval ends by the time we ask for, so
+    we ask up to midnight: ending one second earlier loses the last day.
+
+    The EEA refuses large requests, so a refused period is cut in half.
+    """
+    path = RAW / "eea" / pollutant / f"{begin:%Y-%m-%d}_{end:%Y-%m-%d}.zip"
+    if path.exists():
+        return
+    body = {
+        "countries": ["IT"],
+        "cities": [],
+        "pollutants": [pollutant],
+        "dataset": 2,
+        "source": "API",
+        "dateTimeStart": f"{begin:%Y-%m-%dT00:00:00Z}",
+        "dateTimeEnd": f"{end:%Y-%m-%dT00:00:00Z}",
+    }
+    for attempt in range(3):
+        try:
+            content = read_url(EEA, body, timeout=600)
+            break
+        except subprocess.CalledProcessError:
+            if (end - begin).days > 2 and attempt == 1:
+                middle = begin + timedelta(days=(end - begin).days // 2)
+                eea_period(pollutant, begin, middle)
+                eea_period(pollutant, middle, end)
+                return
+            time.sleep(5)
+    else:
+        raise RuntimeError(f"could not download {pollutant} from {begin}")
+    if not content.startswith(b"PK"):
+        raise RuntimeError(f"not a zip: {pollutant} {begin} {content[:200]}")
+    save(path, content)
+
+
+def eea():
+    start = datetime.fromisoformat(LOCK["train"]["from"]) - timedelta(days=15)
+    last = datetime.fromisoformat(LOCK["train"]["to"]) + timedelta(days=1)
+    edges = [start]
+    while edges[-1] < last:
+        year, month = edges[-1].year, edges[-1].month
+        edges.append(min(last, datetime(year + month // 12, month % 12 + 1, 1)))
+    for pollutant in ("PM10", "PM2.5", "NO2"):
+        for begin, end in zip(edges, edges[1:]):
+            eea_period(pollutant, begin, end)
+
+
+def stations():
+    """Download where the stations are, and Emilia-Romagna's zones (plain, mountains)."""
+    lists = {
+        "emilia-stations.json": ARPAE_DATA
+        + "aria-stazioni-di-rilevamento-qualita-dell-aria-nella-regione-emilia-romagna/exports/json",
+        "emilia-zones.json": ARPAE_DATA + "aria-zonizzazione-regionale/exports/json",
+        "piedmont-stations.json": "https://aria.ambiente.piemonte.it/ariaweb/awws/airdbService/stations",
+    }
+    for name, url in lists.items():
+        save(RAW / "stations" / name, read_url(url))
+
+
+def weather():
+    """Download hourly ERA5 weather at each station, in Greenwich time (GMT)."""
+    first = datetime.fromisoformat(LOCK["train"]["from"]) - timedelta(days=1)
+    last = datetime.fromisoformat(LOCK["train"]["to"])
+    with open(PROJECT / "data" / "stations.csv") as file:
+        places = list(csv.DictReader(file))
+    for place in places:
+        path = RAW / "weather" / f"{place['station']}.json"
+        if path.exists():
+            continue
+        url = (
+            f"{WEATHER}?latitude={place['latitude']}&longitude={place['longitude']}"
+            f"&start_date={first:%Y-%m-%d}&end_date={last:%Y-%m-%d}"
+            f"&hourly={WEATHER_VARIABLES}&models=era5&timezone=GMT"
+        )
+        content = read_url(url, timeout=300)
+        hours = len(json.loads(content)["hourly"]["time"])
+        assert hours == ((last - first).days + 1) * 24, (place["station"], hours)
+        save(path, content)
+        # One request counts as about 105, and 5,000 an hour are free.
+        time.sleep(80)
+
+
+# The calendar's own codes for the sectors that can stop buses and trains.
+STRIKE_SECTORS = {
+    "local": [112],
+    "other": [110, 382, 384, 386, 388, 390, 374, 376, 378, 380, 25538],
+}
+
+
+def strike_pages(name, sectors, start, end):
+    """Download the strikes that start and end between two days."""
+    # The "active" box leaves out the strikes that were revoked.
+    query = f"?data_inizio={start:%Y-%m-%d}&data_fine={end:%Y-%m-%d}&attivo=1"
+    query += "".join(f"&settore%5B%5D={sector}" for sector in sectors)
+    # The site changes the order of the strikes of the same day at every
+    # request, so a strike can slip between two pages. Read all the pages again
+    # until the strikes found are as many as the pages say.
+    seen = set()
+    for attempt in range(12):
+        number, last = 0, 0
+        while number <= last:
+            path = RAW / "strikes" / "transport" / f"{name}-{attempt:02}-{number:02}.html"
+            if path.exists():
+                content = path.read_bytes()
+            else:
+                content = read_url(f"{STRIKES}{query}&page={number}")
+                time.sleep(1.5)
+                save(path, content)
+            found = set(re.findall(rb"dettaglio-sciopero/(\d+)", content))
+            seen |= found
+            pages = re.findall(rb"[?&;]page=(\d+)", content)
+            last = max([last] + [int(page) for page in pages])
+            number += 1
+        expected = 15 * last + len(found)
+        if len(seen) == expected:
+            return
+    print(f"WARNING: {name} has {len(seen)} strikes out of {expected}")
+
+
+def strikes():
+    """Download the strikes in transport that were not called off."""
+    start = datetime.fromisoformat(LOCK["train"]["from"])
+    last = datetime.fromisoformat(LOCK["train"]["to"])
+    while start < last:
+        next_month = (start + timedelta(days=32)).replace(day=1)
+        for group, sectors in STRIKE_SECTORS.items():
+            name = f"{start:%Y-%m}-{group}"
+            strike_pages(name, sectors, start, next_month - timedelta(days=1))
+            # The calendar leaves out a strike that goes on into the next
+            # month, so ask again for the days around the end of the month.
+            if next_month < last:
+                around = timedelta(days=5)
+                strike_pages(f"{name}-end", sectors, next_month - around, next_month + around)
+        start = next_month
+
+
+def strike_details():
+    """Download the page of each strike listed by strikes.py."""
+    with open(PROJECT / "data" / "strike-list.csv", newline="") as file:
+        numbers = [row["number"] for row in csv.DictReader(file)]
+    for number in numbers:
+        path = RAW / "strikes" / "details" / f"{number}.html"
+        if not path.exists():
+            save(path, read_url(f"{STRIKES}/dettaglio-sciopero/{number}"))
+            time.sleep(1.5)
+
+
+if __name__ == "__main__":
+    sources = [piedmont, istat, emilia, eea, stations, weather, strikes, strike_details]
+    {source.__name__: source for source in sources}[sys.argv[1]]()

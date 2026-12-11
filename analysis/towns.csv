@@ -1,0 +1,74 @@
+municipality_code,municipality,province,climate_zone,patron_day,note
+001028,Borgaro Torinese,TO,E,last Sunday of September,"always a Sunday, so it adds nothing"
+001073,Ceresole Reale,TO,F,12-06,
+001078,Chieri,TO,E,second Monday of September,confirmed by the municipality's website
+001099,Druento,TO,E,first Monday of October,from the municipality's website; Wikipedia says 2 October
+001125,Ivrea,TO,E,07-07,
+001130,Leini,TO,E,08-10,
+001171,Orbassano,TO,E,06-24,
+001175,Oulx,TO,F,08-15,from the municipality's website; Wikipedia says 16 August; already a national holiday
+001265,Settimo Torinese,TO,E,Monday after the first Sunday of September,
+001270,Susa,TO,F,08-05,
+001272,Torino,TO,E,06-24,
+001309,Vinovo,TO,E,08-24,
+002016,Borgosesia,VC,E,06-29,
+002042,Cigliano,VC,E,second Sunday of September,"municipality's website says September, two sources this Sunday, Wikipedia 10 September; always a Sunday, so it adds nothing"
+002158,Vercelli,VC,E,08-01,
+003024,Borgomanero,NO,E,08-24,
+003049,Cerano,NO,E,first Sunday of September,"not confirmed; two sources this Sunday, one 8 September; always a Sunday, so it adds nothing"
+003106,Novara,NO,E,01-22,
+004003,Alba,CN,E,08-10,
+004059,Cavallermaggiore,CN,E,04-23,
+004078,Cuneo,CN,F,09-29,
+004130,Mondovì,CN,E,09-08,
+004180,Revello,CN,E,02-03,"not confirmed: municipality's website refuses automatic reading; Tuttitalia 3 February, Wikipedia 5 February, another source the first Sunday after 3 February"
+004201,Saliceto,CN,E,08-10,
+005005,Asti,AT,E,first Tuesday of May,
+005120,Vinchio,AT,E,01-22,municipality's website: feast held on the last Sunday of January; second source: last Sunday of August
+006003,Alessandria,AL,E,11-10,
+006039,Casale Monferrato,AL,E,11-12,
+006066,Dernice,AL,E,10-09,
+033003,Besenzone,PC,E,04-28,confirmed by the municipality's website (seen in search results only)
+033017,Corte Brugnatella,PC,E,03-19,
+033026,Lugagnano Val d'Arda,PC,E,12-09,
+033032,Piacenza,PC,E,07-04,
+034010,Colorno,PR,E,07-20,municipality's website says nothing; Wikipedia and Tuttitalia agree
+034018,Langhirano,PR,E,03-25,
+034027,Parma,PR,E,01-13,
+035014,Castellarano,RE,E,08-16,"municipality's website says nothing; Wikipedia and Tuttitalia agree; another source says San Pancrazio, without a date"
+035024,Guastalla,RE,E,11-25,"municipality's website: Santa Caterina fair, which includes 25 November; Wikipedia and Tuttitalia agree"
+035033,Reggio nell'Emilia,RE,E,11-24,
+035045,Villa Minozzo,RE,F,12-13,confirmed by the municipality's website; Wikipedia says 16 June
+036005,Carpi,MO,E,05-20,
+036013,Fiorano Modenese,MO,E,09-08,confirmed by the municipality's website (seen in search results only)
+036022,Mirandola,MO,E,05-16,
+036023,Modena,MO,E,01-31,
+036040,Sassuolo,MO,E,04-23,
+037006,Bologna,BO,E,10-04,
+037032,Imola,BO,E,08-13,
+037039,Molinella,BO,E,09-21,confirmed by the municipality's website
+037054,San Lazzaro di Savena,BO,E,12-17,confirmed by the municipality's website
+037062,Alto Reno Terme,BO,E,07-22,
+038004,Cento,FE,E,02-03,
+038008,Ferrara,FE,E,04-23,
+038010,Jolanda di Savoia,FE,E,03-19,municipality's website says nothing; Wikipedia and Tuttitalia agree
+038017,Ostellato,FE,E,06-29,
+039001,Alfonsine,RA,E,09-08,
+039007,Cervia,RA,E,11-13,confirmed by the municipality's website
+039010,Faenza,RA,E,Saturday before the second Sunday of May,"confirmed by the Unione della Romagna Faentina, of which Faenza is part (seen in search results only)"
+039014,Ravenna,RA,E,07-23,confirmed by the municipality's website
+040007,Cesena,FC,E,06-24,confirmed by the municipality's website
+040012,Forlì,FC,D,02-04,
+040045,Savignano sul Rubicone,FC,E,12-13,
+040046,Sogliano al Rubicone,FC,E,01-20,
+096004,Biella,BI,E,12-26,
+096020,Cossato,BI,E,08-15,
+096088,Valdilana,BI,F,06-15,"municipality's website says nothing; Wikipedia and Tuttitalia agree; zone of Trivero, where the station is"
+099014,Rimini,RN,E,10-14,
+099016,San Clemente,RN,E,11-23,
+099020,Verucchio,RN,E,11-11,
+099025,San Leo,RN,E,08-01,
+103006,Baceno,VB,F,01-22,
+103028,Domodossola,VB,E,06-19,confirmed by the municipality's website
+103050,Omegna,VB,E,last Sunday of August,"municipality's website: San Vito, end of August; Wikipedia says Sant'Ambrogio, 7 December, the co-patron; always a Sunday, so it adds nothing"
+103072,Verbania,VB,E,05-08,

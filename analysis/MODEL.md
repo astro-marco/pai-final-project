@@ -1,8 +1,9 @@
 # The model
 
 Chosen by the student on 2026-12-09 (option 1: a Normal on the logarithm,
-with the restriction in the model). Written before any code and before
-downloading any data.
+with the restriction in the model). The first version was written before any
+code and before downloading any data; what was added later says when. Every
+choice was made before looking at how pollution and restrictions are related.
 
 ## The question
 
@@ -21,17 +22,23 @@ each monitoring station *s* and each day *t*:
    turns every effect into a percentage.
 2. The expected value of *y(s, t)* is the sum of these parts:
    - the station's **baseline**, *a(s)*: how polluted it usually is;
-   - the day's **weather**: each weather variable has its own weight *w*;
+   - the day's **weather**: each weather variable has its own weight *w*,
+     plus one extra weight for *station altitude × boundary layer height*
+     (see "Weather variables");
    - the **calendar** (months, weeks or seasons, heating season, Sunday or
-     public holiday): each has its own weight *g*; which ones is decided by
+     public holiday, Saturday): each has its own weight *g*; which ones is decided by
      the contest below;
    - the **previous days' pollution** at the same station: each past day (or
      the mean of a past week) has its own weight *c*; how many is decided by
-     the same contest. The PM2.5 and NO₂ models also get the previous days'
+     the same contest. Past pollution enters as a base-10 logarithm, like
+     *y*; the "mean of a past week" is the mean of the days' logarithms
+     (technical default set by the AI on 2026-12-11). The PM2.5 and NO₂ models also get the previous days'
      **PM10** at the same station, in the same version, because PM10 is what
-     switches restrictions on (decided by the student on 2026-12-09);
-   - a **public transport strike** that day, with weight *h*, if a record of
-     strikes exists;
+     switches restrictions on (decided by the student on 2026-12-09). A
+     station that does not measure PM10 uses the nearest station in the same
+     province that does (decided by the student on 2026-12-10);
+   - a **public transport strike** that day, as hours of strike divided by 24,
+     with weight *h*;
    - a **trend across the years**: one weight for how much pollution changes
      in one year, in %, everything else equal (newer cars, boilers and
      industry; it cannot tell these causes apart). Decided by the student on
@@ -59,10 +66,10 @@ y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·s
 | Parameter | What it means |
 | --- | --- |
 | *a(s)*, one per station | The station's baseline |
-| *w*, one per weather variable (8) | How much that variable raises or lowers pollution |
-| *g*, one per calendar term (5 to 52, by contest) | How much that part of the calendar raises or lowers pollution |
+| *w*, one per weather variable (8), plus one for altitude × boundary layer height | How much that variable raises or lowers pollution; the extra one says how that of the boundary layer changes with altitude |
+| *g*, one per calendar term (6 to 53, by contest) | How much that part of the calendar raises or lowers pollution |
 | *c*, one per past day or past week (4 or 8, by contest; twice as many in the PM2.5 and NO₂ models, which also see past PM10) | How much of the previous days' pollution carries over to today |
-| *h* (if strike data exists) | How much a public transport strike changes pollution |
+| *h* | How much a whole-day public transport strike changes pollution |
 | *k* | The trend: how much pollution changes in one year |
 | *e* | How different the extraordinary period (COVID-19 state of emergency) was |
 | *b* | **The effect of the restriction.** As a percentage: (10^b − 1) × 100 |
@@ -121,14 +128,17 @@ with the station baselines and the weather weights.
 Decided by the student on 2026-12-09. Pollution also depends on the calendar
 (heating, traffic, sunlight, farming). Four candidate models add different
 calendar parameters to the story above; all four include a yes/no for
-"Sunday or public holiday" (the student's idea: less heavy traffic).
+"Sunday or public holiday" (the student's idea: less heavy traffic) and a
+separate yes/no for Saturday, unless that Saturday is a public holiday
+(decided by the student on 2026-12-11, instead of one yes/no for the whole
+weekend: Saturday's traffic may be in between).
 
 | Candidate | Calendar parameters | How many |
 | --- | --- | --- |
-| A | months + Sunday/holiday | 11 + 1 |
-| B | months + heating season + Sunday/holiday | 11 + 1 + 1 |
-| C | weeks of the year + Sunday/holiday | 51 + 1 |
-| D | seasons + heating season + Sunday/holiday | 3 + 1 + 1 |
+| A | months + Sunday/holiday + Saturday | 11 + 1 + 1 |
+| B | months + heating season + Sunday/holiday + Saturday | 11 + 1 + 1 + 1 |
+| C | weeks of the year + Sunday/holiday + Saturday | 51 + 1 + 1 |
+| D | seasons + heating season + Sunday/holiday + Saturday | 3 + 1 + 1 + 1 |
 
 - **Heating season** (by climate zone, decided by the student on
   2026-12-09): yes during the legal heating period of the climate zone of
@@ -138,7 +148,16 @@ calendar parameters to the story above; all four include a yes/no for
   periods. The exact dates of each zone and year are checked on the official
   texts before use. Zone F (mountains) has no legal period: there the yes/no
   is always yes, so it adds nothing and temperature does the work. It splits
-  October and April at the right day.
+  October and April at the right day. **Checked on 2026-12-11:** zone D 1
+  November to 15 April, zone E 15 October to 15 April, zone F no limit (DPR
+  74/2013, article 4, on Normattiva); in 2022-23 zone E 22 October to 7 April
+  and zone D from 8 November (DM 383/2022, read in articles about it, not in
+  the decree; the zone D end date, 7 April, is not confirmed and concerns
+  Forlì only). Of the 73 municipalities with a station, 65 are in zone E,
+  Forlì is in D, and Ceresole Reale, Oulx, Susa, Cuneo, Villa Minozzo,
+  Trivero (now Valdilana) and Baceno are in F. The list is in
+  `analysis/towns.csv`; all 73 zones match the table of the law, in force on
+  2026-12-11 (DPR 412/1993, annex A, on Normattiva).
 - **Mayors' ordinances** that extend or bring forward heating (DPR 74/2013,
   article 5) are not in the model. A search on 2026-12-09 found no central
   record: each municipality publishes its own, often only for a few weeks.
@@ -174,7 +193,10 @@ past-days version (below), which makes **8 combinations** (4 × 2). Each is
 fitted on the seasons 2021-22 to 2023-24 and scored on the 2024-25 season,
 which none of them has seen, all on exactly the same rows. The combination
 with the highest score wins and is fitted again on all four training seasons.
-The locked test set (2025-26) is not used for this. We keep the contest to
+The locked test set (2025-26) is not used for this. **One winner for each
+pollutant** (decided by the student on 2026-12-11): the three models may end
+up with different calendars and past days. The contest shows only the scores,
+never *b*. We keep the contest to
 these eight, because with many candidates one can win by luck.
 
 ## What counts as an active restriction
@@ -208,13 +230,59 @@ municipality).
   only on days when the region's rules really stop some vehicles in that
   town, for at least part of the day; if a level is active but vehicles may
   circulate that day (for example on a Sunday, if the rules say so), it is 0
-  (decided by the student on 2026-12-10).
+  (decided by the student on 2026-12-10). The same rule covers the days of
+  a public transport strike on which a town suspends its traffic ban: the
+  "traffic ban" term is 0 there and the "heating bans" term stays 1
+  (reminded by the student on 2026-12-11). What the official acts say:
+  - Piedmont's model ordinance for the towns (annex of D.G.R. 26-3694 of 6
+    August 2021): with a public transport strike, the mayor *may* suspend
+    the traffic bans. So each town decides. Turin does suspend them.
+  - Emilia-Romagna's summary for 2025-26: the limits are suspended on the
+    days of a public transport strike. The sentence is in the section on
+    the season-long limits, so it may not cover the emergency ones, and it
+    is one season later than our data.
+
+  On uncertain days the term cannot be set with certainty. They are few: at
+  most 5 of 140 dates with an active level in Piedmont and 14 of 205 in
+  Emilia-Romagna, counting the strikes of buses, trams and metro and the
+  general strikes that include them. The plan is to leave those rows out of
+  the extra and keep them in the main answer (the AI's suggestion, accepted
+  by the student on 2026-12-11). Checking every
+  town's act was judged too expensive for so few days.
 - **Rule, fixed before looking at any pollution value:** the extra is done
   only if the "heating bans without traffic ban" case is common enough: at
   least 10 different stations and at least 10% of the station-days with an
   active level, counted on the training seasons only. This is counted from the record of restrictions and the
   stations' locations only. If the rule is not met, the extra is skipped and
   the writeup says why.
+- **Result of the rule** (checked on 2026-12-11, from the record of
+  restrictions only): the extra can be done. "Heating bans without traffic
+  ban" is the case at 23 stations (15 in Emilia-Romagna, 8 in Piedmont) and
+  on 2,514 of 8,747 station-days with an active level, 29%. The share is 10%
+  or more in every season.
+  - In Emilia-Romagna the bulletins say that on alert days the extra traffic
+    ban covers only some towns ("Comuni Pair", later the towns over 30,000
+    people, Bologna's area and volunteers), while heating, wood and manure
+    bans cover every town of the plain. In 2023-24 they also list the
+    season-long traffic limits for every town of the plain; counting that
+    whole season as "with traffic ban", the share is still 21%.
+  - Which towns have the traffic ban comes from Arpae's list of 2026-27,
+    which has 33 towns. The region's Move-In report of 2025 gives the same
+    number, 33, for the plan in force in our first seasons (read in a web
+    search, not in the report itself). So the list most likely did not
+    change, but no list of names from our seasons was read.
+
+- **The student confirmed the extra** on 2026-12-11, knowing that the rule is
+  met.
+- **How to read it** (from the audit of 2026-12-11): heating bans apply
+  wherever any level is active, so the "heating bans" term is the same as *P*,
+  and the "traffic ban" term compares towns that have one with towns that do
+  not. Those towns are also smaller, so the difference may come from the size
+  of the town and not only from the ban. The rule above counts cases; it does
+  not make the towns comparable. The writeup calls it "the difference between
+  towns with and without a traffic ban".
+- **Still to check before the extra:** whether the rules stop vehicles on
+  Sundays and holidays.
 
 ### Which municipality each station is in
 
@@ -247,7 +315,7 @@ ERA5 at each station's location:
 | Temperature | mean | Cold means more heating and stiller air |
 | Wind speed | mean | Wind spreads pollution out |
 | Rain | total | Rain washes particles out of the air |
-| Boundary layer height | mean | How much room the air has to dilute pollution |
+| Boundary layer height | base-10 logarithm of the mean | How much room the air has to dilute pollution |
 | Relative humidity | mean | Helps form "secondary" particles and fog |
 | Air pressure | mean | High pressure means a still, stagnant air mass |
 | Wind from the east (east–west part of the wind) | mean | Cold air and winds from the east often clean the plain (the student's idea) |
@@ -258,6 +326,21 @@ and "how much from the north", because an average of compass angles does not
 work (the average of 350° and 10° is not 180°). Open-Meteo gives hourly wind
 speed and direction, so we compute the two parts for each hour and then take
 the daily mean.
+
+**Altitude × boundary layer height** (the student's idea of using altitude,
+decided on 2026-12-10). The boundary layer works like a lid: when it is low,
+smog collects below it, in the plain, while a station high up may stay above
+it. So the weight of the lid is allowed to change with the station's altitude
+(one extra parameter). Altitude alone, like the climate zone, would add
+nothing, because it never changes and the baseline *a(s)* already holds it.
+The other weather weights are the same at every station.
+
+**Why the logarithm of the boundary layer height** (found in the audit of
+2026-12-11, decided by the student on the same day, before any fit): without
+it, lowering the lid from 1,600 to 1,500 m would count as much as from 200 to
+100 m, while the second one squeezes the smog much more. Restrictions fall on
+days with a low lid, so this error could end up in *b*. The altitude term
+uses the logarithm too.
 
 Some of these move together (high pressure often comes with a low boundary
 layer), so the model can't cleanly split the credit between them. This does
@@ -273,13 +356,43 @@ Still to check when downloading (several found in the audit of
   few, the range for *b* will be wide, and "the data cannot tell" is a
   possible answer;
 - whether a region changed its activation rules during the period;
-- whether Open-Meteo provides the past boundary layer height; if not, it
-  comes straight from Copernicus (free account, to be created by the
-  student);
-- whether air pressure is the sea-level or the surface value (the same one
-  is used everywhere);
-- which time zone each source uses for its hours (the EEA, Open-Meteo,
-  the regional records), so that "a day" means the same in all of them;
+  **Checked for Emilia-Romagna on 2026-12-10, from the bulletins:** the rule
+  that switches the measures on is worded the same in all four seasons, but
+  the measures themselves changed (for example, the diesel ban on alert days
+  went from Euro 4 to Euro 5 on 2023-01-01, and the 19 °C limit became
+  permanent by 2024-25). So *b* is an average over slightly different
+  packages, and the writeup will say so. The measures cover plain
+  municipalities only, so the region's mountain stations have *P* = 0 even
+  when their province is red. **Checked for Piedmont on 2026-12-11:**
+  - *When it switches on:* one rule for all four training seasons (act D.D.
+    96/2021, in force from 2021-03-01): orange if the forecast is above 50
+    µg/m³ of PM10 for three days in a row, red above 75, decided on Monday,
+    Wednesday and Friday and valid from the next day. The record agrees: the
+    level always changed the day after one of these, except once (Friday
+    2024-02-16, reason unknown). **The rule changed on 2025-09-26** (D.D. 706/2025), inside the
+    locked test set: two days out of three are now enough, and a forecast over
+    50 µg/m³ for 10% of a zone's residents. Measures should switch on more
+    often and with less smog than in the years the model learns from;
+  - *What it bans:* the region's page on traffic is the same from September
+    2023 to April 2025 (at orange, no diesel cars up to Euro 5; stricter at
+    red). From 2025-01-01 Turin and its suburbs also stop Euro 5 diesel vans
+    and trucks at orange (from a news site). Not read for the first two
+    winters, except a news article of February 2023 with the same ban on cars;
+    the heating measures were not compared;
+  - *Strikes:* in Turin the traffic bans are suspended on days with a public
+    transport strike (news of January 2020, February 2023 and February 2025).
+    The record still says orange on those days, and the heating measures stay
+    on, so *P* stays 1 in the main answer; in the extra with two terms, the
+    "traffic ban" term is 0 (see "Where only some bans apply");
+- ~~whether Open-Meteo provides the past boundary layer height~~: yes, except
+  from January to June 2024 (found on 2026-12-10, after the student asked).
+  Those months come from the same ERA5 data at Copernicus, downloaded by the
+  student. In November and December 2023, where we have both sources, all
+  131,760 hourly values agree within the 5 m to which Open-Meteo rounds;
+- ~~whether air pressure is the sea-level or the surface value~~: sea-level
+  everywhere (set on 2026-12-10);
+- ~~which time zone each source uses for its hours~~: checked on
+  2026-12-11, see "What 'a day' is" in "Data cleaning rules";
 - whether the verified EEA data (E1a) for Italy up to mid-2025 is already
   published;
 - how often Emilia-Romagna's bulletins came out, and how much manual work it
@@ -313,16 +426,35 @@ Emilia-Romagna has an official archive of PDF bulletins per province from
 the 2020-21 season; Veneto shows alert levels per area only for the current
 season; Lombardy publishes its rules but no record of activations. No
 pollution dataset was found that marks restriction days. Monitoring stations in
-zones that the restriction system does not cover (for example mountain zones
-in Piedmont) are left out, as decided.
+zones that the restriction system does not cover (mostly mountains) are
+**included**, with *P* always 0 (decided by the student on 2026-12-10: they
+can help the model learn how the air is layered. An earlier version of this
+plan left them out; that limit had been added by the AI).
+
+Stations used (checked on 2026-12-10): 43 in Piedmont and 47 in
+Emilia-Romagna, 90 in all. Nine of them are in zones that are not covered:
+Baceno, Ceresole Reale, Domodossola and Oulx in Piedmont;
+Castelluccio, Corte Brugnatella, Febbio, San Leo and Savignano di Rigo in
+Emilia-Romagna. Each station's municipality was checked by its coordinates
+against the official boundaries (Emilia-Romagna's against the region's own
+map of zones), with no mistakes.
+Still air keeps smog down in the plain, while the mountains may stay above
+it; the model could mistake that difference for an effect of the restrictions
+and distort *b*. The term altitude × boundary layer height (see "Weather
+variables") is there to prevent this.
+
+**No mobile stations:** the EEA's list of stations (copy of November 2024)
+has 95 in the two regions, and the 90 with data in the training seasons are
+exactly these, so there are none to add.
 
 ### Area used (decided by the student on 2026-12-09, after the search)
 
 - **Main answer: Piedmont and Emilia-Romagna**, the two regions with an
   official day-by-day record. Lombardy, Veneto and Pordenone are named in the
   writeup as left out, with the reason. Data start on 1 July 2021 (the
-  student's "earlier start" option was dropped: no earlier record follows the
-  current rules, and 2020-21 is a COVID winter).
+  student preferred an earlier start; the AI dropped it after the search found
+  that no earlier record follows the current rules, and 2020-21 is a COVID
+  winter).
 - **Extra: Lombardy with a rebuilt record.** Lombardy publishes its rules
   (checks on Monday and Thursday, level 1 and level 2 after a number of
   days over 50 µg/m³ of PM10, per province), so its levels can be rebuilt
@@ -343,6 +475,35 @@ in Piedmont) are left out, as decided.
   in Lombardy; and a rebuilt *P* is only an estimate of the true one, so
   this *b* is reported apart from the main answer.
 
+### Days with a restriction (counted on 2026-12-10)
+
+Training seasons only, from the restriction records, before looking at any
+pollution value. A cell is the number of days with any level above zero.
+
+| | 2021-22 | 2022-23 | 2023-24 | 2024-25 |
+| --- | --- | --- | --- | --- |
+| Piedmont, zone IT0118 (33 municipalities) | 38 | 40 | 33 | 29 |
+| Piedmont, zone IT0119 (268 municipalities) | 16 | 9 | 4 | 10 |
+| Piedmont, zone IT0120 (646 municipalities) | 10 | 0 | 0 | 5 |
+| Emilia-Romagna, from the least to the most affected province | 24–48 | 21–55 | 34–54 | 20–46 |
+
+Counting the two regions together, there are 234 days with a measure
+somewhere, in 24 separate waves (more than 7 days apart). Many stations
+share the same wave, so the 24 waves say more about how wide the range of
+*b* will be than the number of rows does. Piedmont's record has no row for
+11 days inside its seasons (2021-09-27, 2023-10-19 to 25, 2024-10-02,
+2024-10-24 and 25). The first one was found in the audit of 2026-12-11.
+
+**Days with no record are dropped** (decided by the student on 2026-12-10):
+on those 11 days we do not know *P*, so Piedmont's stations have no row.
+Their pollution still counts as "past days" for the days after. The same
+rule is applied to the five days at the edge of a season that no bulletin of
+Emilia-Romagna covers (2021-10-01, 2023-10-01 and 02, 2024-03-30 and 31;
+technical default set by the AI). This is about gaps *inside* a season only.
+**Outside the season, *P* is 0**: the measures cannot be switched on. Piedmont's
+season runs from 15 September to 15 April; Emilia-Romagna's from 1 October to
+30 April in 2021-22 and 2022-23, and to 31 March after that.
+
 ## Data cleaning rules
 
 Decided by the student on 2026-12-09, before downloading any data. The same
@@ -352,8 +513,17 @@ rules apply to training data and to the locked test set.
   no valid daily value that day; other stations are not affected.
 - **What "a day" is:** the same day the EEA uses for its daily values,
   because those values cannot be cut again. Hourly data (NO₂, weather) are
-  cut to match. The time zone is read from the EEA's documentation when
-  downloading. (Technical default set by the AI on 2026-12-10.)
+  cut to match. (Technical default set by the AI on 2026-12-10.) **A day runs
+  from 00:00 to 24:00 in Italian winter time (UTC+1), all year.** The EEA's
+  download page says that hourly data are in UTC+1 and that daily values keep
+  the time zone each country reports; the files fit this (daily values start
+  at 00:00, and no hour is missing when the clocks change; New Year's fireworks
+  show up in the hour labelled 00:00). For the daily
+  values, the EEA's list of stations gives UTC+1 for every Italian sampling
+  point. Weather
+  is in GMT, so a day's weather is the 24 hours from 23:00 GMT of the day
+  before; Open-Meteo's rain is the total of the hour *before* its time label,
+  so its labels go from 00:00 to 23:00 GMT (checked on 2026-12-11).
 - Values flagged as not valid by the EEA are dropped.
 - Negative values are dropped.
 - Values below 1 µg/m³, including 0, are set to 1 µg/m³, because the
@@ -394,12 +564,33 @@ probably a little better than the test shows.
 Decided by the student on 2026-12-09 (the student's idea). On strike days more
 people drive, so traffic and NO₂ may go up.
 
-- **Plan:** a yes/no "public transport strike in the station's municipality",
-  if we find an orderly record of strikes. Strikes are called per transport
-  company (or nationally), and there are far fewer companies than
-  municipalities, so the record should be manageable.
-- **Fallback:** if no such record exists, strikes stay out of the model. This
-  does not bias *b*, because strike days are not linked to restriction days.
+- **Plan:** a yes/no "public transport strike in the station's province"
+  (the calendar gives provinces, not municipalities).
+- **Hours, not yes/no** (decided by the student on 2026-12-11, before seeing
+  any effect): the value is the hours of strike that day divided by 24, so a
+  whole day counts 1, eight hours 0.33, four hours 0.17 and no strike 0.
+  This assumes that the effect grows in proportion to the hours.
+- **Record:** the calendar of the Commissione di garanzia sciopero, the
+  official authority, which says how long each strike lasts and leaves out
+  the ones that were called off. How many people really took part is not
+  recorded anywhere as a complete list, so the writeup will say so.
+- **What the record says** (2026-12-11, no pollution value read): of 1,248
+  strikes in Italy from July 2021 to June 2025, 395 concern our two regions.
+  Reading their pages one by one, 142 were left out because they hardly stop
+  passenger transport (freight trains, track maintenance, offices, health or
+  school workers, general strikes that exclude transport), were revoked, did
+  not take place in our provinces, or were general strikes of more than 24
+  hours (five, from 2 to 15 days, 33 days in all; decided by the student on
+  2026-12-11: service was probably only reduced and nobody recorded by how
+  much, so any number would be invented. Those days stay in the table). The
+  other 253 are in `data/strike-days.csv`, in three groups: buses, trams and
+  metro; trains; general. On a day with several strikes the longest counts,
+  and a strike across midnight is split between the two days.
+- **All three groups count** (decided by the student on 2026-12-11):
+  commuters who go to the city by train have to get there another way when
+  there are no trains. This gives 94 to 103 strike days per province in four
+  years (buses, trams and metro only would give 31 to 44; with general
+  strikes but no trains, 53 to 65).
 - **Idea for later:** a small separate question, "how much does NO₂ rise in
   Milan on strike days?"
 
@@ -416,7 +607,9 @@ in the contest above, each paired with all four calendar candidates:
 
 Rule, the same for all 8 combinations, so that their scores are compared on
 exactly the same rows: a row is used only if its station has all of the last
-7 days, and at least 4 of the 7 days before those.
+7 days, and at least 4 of the 7 days before those. In the PM2.5 and NO₂
+models the same rule holds for past PM10 (technical default set by the AI on
+2026-12-11).
 
 ## How sure we are of *b*
 
@@ -435,7 +628,11 @@ of single rows:
    the data. After the final fit on the training data, we find *N*, the
    number of days after which the model's errors at a station stop being
    related to each other: the first lag at which their correlation,
-   averaged over stations, falls below 0.1. The window length is *N*
+   averaged over stations, falls below 0.1. *N* is found in two ways and the
+   longer one is used (decided by the student on 2026-12-11, after the second
+   audit): as just said, and from the errors averaged over all stations day
+   by day. The second way can see an error shared by the whole plain, which
+   the local noise of each station may hide. The window length is *N*
    rounded up to a whole number of weeks (so each window has the same mix
    of weekdays), and at most 56 days, because with longer windows each
    resampled data set would hold too few windows. If *N* is over 56, the
@@ -455,7 +652,28 @@ These ranges are what the student's guesses are compared with. Days at the
 very start and end of the period fall into fewer windows, so they are picked
 a little less often; with four years of data this matters very little.
 
+## Warning check: the day before a restriction
+
+Decided by the student on 2026-12-11, before any fit, after the audit.
+Restrictions start when smog is *forecast*, and the forecast knows things our
+model does not see, so *b* may be pushed upwards. To look for signs of this,
+each model is fitted a second time with one more yes/no: "a restriction starts
+tomorrow" (*P* is 0 today and 1 tomorrow at that station). No restriction is
+active on that day, so its weight cannot be an effect of one.
+
+- If the weight is close to zero, there is no warning.
+- If it is clearly above zero, restrictions come on days already more polluted
+  than the model expects, and the writeup says that *b* is probably pushed
+  upwards.
+
+It is a warning, not a proof: that day's smog also helped to shape the
+forecast, so there can be false alarms. The main answer is never changed by it.
+
 ## The final test (on the locked test set, opened once)
+
+Piedmont's rule for switching the measures on changed on 2025-09-26 (see
+"Weather variables", checks), so in the test winter "measures on" means milder
+smog than in training. The writeup says so next to the test's score.
 
 Decided by the student on 2026-12-09. For each of the three models:
 
@@ -539,7 +757,14 @@ extra that is not done in time is named as not done.
 - **Restrictions follow forecasts.** Restrictions switch on when pollution is
   *expected* to stay high, using forecasts and the zone's reference
   stations, not only this station's past days. The model cannot see that
-  expectation, so *b* may come out closer to zero than the true effect.
+  expectation, so *b* is pushed upwards: a real fall may look smaller than it
+  is, or even like a rise. The range from the bootstrap does not include this
+  (corrected after the audit of 2026-12-11; before, it only said "closer to
+  zero").
+- **Bans that are always on** for the whole season are already in the calendar
+  and the baselines, so *b* measures only the extra emergency measures.
+- **One day.** The past days already hold part of the effect of a long episode,
+  so *b* is the effect of one day of restriction.
 - **Neighbours.** A town without restrictions may breathe cleaner air thanks
   to its neighbours' restrictions, which also pushes *b* towards zero.
 - **The contest is not repeated inside the bootstrap**, so the ranges for
