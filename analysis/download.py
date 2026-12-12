@@ -9,6 +9,8 @@ Run from the project folder, with the name of one source:
     .venv/bin/python -I analysis/download.py stations
     .venv/bin/python -I analysis/download.py weather    (after analysis/stations.py)
     .venv/bin/python -I analysis/download.py strikes
+    .venv/bin/python -I analysis/download.py measured_emilia    (after stations.py)
+    .venv/bin/python -I analysis/download.py measured_piedmont  (after stations.py)
 
 Pollution is asked for only up to the end of the training period, so the
 locked test set stays on the EEA's server until the final test.
@@ -266,6 +268,77 @@ def strike_details():
             time.sleep(1.5)
 
 
+# Weather measured by the two regions' own networks, for versions B and C.
+ARPAE_WEATHER = "https://dati-simc.arpae.it/opendata/osservati/meteo/storico/"
+ARPA_WEATHER = "https://utility.arpa.piemonte.it/meteoidro/"
+# Piedmont's names for the instruments: temperature, rain, humidity, wind speed.
+ARPA_SENSORS = ["TERMA", "PLUV", "IGRO", "VELS"]
+
+
+def measured_emilia():
+    """Download the measured weather of Emilia-Romagna, one file for each month."""
+    for month in months():
+        path = RAW / "measured" / "emilia" / f"{month}.json.gz"
+        if not path.exists():
+            save(path, read_url(f"{ARPAE_WEATHER}{month}.json.gz", timeout=900))
+            time.sleep(2)
+
+
+def months():
+    """The months of the training period, such as 2021-07."""
+    start = datetime.fromisoformat(LOCK["train"]["from"])
+    last = datetime.fromisoformat(LOCK["train"]["to"])
+    while start < last:
+        yield f"{start:%Y-%m}"
+        start = (start + timedelta(days=32)).replace(day=1)
+
+
+def measured_piedmont():
+    """Download daily measured weather near our Piedmont stations."""
+    path = RAW / "measured" / "piedmont-stations.json"
+    if not path.exists():
+        save(path, read_url(ARPA_WEATHER + "stazione_meteorologica/"))
+    weather_stations = json.loads(path.read_bytes())["results"]
+    with open(PROJECT / "data" / "stations.csv") as file:
+        places = [row for row in csv.DictReader(file) if row["region"] == "Piedmont"]
+    points = set()
+    for place in places:
+        for sensor in ARPA_SENSORS:
+            near = []
+            for station in weather_stations:
+                dates = [x for x in station["sensori_meteo"] if x["id_parametro"] == sensor]
+                starts = [x["data_inizio"] for x in dates]
+                ends = [x["data_fine"] or "9999" for x in dates]
+                if not dates or min(starts) > LOCK["train"]["from"]:
+                    continue
+                if max(ends) < LOCK["train"]["to"]:
+                    continue
+                south = station["latitudine_n_wgs84_d"] - float(place["latitude"])
+                east = station["longitudine_e_wgs84_d"] - float(place["longitude"])
+                # 1 degree is 111 km, but only 0.7 times as much from west to east.
+                near.append((111 * (south**2 + (0.7 * east) ** 2) ** 0.5, station))
+            near.sort(key=lambda pair: pair[0])
+            # The second nearest is there in case the first has long gaps.
+            points |= {x["fk_id_punto_misura_meteo"].split("/")[-2] for _, x in near[:2]}
+    print(len(points), "weather stations")
+    for point in sorted(points):
+        path = RAW / "measured" / "piedmont" / f"{point}.json"
+        if path.exists():
+            continue
+        days, url = [], (
+            f"{ARPA_WEATHER}dati_giornalieri_meteo/?fk_id_punto_misura_meteo={point}"
+            f"&data_min={LOCK['train']['from']}&data_max={LOCK['train']['to']}"
+        )
+        while url:
+            page = json.loads(read_url(url))
+            days += page["results"]
+            url = page["next"]
+            time.sleep(1)
+        assert all(LOCK["train"]["from"] <= x["data"] <= LOCK["train"]["to"] for x in days)
+        save(path, json.dumps(days).encode())
+
+
 if __name__ == "__main__":
-    sources = [piedmont, istat, emilia, eea, stations, weather, strikes, strike_details]
+    sources = [piedmont, istat, emilia, eea, stations, weather, strikes, strike_details,
+               measured_emilia, measured_piedmont]
     {source.__name__: source for source in sources}[sys.argv[1]]()
