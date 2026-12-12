@@ -87,6 +87,63 @@ values of *σ*, errors in the half-year with the larger *σ* count a little
 less: we fit, measure the two *σ*, fit again with those, and repeat until
 nothing changes. The contest and the reference model do the same.
 
+## The same-day comparison (the main result)
+
+Decided by the student on 2026-12-12, before seeing *b*, after a test with
+**fake restrictions**: the real pattern of restrictions moved to other days
+of the cold seasons, on days without a real one, 150 times (scores and fake
+effects only). A good method should find about 0% there. The model above
+found +2.4% for PM10, +1.9% for PM2.5 and +0.2% for NO₂: the stations with
+restrictions have dirtier winters than one baseline for the whole year
+expects, so a real fall would look about 2 points smaller than it is.
+
+Three ways were compared on the fake restrictions:
+
+| Way | What it adds | Fake effect PM10 / PM2.5 / NO₂ |
+| --- | --- | --- |
+| A | nothing: the model above, used in the contest | +2.4% / +1.9% / +0.2% |
+| B | a **winter baseline** for each station: a second baseline for October to March | +0.2% / +0.2% / +0.1% |
+| C | B, plus **one parameter for each day**, shared by all stations | +0.0% / −0.1% / −0.1% (narrowest range) |
+
+**C is the main result; B is the check in the writeup.** In C, each day
+has its own parameter, so a restriction is judged only by comparing, on
+the same day, stations with a restriction and stations without one: a
+**control group**, as in the studies on similar policies. Everything that
+is the same for the whole plain on that day cancels out by itself: weather
+that the model does not see, the forecasts the authorities used, the
+season, holidays, the trend across the years, the extraordinary period.
+These columns drop out of the model, because they no longer add anything.
+What stays are the parts that differ between stations on the same day: the
+weather at each station, past days, heating (its dates differ between
+towns), local holidays, strikes, the two baselines.
+
+How it is computed: from every column and from *y* we take away that day's
+mean over all stations. This gives exactly the same *b* as writing one
+column for each of the 1,461 days, because the two *σ* are the same for all
+stations on a day (checked on simulated data in `test_model.py same-day`).
+On SIMULATED pollution with a true *b* of −5% and dirtier winters where
+restrictions are more frequent, A found −2.7%, B −4.9% and C −5.1% (mean of
+20 data sets); C's 95% range contained the true *b* 93 times out of 100, both
+with and without noise shared by the whole plain that lasts several days.
+The bootstrap resamples whole days, so it does not change. *N* comes only
+from the errors at each station: the mean of all stations is zero by
+construction.
+
+The calendar and past days are still those chosen by the contest. The
+contest itself (way A) cannot be rerun for C, because a day of 2024-25 has
+no parameter of its own before it is seen.
+
+## Saving the result
+
+Decided by the student on 2026-12-12 (finding 5 of the audit of 2026-12-11).
+`model.py fit` computes *b* and all the checks and **saves them without
+printing them**, so the student chooses when to look (`model.py show`). Each
+run gets its own file in `analysis/results/`, named by date and time and by
+the commit of the code, for example `fit-2026-12-13-0930-abc1234.json`; the
+name ends in `-changed` if the code had changes not yet committed. The file
+also holds the number of repeats and the seed, so the run can be repeated
+exactly. The PDF and its figure read the numbers from this file.
+
 ## Comparison with the student's guess
 
 - PM10: the student is 75% sure that the effect is between −15% and +15%.
@@ -112,10 +169,32 @@ Decided by the student on 2026-12-09: the main source is a weather
 reanalysis (ERA5 from Copernicus, a reconstruction of past weather on a grid
 of about 25 km, through Open-Meteo), taken at each station's location.
 Open-Meteo's default mixes several weather models, so we ask for ERA5 alone
-(found in the audit of 2026-12-09). As a check, for the
-stations that also measure weather on site, we estimate *b* again with the
-on-site weather. If the two estimates are close, the reanalysis is good
-enough.
+(found in the audit of 2026-12-09).
+
+**Changed by the student on 2026-12-11, before seeing *b*: version C.** The
+air stations almost never measure the weather themselves, so the AI paired
+each one with the nearest stations of the regional weather networks (Arpae
+Emilia-Romagna, Arpa Piemonte). A contest on the 2024-25 season (scores only)
+compared A, the reconstructed weather; B, the measured one; and C, both (the
+student's idea). C won for all three pollutants. In its final form (chosen by
+the student after a second comparison, scores only):
+
+- the reconstructed weather stays, with all its variables;
+- four more numbers, for temperature, humidity, rain and wind speed: what the
+  nearest weather station *with a value that day* measured, minus the
+  reconstructed value, minus the usual difference between the two for that
+  pair of stations. They are 0 when nothing is measured, so on those days the
+  model uses the reconstructed weather alone, and no row is lost;
+- limits (set by the AI, then checked): at most 20 km away (30 km for wind,
+  because up to there a measured wind predicts another station's wind better
+  than the reconstructed one does), at most 200 m higher or lower, and a value
+  on at least half of the days; humidity readings of 101-105% (saturated air)
+  count as 100%, higher ones are dropped. `analysis/measured_weather.py`,
+  pairs and usual differences in `analysis/weather-pairs.csv` (kept for the
+  locked test).
+
+Checks in the writeup: *b* with the reconstructed weather alone (version A),
+and *b* on the days that have all four measured values.
 
 ## Months
 
@@ -773,13 +852,16 @@ Decided by the student on 2026-12-10. The main answer is computed first; any
 extra that is not done in time is named as not done.
 
 - **Text:** the question and the guesses, the data, the model, the final
-  test, the limits, the sources.
+  test, the limits, the sources; the test with fake restrictions and why it
+  led to the same-day comparison (added on 2026-12-12).
 - **Figure 1:** the effect of restrictions on the three pollutants, with
   the ranges.
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
 - **One line each:** calibration at the other five thresholds; Lombardy
   with a rebuilt record; the two separate terms (heating bans, traffic
-  ban); one *b* per region; the check with on-site weather; the check with
+  ban); one *b* per region; way B (own winter baseline, no same-day
+  comparison); *b* with the reconstructed weather alone and on days with all
+  the measured weather; the check with
   the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows.
 - **On GitHub, linked from the PDF:** all the details and full numbers.
 
@@ -791,13 +873,18 @@ extra that is not done in time is named as not done.
   expectation, so *b* is pushed upwards: a real fall may look smaller than it
   is, or even like a rise. The range from the bootstrap does not include this
   (corrected after the audit of 2026-12-11; before, it only said "closer to
-  zero").
+  zero"). The same-day comparison removes the part of the forecast that is
+  the same for the whole plain, but not the differences between zones.
 - **Bans that are always on** for the whole season are already in the calendar
   and the baselines, so *b* measures only the extra emergency measures.
 - **One day.** The past days already hold part of the effect of a long episode,
   so *b* is the effect of one day of restriction.
 - **Neighbours.** A town without restrictions may breathe cleaner air thanks
-  to its neighbours' restrictions, which also pushes *b* towards zero.
+  to its neighbours' restrictions, which also pushes *b* towards zero. This
+  matters more in the same-day comparison, whose control group is made of
+  those towns.
+- **Restrictions on paper.** *P* says a restriction was in force, not how
+  many people followed it: *b* is the effect of declaring it.
 - **The contest is not repeated inside the bootstrap**, so the ranges for
   *b* are slightly too narrow.
 - **Scores** are compared only within one pollutant and on the same rows.

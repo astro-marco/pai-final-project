@@ -1,0 +1,14 @@
+{
+  "PM10": [
+    "D",
+    "seven days and the week before"
+  ],
+  "PM2.5": [
+    "D",
+    "seven days and the week before"
+  ],
+  "NO2": [
+    "D",
+    "seven days and the week before"
+  ]
+}
