@@ -334,8 +334,11 @@ def run_fit():
             checks["without the new instruments"] = summary(
                 estimate(rows[rows["new_instrument"] == 0].reset_index(drop=True), *combination))
         known = rows[rows["eve"].notna()].reset_index(drop=True)
-        checks["warning check, the day before a restriction starts"] = summary(
-            estimate(known, *combination, extra=("eve",)))
+        warning = summary(estimate(known, *combination, extra=("eve",)))
+        # The rule of MODEL.md, "Warning check": only a whole 95% range on one side counts.
+        warning["alarm"] = ("above zero" if warning["low_percent"] > 0 else
+                            "below zero" if warning["high_percent"] < 0 else "none")
+        checks["warning check, the day before a restriction starts"] = warning
         saved["pollutants"][name] = {"calendar": combination[0], "past_days": combination[1],
                                      "result": main, "checks": checks}
     RESULTS.mkdir(exist_ok=True)
@@ -368,6 +371,8 @@ def run_show():
               f" sigma {r['sigma_cold']:.3f} in the cold half, {r['sigma_warm']:.3f} in the warm one")
         for label, check in part["checks"].items():
             line("check, " + label, check)
+            if "alarm" in check:
+                print(f"    alarm (rule of MODEL.md): {check['alarm']}")
 
 
 if __name__ == "__main__":

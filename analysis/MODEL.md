@@ -769,7 +769,20 @@ active on that day, so its weight cannot be an effect of one.
 - If it is clearly above zero (its whole 95% range, from the same bootstrap,
   is above zero: decided by the student on 2026-12-11), restrictions come on days already more polluted
   than the model expects, and the writeup says that *b* is probably pushed
-  upwards.
+  upwards (the effect of restrictions looks smaller than it is).
+- If it is clearly below zero (its whole 95% range is below zero: decided by
+  the student on 2026-12-13, before any fit), restrictions come on days
+  already cleaner than the model expects (for example, smog has just peaked),
+  and the writeup says that *b* is probably pushed downwards (the effect looks
+  bigger than it is).
+- The weight is reported in the writeup as a check, but it is **not** used as
+  the size of the bias, and *b* is not corrected with it (the student chose
+  this option, A, over also reading the weight as the size, C): the day before
+  is partly chosen *because* its smog is high, and the forecast's hidden
+  knowledge may not be the same on the day before as on the days with
+  restrictions.
+- The program writes the verdict itself ("above zero", "below zero" or
+  "none"), so the rule is not applied by eye.
 
 It is a warning, not a proof: that day's smog also helped to shape the
 forecast, so there can be false alarms. The main answer is never changed by it.
