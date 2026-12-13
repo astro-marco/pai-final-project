@@ -7,12 +7,14 @@ Run from the project folder, after table.py:
     .venv/bin/python -I analysis/model.py fit       # computes b and saves it, without printing it
     .venv/bin/python -I analysis/model.py show      # prints the last saved result (shows b)
 
-Three ways to compare (MODEL.md, "The same-day comparison"):
-  A  each station against what the model expects for it (the model of the contest);
-  B  as A, with a winter baseline of its own for each station;
-  C  as B, with one parameter for each day: on each day, stations with a
-     restriction are compared with stations without one. The student's choice
-     for the result (2026-12-12); B is the check.
+Three ways (MODEL.md, "Winter baseline and same-day comparison"):
+  A  "one baseline": one baseline for each instrument, the same all year;
+  B  "winter baseline": as A, with a second baseline for October to March.
+     The main model: it gives b, and it is the one tested on the locked test
+     set (the student's choice, 2026-12-13);
+  C  "same day": as B, with one parameter for each day, so that on each day
+     stations with a restriction are compared with stations without one.
+     It cannot predict new days; it is a check on b.
 
 The test with made-up data, where the true b is known, is in test_model.py.
 """
@@ -139,7 +141,7 @@ def score(errors, sigmas):
 
 # --------------------------------------------------------------- the contest
 
-def contest(rows, entrants=None):
+def contest(rows, entrants=None, winter=True):
     """The mean score per row of each entrant on the 2024-25 season.
 
     An entrant is a calendar and past days, or those and a version of the weather.
@@ -152,7 +154,7 @@ def contest(rows, entrants=None):
     y, cold = rows["y"].to_numpy(), rows["cold_half"].to_numpy()
     scores = {}
     for entrant in entrants:
-        x = design(rows, *entrant[:2], weather=(*entrant, "C")[2]).to_numpy()
+        x = design(rows, *entrant[:2], weather=(*entrant, "C")[2], winter=winter).to_numpy()
         weights, sigma = solve(sums(x[before], y[before], cold[before]))
         errors = y[~before] - x[~before] @ weights
         scores[entrant] = score(errors, sigma[cold[~before]]).mean()
@@ -234,7 +236,7 @@ def percent(weight):
     return 100 * (10**weight - 1)
 
 
-def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weather="C", way="C"):
+def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weather="C", way="B"):
     """Fit the model; return b, its bootstrap values, and what is needed to describe them.
 
     `way` is A, B or C, as at the top of this file.
@@ -310,7 +312,7 @@ def run_fit():
     tables, low_floor = load(), load("table-floor-0.37.parquet")
     saved = {"made": made.isoformat(timespec="seconds"), "code_commit": commit,
              "code_changed_since_commit": changed, "repeats": REPEATS, "seed": SEED,
-             "way": "C, same-day comparison (MODEL.md)", "pollutants": {}}
+             "way": "B, winter baseline (MODEL.md)", "pollutants": {}}
     for name, rows in tables.items():
         combination = winners[name]
         print(f"{name}: calendar {combination[0]}, {combination[1]} ...", flush=True)
@@ -323,7 +325,7 @@ def run_fit():
         main["N_days_by_station"] = int(result["N"][0])
         main["sigma_cold"], main["sigma_warm"] = (round(float(v), 4) for v in result["sigma"][::-1])
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
-        checks["B, own winter baseline but no same-day comparison"] = summary(estimate(rows, *combination, way="B"))
+        checks["same day: one parameter for each day"] = summary(estimate(rows, *combination, way="C"))
         checks["only reconstructed weather"] = summary(estimate(rows, *combination, weather="A"))
         checks["only days with all the measured weather"] = summary(
             estimate(rows[rows["complete"]].reset_index(drop=True), *combination))

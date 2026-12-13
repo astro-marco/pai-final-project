@@ -23,7 +23,11 @@ each monitoring station *s* and each day *t*:
 2. The expected value of *y(s, t)* is the sum of these parts:
    - the station's **baseline**, *a(s)*: how polluted it usually is (often
      called the *bias* of a model; here each station has its own, so there is
-     no extra one for all);
+     no extra one for all), and its **winter baseline**: how much more
+     polluted it usually is from October to March (added on 2026-12-13, see
+     "Winter baseline and same-day comparison"). Strictly, both belong to the
+     instrument: a station whose instrument was replaced has one pair for
+     each;
    - the day's **weather**: each weather variable has its own weight *w*,
      plus one extra weight for *station altitude × boundary layer height*
      (see "Weather variables");
@@ -61,13 +65,14 @@ each monitoring station *s* and each day *t*:
 
 In one line:
 
-y(s, t) ~ Normal( a(s) + Σ w·weather + Σ g·calendar + Σ c·past days + h·strike + k·years + e·extraordinary + b·P(s, t) ,  σ(half-year) )
+y(s, t) ~ Normal( a(s) + a_winter(s)·cold half + Σ w·weather + Σ g·calendar + Σ c·past days + h·strike + k·years + e·extraordinary + b·P(s, t) ,  σ(half-year) )
 
 ## The parameters, in words
 
 | Parameter | What it means |
 | --- | --- |
-| *a(s)*, one per station | The station's baseline |
+| *a(s)*, one per instrument (91 for PM10, 56 for PM2.5, 88 for NO₂) | The station's baseline |
+| *a_winter(s)*, one per instrument | How much more polluted the station usually is from October to March |
 | *w*, one per weather variable (8), plus one for altitude × boundary layer height | How much that variable raises or lowers pollution; the extra one says how that of the boundary layer changes with altitude |
 | *g*, one per calendar term (6 to 53, by contest) | How much that part of the calendar raises or lowers pollution |
 | *c*, one per past day or past week (4 or 8, by contest; twice as many in the PM2.5 and NO₂ models, which also see past PM10) | How much of the previous days' pollution carries over to today |
@@ -87,51 +92,52 @@ values of *σ*, errors in the half-year with the larger *σ* count a little
 less: we fit, measure the two *σ*, fit again with those, and repeat until
 nothing changes. The contest and the reference model do the same.
 
-## The same-day comparison (the main result)
+## Winter baseline and same-day comparison
 
-Decided by the student on 2026-12-12, before seeing *b*, after a test with
-**fake restrictions**: the real pattern of restrictions moved to other days
-of the cold seasons, on days without a real one, 150 times (scores and fake
-effects only). A good method should find about 0% there. The model above
-found +2.4% for PM10, +1.9% for PM2.5 and +0.2% for NO₂: the stations with
-restrictions have dirtier winters than one baseline for the whole year
-expects, so a real fall would look about 2 points smaller than it is.
+**The main model has a winter baseline** (decided by the student on
+2026-12-13, before seeing *b*). This came out of a test with **fake
+restrictions**: the real pattern of restrictions moved to other days of the
+cold seasons, on days without a real one, 150 times (scores and fake effects
+only). A good method should find about 0% there. With one baseline for the
+whole year it found +2.4% for PM10, +1.9% for PM2.5 and +0.2% for NO₂: the
+stations with restrictions have dirtier winters than one baseline expects,
+so a real fall would look about 2 points smaller than it is.
 
-Three ways were compared on the fake restrictions:
+Three models were compared (names chosen with the student, used from now on):
 
-| Way | What it adds | Fake effect PM10 / PM2.5 / NO₂ |
-| --- | --- | --- |
-| A | nothing: the model above, used in the contest | +2.4% / +1.9% / +0.2% |
-| B | a **winter baseline** for each station: a second baseline for October to March | +0.2% / +0.2% / +0.1% |
-| C | B, plus **one parameter for each day**, shared by all stations | +0.0% / −0.1% / −0.1% (narrowest range) |
+| Name | What it has | Fake effect PM10 / PM2.5 / NO₂ | Predicts new days? |
+| --- | --- | --- | --- |
+| **One baseline** | one baseline for each instrument, the same all year (the model of the first contest) | +2.4% / +1.9% / +0.2% | yes |
+| **Winter baseline** | a second baseline for each instrument, for October to March | +0.2% / +0.2% / +0.1% | yes |
+| **Same day** | the winter baseline, plus one parameter for each day shared by all stations | +0.0% / −0.1% / −0.1% (narrowest range) | **no** |
 
-**C is the main result; B is the check in the writeup.** In C, each day
-has its own parameter, so a restriction is judged only by comparing, on
-the same day, stations with a restriction and stations without one: a
-**control group**, as in the studies on similar policies. Everything that
-is the same for the whole plain on that day cancels out by itself: weather
-that the model does not see, the forecasts the authorities used, the
-season, holidays, the trend across the years, the extraordinary period.
-These columns drop out of the model, because they no longer add anything.
-What stays are the parts that differ between stations on the same day: the
-weather at each station, past days, heating (its dates differ between
-towns), local holidays, strikes, the two baselines.
-
-How it is computed: from every column and from *y* we take away that day's
-mean over all stations. This gives exactly the same *b* as writing one
-column for each of the 1,461 days, because the two *σ* are the same for all
-stations on a day (checked on simulated data in `test_model.py same-day`).
 On SIMULATED pollution with a true *b* of −5% and dirtier winters where
-restrictions are more frequent, A found −2.7%, B −4.9% and C −5.1% (mean of
-20 data sets); C's 95% range contained the true *b* 93 times out of 100, both
-with and without noise shared by the whole plain that lasts several days.
-The bootstrap resamples whole days, so it does not change. *N* comes only
-from the errors at each station: the mean of all stations is zero by
-construction.
+restrictions are more frequent, they found −2.7%, −4.9% and −5.1% (mean of
+20 data sets); the same-day model's 95% range contained the true *b* 93
+times out of 100 (`test_model.py same-day`).
 
-The calendar and past days are still those chosen by the contest. The
-contest itself (way A) cannot be rerun for C, because a day of 2024-25 has
-no parameter of its own before it is seen.
+**The winter baseline is the main model: it gives *b* and it is the one
+tested on the locked test set.** On 2026-12-12 the student had first chosen
+the same-day model for *b*. The AI had not said that it cannot predict new
+days: each day's parameter is learned from all stations' pollution that day,
+so for a day not yet seen it would need the answer. The student noticed,
+and chose on 2026-12-13 one model for everything, so that the model that
+passes the test is the one that gives the answer.
+
+**The same-day model is a check in the writeup.** On each day it compares
+stations with a restriction and stations without one (a **control group**,
+as in the studies on similar policies), so everything that is the same for
+the whole plain that day cancels out: weather the model does not see, the
+forecasts the authorities used, the season. If its *b* is close to the main
+one, these did not move the answer. How it is computed: from every column
+and from *y* we take away that day's mean over all stations, which gives
+exactly the same *b* as one column for each of the 1,461 days (checked on
+simulated data); columns that are the same for all stations on a day drop
+out. Its *N* comes only from the errors at each station.
+
+The contest was run again with the winter baseline (2026-12-13, scores
+only): the winner is the same for all three pollutants, calendar D with seven
+days and the week before.
 
 ## Saving the result
 
@@ -143,6 +149,11 @@ the commit of the code, for example `fit-2026-12-13-0930-abc1234.json`; the
 name ends in `-changed` if the code had changes not yet committed. The file
 also holds the number of repeats and the seed, so the run can be repeated
 exactly. The PDF and its figure read the numbers from this file.
+
+**Which run goes in the PDF** (decided by the student on 2026-12-12, before
+any run): the first run made with committed code (a name without
+`-changed`). The model is run again only if an error is found in the
+program; then the PDF gives both runs and the reason. No run is deleted.
 
 ## Comparison with the student's guess
 
@@ -853,14 +864,13 @@ extra that is not done in time is named as not done.
 
 - **Text:** the question and the guesses, the data, the model, the final
   test, the limits, the sources; the test with fake restrictions and why it
-  led to the same-day comparison (added on 2026-12-12).
+  led to the winter baseline (added on 2026-12-12, changed on 2026-12-13).
 - **Figure 1:** the effect of restrictions on the three pollutants, with
   the ranges.
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
 - **One line each:** calibration at the other five thresholds; Lombardy
   with a rebuilt record; the two separate terms (heating bans, traffic
-  ban); one *b* per region; way B (own winter baseline, no same-day
-  comparison); *b* with the reconstructed weather alone and on days with all
+  ban); one *b* per region; *b* from the same-day model; *b* with the reconstructed weather alone and on days with all
   the measured weather; the check with
   the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows.
 - **On GitHub, linked from the PDF:** all the details and full numbers.
@@ -873,16 +883,16 @@ extra that is not done in time is named as not done.
   expectation, so *b* is pushed upwards: a real fall may look smaller than it
   is, or even like a rise. The range from the bootstrap does not include this
   (corrected after the audit of 2026-12-11; before, it only said "closer to
-  zero"). The same-day comparison removes the part of the forecast that is
-  the same for the whole plain, but not the differences between zones.
+  zero"). The same-day check removes the part of the forecast that is the
+  same for the whole plain, but not the differences between zones.
 - **Bans that are always on** for the whole season are already in the calendar
   and the baselines, so *b* measures only the extra emergency measures.
 - **One day.** The past days already hold part of the effect of a long episode,
   so *b* is the effect of one day of restriction.
 - **Neighbours.** A town without restrictions may breathe cleaner air thanks
   to its neighbours' restrictions, which also pushes *b* towards zero. This
-  matters more in the same-day comparison, whose control group is made of
-  those towns.
+  matters more in the same-day check, whose control group is made of those
+  towns.
 - **Restrictions on paper.** *P* says a restriction was in force, not how
   many people followed it: *b* is the effect of declaring it.
 - **The contest is not repeated inside the bootstrap**, so the ranges for
