@@ -114,7 +114,7 @@ Three models were compared (names chosen with the student, used from now on):
 On SIMULATED pollution with a true *b* of −5% and dirtier winters where
 restrictions are more frequent, they found −2.7%, −4.9% and −5.1% (mean of
 20 data sets); the same-day model's 95% range contained the true *b* 93
-times out of 100 (`test_model.py same-day`).
+times out of 100 (`test_main_model.py same-day`).
 
 **The winter baseline is the main model: it gives *b* and it is the one
 tested on the locked test set.** On 2026-12-12 the student had first chosen
@@ -139,11 +139,25 @@ The contest was run again with the winter baseline (2026-12-13, scores
 only): the winner is the same for all three pollutants, calendar D with seven
 days and the week before.
 
+## Where the code is
+
+Split on 2026-12-13 at the student's request, so that each file does one
+thing (moving the code changed no number: checked on the contest scores and
+on SIMULATED pollution):
+
+| File | What it holds |
+|---|---|
+| `analysis/main_model.py` | the main model, the one that answers the question: its columns, the formula for the parameters, the score, the contest |
+| `analysis/uncertainty.py` | how sure we are of *b*: the block bootstrap and the window length |
+| `analysis/results.py` | the commands: `contest`, `weather`, `fit` (computes and saves *b* and every check) and `show` |
+| `analysis/check_network.py` | the check with the neural network (to be written) |
+| `analysis/test_main_model.py` | the test of the main model on SIMULATED pollution |
+
 ## Saving the result
 
 Decided by the student on 2026-12-12 (finding 5 of the audit of 2026-12-11).
-`model.py fit` computes *b* and all the checks and **saves them without
-printing them**, so the student chooses when to look (`model.py show`). Each
+`results.py fit` computes *b* and all the checks and **saves them without
+printing them**, so the student chooses when to look (`results.py show`). Each
 run gets its own file in `analysis/results/`, named by date and time and by
 the commit of the code, for example `fit-2026-12-13-0930-abc1234.json`; the
 name ends in `-changed` if the code had changes not yet committed. The file
