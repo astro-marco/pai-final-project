@@ -803,6 +803,30 @@ close, the straight lines are good enough; if not, the writeup says so. Both
 are reported, whatever they are. The size of the network is fixed before it is
 trained.
 
+**How, decided by the student on 2026-12-13, before any fit**, after reading
+what researchers do (Chernozhukov et al. 2018, "Double/debiased machine
+learning"; Farrell, Liang and Misra 2021, Econometrica):
+
+- **Method A, "two predictions".** Fitting the network and *b* together (the
+  formula above) is the "naive" way those papers warn against: the network is
+  held back so that it does not learn noise, and what it fails to learn about
+  the weather ends up in *b*. Instead, one network predicts the pollution and
+  another predicts *P* from the same inputs (weather, calendar, past days),
+  each for a season it was not trained on (one season at a time). *b* is then
+  the straight-line slope between the two "surprises": pollution minus its
+  prediction, and *P* minus its prediction. The last step is a straight line,
+  so *b* gets a 95% range from the same bootstrap as the main answer.
+- **Three sizes, fixed now and all reported:** one hidden layer with 2, 8 and
+  32 neurons (2 and 8 are the sizes used by Chernozhukov et al.; Farrell et
+  al. report every size they tried). No size is chosen, so nothing can be
+  tuned to the result. With three pollutants, that is nine *b*.
+- **Still to decide before the fit:** when a *b* of the network counts as
+  "close" to the main one. The other details (training length, how the
+  stations' baselines enter) are fixed before the first training and written
+  here.
+- **Not the answer:** the main model stays the only one that gives the answer
+  and the only one tested on the locked test set.
+
 ## The final test (on the locked test set, opened once)
 
 Piedmont's rule for switching the measures on changed on 2025-09-26 (see
