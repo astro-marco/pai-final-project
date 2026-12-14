@@ -2,6 +2,7 @@
 
     .venv/bin/python -I analysis/test_fake_restrictions.py        # 150 fake calendars per pollutant
     .venv/bin/python -I analysis/test_fake_restrictions.py try    # 2 fake calendars of PM10, to check it runs
+    .venv/bin/python -I analysis/test_fake_restrictions.py try 8 4   # 8 fake calendars of PM10 on 4 processes
 
 The "placebo laws" of Bertrand, Duflo and Mullainathan (2004), as in MODEL.md,
 "Is the range as wide as it should be?". The real calendar of restrictions is
@@ -36,13 +37,14 @@ LENGTHS = (14, 28, 56)  # tried after the rule's window, in this order
 PASS = 136  # out of 150; below this, a range that is really 95% would be this rare less than once in 100
 DISTANCE = 30  # the moved calendar is at least this many cold days away from the real one
 OUT = PROJECT / "analysis" / "fake-restrictions.json"
-PROCESSES = 8
+PROCESSES = 4  # more do not help much: they share the same memory (8 were only 15% faster)
 
 TABLES, WINNERS = {}, {}
 
 
 def start():
     """Run once in each process: the tables and the contest's winners."""
+    os.nice(15)  # low priority, so that the computer stays usable; the numbers do not change
     TABLES.update(load())
     WINNERS.update(json.loads((PROJECT / "analysis" / "contest.json").read_text()))
 
@@ -100,16 +102,17 @@ def decide(fakes):
 
 
 def main():
-    trying = sys.argv[1:] == ["try"]
+    trying = sys.argv[1:2] == ["try"]
     names = ("PM10",) if trying else POLLUTANTS
-    count = 2 if trying else FAKES
+    count = int(sys.argv[2]) if trying and len(sys.argv) > 2 else 2 if trying else FAKES
+    processes = int(sys.argv[3]) if trying and len(sys.argv) > 3 else PROCESSES
     start()
     jobs = [(name, number, move) for name in names
             for number, move in enumerate(moves(TABLES[name], count, SEED))]
     commit, changed = code_version()
     made = datetime.now()
     done = {name: {} for name in names}
-    with ProcessPoolExecutor(max_workers=min(PROCESSES, len(jobs)), initializer=start) as pool:
+    with ProcessPoolExecutor(max_workers=min(processes, len(jobs)), initializer=start) as pool:
         for k, future in enumerate(as_completed([pool.submit(one_fake, job) for job in jobs]), 1):
             name, number, fake = future.result()
             done[name][number] = fake

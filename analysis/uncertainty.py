@@ -10,7 +10,7 @@ range. The window length comes from the data (window_length).
 import numpy as np
 import pandas as pd
 
-from main_model import DAYS, FIRST, LAST, solve
+from main_model import DAYS, FIRST, LAST
 
 REPEATS = 1000
 SEED = 2026
@@ -65,19 +65,91 @@ def daily_sums(x, y, cold, day):
     return xx, xy, yy, count, half
 
 
-def bootstrap(daily, length, column=0, repeats=REPEATS, seed=SEED):
-    """`repeats` values of one parameter (column 0 is b), one for each new data set."""
-    xx, xy, yy, count, half = daily
-    size = xy.shape[1]
+def windows_times(length, repeats, seed):
+    """How many times each day is picked in each new data set: `repeats` rows of DAYS numbers."""
     random = np.random.default_rng(seed)
     windows = round(DAYS / length)
-    values = []
-    for _ in range(repeats):
+    times = np.zeros((repeats, DAYS))
+    for r in range(repeats):
         starts = random.integers(0, DAYS - length + 1, windows)
-        times = np.bincount((starts[:, None] + np.arange(length)).ravel(), minlength=DAYS).astype(float)
-        halves = []
-        for h in (0, 1):
-            t = times * (half == h)
-            halves.append(((t @ xx).reshape(size, size), t @ xy, t @ yy, t @ count))
-        values.append(solve(halves)[0][column])
-    return np.array(values)
+        times[r] = np.bincount((starts[:, None] + np.arange(length)).ravel(), minlength=DAYS)
+    return times
+
+
+def solve_many(xx, xy, yy, n):
+    """main_model.solve for many data sets at once: the same formula and the same stopping rule.
+
+    xx: (R, 2, k, k), xy: (R, 2, k), yy and n: (R, 2), for the warm (0) and the cold (1) half.
+    """
+    repeats, _, k, _ = xx.shape
+    sigma = np.ones((repeats, 2))
+    used = (xx[:, 0].diagonal(axis1=1, axis2=2) + xx[:, 1].diagonal(axis1=1, axis2=2)) > 0
+    # Two identical columns (in a data set where an instrument has only winter days, its two
+    # baselines are equal): the second is left out. main_model.solve, with lstsq, would split
+    # the weight between the two; the predictions, the sigmas and every other weight (b among
+    # them) are the same either way.
+    total = xx[:, 0] + xx[:, 1]
+    d = np.sqrt(np.maximum(total.diagonal(axis1=1, axis2=2), 1e-300))
+    alike = np.triu(np.abs(total / (d[:, :, None] * d[:, None, :])), 1)
+    used &= ~((alike > 1 - 1e-12) & used[:, :, None] & used[:, None, :]).any(axis=1)
+    weights_out, sigma_out = np.zeros((repeats, k)), np.zeros((repeats, 2))
+    active = np.arange(repeats)
+    eye = np.eye(k)
+    for _ in range(100):
+        s2 = sigma[active] ** 2
+        left = xx[active, 0] / s2[:, 0, None, None] + xx[active, 1] / s2[:, 1, None, None]
+        right = xy[active, 0] / s2[:, 0, None] + xy[active, 1] / s2[:, 1, None]
+        u = used[active]
+        some = np.flatnonzero(~u.all(axis=1))  # data sets with a column left out: usually few
+        if some.size:
+            left[some] = np.where(u[some, :, None] & u[some, None, :], left[some], eye)
+            right[some] = np.where(u[some], right[some], 0.0)
+        # Bring all columns to the same size, for the computer's precision, as in main_model.solve.
+        scale = np.sqrt(left.diagonal(axis1=1, axis2=2))
+        a, b = left / (scale[:, :, None] * scale[:, None, :]), right / scale
+        try:
+            w = np.linalg.solve(a, b[..., None])[..., 0]
+            bad = ~np.isfinite(w).all(axis=1) | (np.abs(w).max(axis=1) > 1e8)
+        except np.linalg.LinAlgError:
+            w, bad = np.zeros_like(b), np.ones(len(b), dtype=bool)
+        for i in np.flatnonzero(bad):  # what solve cannot do well: lstsq, as main_model.solve
+            w[i] = np.linalg.lstsq(a[i], b[i], rcond=1e-10)[0]
+        w = np.where(u, w / scale, 0.0)
+        squares = (yy[active] - 2 * np.einsum("rk,rhk->rh", w, xy[active])
+                   + np.einsum("rk,rhkl,rl->rh", w, xx[active], w))
+        new = np.sqrt(squares / n[active])
+        done = np.abs(new / sigma[active] - 1).max(axis=1) < 1e-9
+        sigma[active] = new
+        weights_out[active[done]], sigma_out[active[done]] = w[done], new[done]
+        active = active[~done]
+        if active.size == 0:
+            return weights_out, sigma_out
+    raise RuntimeError("the two sigmas do not settle")
+
+
+def bootstrap(daily, length, column=0, repeats=REPEATS, seed=SEED, chunk=100):
+    """`repeats` values of one parameter (column 0 is b), one for each new data set.
+
+    The new data sets are summed `chunk` at a time, so that the big table of daily sums
+    is read once for many of them (much faster; the values are the same as summing one
+    data set at a time, checked in test_main_model.py). X'X is symmetric, so only its
+    upper half is summed, and each half of the year only over its own days.
+    """
+    xx, xy, yy, count, half = daily
+    k = xy.shape[1]
+    upper, lower = np.triu_indices(k), np.tril_indices(k, -1)
+    days = [np.flatnonzero(half == h) for h in (0, 1)]
+    parts = [(xx[d][:, upper[0] * k + upper[1]], xy[d], yy[d], count[d]) for d in days]
+    times = windows_times(length, repeats, seed)
+    values = []
+    for first in range(0, repeats, chunk):
+        t = times[first:first + chunk]
+        XX = np.zeros((len(t), 2, k, k))
+        XY, YY, N = np.zeros((len(t), 2, k)), np.zeros((len(t), 2)), np.zeros((len(t), 2))
+        for h, (pxx, pxy, pyy, pn) in enumerate(parts):
+            th = t[:, days[h]]
+            XX[:, h][:, upper[0], upper[1]] = th @ pxx
+            XY[:, h], YY[:, h], N[:, h] = th @ pxy, th @ pyy, th @ pn
+        XX[:, :, lower[0], lower[1]] = XX[:, :, lower[1], lower[0]]
+        values.append(solve_many(XX, XY, YY, N)[0][:, column])
+    return np.concatenate(values)

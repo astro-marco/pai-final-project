@@ -2,6 +2,7 @@
 
     .venv/bin/python -I analysis/test_main_model.py            # the model of the contest (A)
     .venv/bin/python -I analysis/test_main_model.py same-day   # the same-day comparison (C)
+    .venv/bin/python -I analysis/test_main_model.py batched    # the fast bootstrap against a slow, plain one
 
 Weather, calendar, past days and restrictions are the real ones, but the
 pollution of each day is made up by the computer from weights we choose. So we
@@ -144,5 +145,26 @@ def same_day():
               f"half width {100 * (10 ** (np.mean(widths) / 2) - 1):.1f}%", flush=True)
 
 
+def batched():
+    """uncertainty.bootstrap (many data sets at once) against the plain way, one data set at a
+    time with main_model.solve, on the same windows: the values must agree."""
+    rows = main_model.load()["PM2.5"].drop(columns="y")
+    rows["y"] = np.random.default_rng(3).normal(1.2, 0.2, len(rows))  # SIMULATED pollution
+    x = main_model.design(rows, "D", "seven days and the week before", winter=True).to_numpy()
+    y, cold = rows["y"].to_numpy(), rows["cold_half"].to_numpy()
+    day = (rows["day"] - main_model.FIRST).dt.days.to_numpy()
+    xx, xy, yy, count, half = daily = uncertainty.daily_sums(x, y, cold, day)
+    size = x.shape[1]
+    for length in (7, 56):
+        fast = uncertainty.bootstrap(daily, length, repeats=40, seed=5)
+        plain = []
+        for times in uncertainty.windows_times(length, 40, seed=5):
+            halves = [((t @ xx).reshape(size, size), t @ xy, t @ yy, t @ count)
+                      for t in (times * (half == 0), times * (half == 1))]
+            plain.append(main_model.solve(halves)[0][0])
+        print(f"windows of {length} days: largest difference {np.abs(fast - np.array(plain)).max():.1e}"
+              f" (values about {np.abs(plain).mean():.1e})")
+
+
 if __name__ == "__main__":
-    same_day() if sys.argv[1:] == ["same-day"] else main()
+    {"same-day": same_day, "batched": batched}.get((sys.argv[1:] or [""])[0], main)()
