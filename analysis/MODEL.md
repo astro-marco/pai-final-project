@@ -934,12 +934,36 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   so *b* gets a 95% range from the same bootstrap as the main answer.
 - **Three sizes, fixed now and all reported:** one hidden layer with 2, 8 and
   32 neurons (2 and 8 are the sizes used by Chernozhukov et al.; Farrell et
-  al. report every size they tried). No size is chosen, so nothing can be
-  tuned to the result. With three pollutants, that is nine *b*.
-- **Still to decide before the fit:** when a *b* of the network counts as
-  "close" to the main one. The other details (training length, how the
-  stations' baselines enter) are fixed before the first training and written
-  here.
+  al. show eight networks and say most gave similar results). No size is
+  chosen, so nothing can be tuned to the result. With three pollutants, that
+  is nine *b*. (Corrected on 2026-12-14 after reading Farrell et al.'s text:
+  before, this said they report every size they tried, but they write that
+  they tried "a variety" and present eight examples.)
+- **When a *b* of the network counts as "close" to the main one: a margin Δ,
+  a fixed number of percentage points chosen before the fit from the
+  question** (decided by the student on 2026-12-14, option 1 of 3; not
+  chosen: half of |*b*|, or no margin and a judgement after seeing *b*). How
+  it is applied (a technical default of the AI, following Jaeger 2026): on
+  each copy of the bootstrap, with the same windows, both *b* are computed as
+  percentages and their distance taken; they are "close" if 95% of these
+  distances are below Δ. The equality test uses the same copies. Four
+  verdicts: close; close but detectably different (a real but small
+  difference); cannot tell; different. The writeup also gives, always, the
+  smallest Δ that would have given "close".
+- **Still to decide before the fit:** the number Δ, and whether the
+  comparison is in nine pairs (the main model with each size) or in three
+  groups (for each pollutant, the main model and the three sizes together).
+  The other details (training length, how the stations' baselines enter) are
+  fixed before the first training and written here. Sources read on
+  2026-12-14 for this choice: Jaeger 2026 (IZA DP
+  18851, a working paper, not yet peer-reviewed) proposes, for estimates
+  made on the same data, a bootstrap that computes all of them on each
+  resample, a tolerance fixed in advance "grounded in theory, policy, or the
+  previous literature", and four verdicts; it builds on the two one-sided
+  tests of bioequivalence (Schuirmann 1987) and on Hausman-type tests (Lu
+  and White 2014). Chernozhukov et al. compute the range of *b* with the
+  networks' predictions held fixed (their Theorem 3.2), so the network is
+  not trained again inside the bootstrap.
 - **Not the answer:** the main model stays the only one that gives the answer
   and the only one tested on the locked test set.
 
