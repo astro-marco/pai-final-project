@@ -860,7 +860,17 @@ Already in the model: the straight-line trend over the years (`years`) and
 the shorter legal heating period of winter 2022-23, the gas-saving decree
 (`heating` in `table.py`). What the test with fake restrictions measured
 (about 90% instead of 95% for PM10) does not depend on knowing the cause.
-Whether to do something more about it is still to be decided by the student.
+**Decided by the student on 2026-12-14** (options: state it only; add a
+range widened by the test; one level per winter as a further check and a
+second test; price columns): PM10 uses 56-day windows (the rule), and next
+to its main range the writeup gives one wider range, never in its place.
+The range is widened around *b*, in log₁₀ units, by 1.96 times the spread
+(standard deviation) of the 150 fake effects divided by the mean half width
+of their ranges with 56-day windows: 1.077 for PM10 (`widening` in
+`results.py`). It is only for PM10, the one pollutant that failed the test.
+The factor is itself an estimate, from 150 fakes that are not independent.
+No check with one level per winter and no price columns: with four winters
+they could not tell the cause apart.
 
 ## Warning check: the day before a restriction
 
@@ -1015,7 +1025,9 @@ extra that is not done in time is named as not done.
   with a rebuilt record; the two separate terms (heating bans, traffic
   ban); one *b* per region; *b* from the same-day model; *b* with the reconstructed weather alone and on days with all
   the measured weather; the check with
-  the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows.
+  the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows; the
+  test with fake restrictions (times out of 150 the range contained zero)
+  and, for PM10, the widened range.
 - **On GitHub, linked from the PDF:** all the details and full numbers.
 
 ## Limits to state in the writeup (found in the audit of 2026-12-09)
@@ -1040,6 +1052,12 @@ extra that is not done in time is named as not done.
   many people followed it: *b* is the effect of declaring it.
 - **The contest is not repeated inside the bootstrap**, so the ranges for
   *b* are slightly too narrow.
+- **PM10's range is still a little too narrow** (added on 2026-12-14): in
+  the test with fake restrictions it contained zero 135 times out of 150
+  (about 90%, not 95%), with any window up to 56 days, so the writeup also
+  gives the widened range. Something slower than 56 days is missing; with
+  four winters the data cannot say what. The student's ideas: fuel and
+  heating prices, the renewal of cars and boilers, Saharan dust.
 - **Scores** are compared only within one pollutant and on the same rows.
 
 ## Questions from the audit of 2026-12-09 (all decided)

@@ -60,6 +60,24 @@ def summary(result, length=None):
             "rows": int(result["rows"]), "window_days": int(length)}
 
 
+def widening(part):
+    """How much wider the range should be, from the test with fake restrictions (MODEL.md).
+
+    Only for a pollutant whose range stayed too narrow: 1.96 times the spread (standard
+    deviation) of the 150 fake effects, divided by the mean half width of their 95% ranges
+    with the window used, both in log10 units. None if the range passed the test.
+    """
+    decision = part["decision"]
+    if not decision["still_too_narrow"]:
+        return None
+    window = str(decision["window_to_use"])
+    log = lambda value: np.log10(1 + np.asarray(value) / 100)
+    effects = log([f["fake_effect_percent"] for f in part["each_fake"]])
+    halves = (log([f["ranges"][window]["high_percent"] for f in part["each_fake"]])
+              - log([f["ranges"][window]["low_percent"] for f in part["each_fake"]])) / 2
+    return float(1.96 * effects.std(ddof=1) / halves.mean())
+
+
 def run_contest():
     winners = {}
     for name, rows in load().items():
@@ -119,6 +137,13 @@ def run_fit():
         main["window_from_the_rule_days"] = int(result["rule_length"])
         main["window_from_fake_restrictions"] = windows[name]
         main["sigma_cold"], main["sigma_warm"] = (round(float(v), 4) for v in result["sigma"][::-1])
+        factor = widening(fake["pollutants"][name])
+        if factor:  # a second, wider range next to the main one, never in its place
+            weight, (low_w, high_w) = result["weight"], np.percentile(result["values"][result["length"]], [2.5, 97.5])
+            main["widened_by_fake_restrictions"] = {
+                "factor": round(factor, 3),
+                "low_percent": round(float(percent(weight - factor * (weight - low_w))), 3),
+                "high_percent": round(float(percent(weight + factor * (high_w - weight))), 3)}
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
         checks["same day: one parameter for each day"] = summary(fit(rows, *combination, way="C"))
         checks["only reconstructed weather"] = summary(fit(rows, *combination, weather="A"))
@@ -166,6 +191,10 @@ def run_show():
               f" sigma {r['sigma_cold']:.3f} in the cold half, {r['sigma_warm']:.3f} in the warm one")
         print(f"  windows: {r['window_days']} days (the rule found {r['window_from_the_rule_days']};"
               f" the test with fake restrictions says: {r['window_from_fake_restrictions']})")
+        if "widened_by_fake_restrictions" in r:
+            w = r["widened_by_fake_restrictions"]
+            print(f"  range widened {w['factor']:.2f} times, as the fake restrictions spread:"
+                  f" {w['low_percent']:+.1f}% to {w['high_percent']:+.1f}%")
         for label, check in part["checks"].items():
             line("check, " + label, check)
             if "alarm" in check:
