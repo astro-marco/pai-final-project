@@ -6,7 +6,10 @@ winter (cold half only) in two parts:
   - each station's own: what is left for one station.
 Each is compared with what pieces of 56 days, put back together as the
 bootstrap does, would show. A real number much larger than the pieces' means
-the bootstrap misses that part.
+the bootstrap misses that part. It also says in how many tries the pieces
+gave a number at least as large as the real one: with only four winters, a
+real number a little larger than the pieces' typical one can happen by
+chance.
 
 It uses the real data. b is inside the fit, but it is never printed or saved.
 Run: python analysis/check_slow_error.py
@@ -61,10 +64,14 @@ def main():
             starts = rng.integers(0, errors.shape[1] - LENGTH + 1, size=errors.shape[1] // LENGTH + 1)
             order = np.concatenate([np.arange(s, s + LENGTH) for s in starts])[: errors.shape[1]]
             pieces.append(spread(errors[:, order], winter))
-        pieces = np.mean(pieces, axis=0)
-        print(f"{name}: typical winter mean of the error (real / what pieces of {LENGTH} days show)")
-        print(f"  common to all stations: {percent(real[0]):.1f}% / {percent(pieces[0]):.1f}%")
-        print(f"  each station's own:     {percent(real[1]):.1f}% / {percent(pieces[1]):.1f}%")
+        pieces = np.array(pieces)
+        typical, as_large = pieces.mean(axis=0), (pieces >= real).mean(axis=0)
+        print(f"{name}: typical winter mean of the error (real / what pieces of {LENGTH} days show;"
+              f" tries of {TRIES} with pieces at least as large as the real one)")
+        print(f"  common to all stations: {percent(real[0]):.1f}% / {percent(typical[0]):.1f}%;"
+              f" {as_large[0]:.0%}")
+        print(f"  each station's own:     {percent(real[1]):.1f}% / {percent(typical[1]):.1f}%;"
+              f" {as_large[1]:.0%}")
 
 
 if __name__ == "__main__":

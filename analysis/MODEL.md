@@ -838,26 +838,29 @@ to 5.64% against 5.92% (it passes, just); for NO₂, 1.98% to 2.03% against
 2.01%. Longer windows did not help, so what the bootstrap misses is not a
 smog episode of up to 56 days but something slower.
 
-**Where the slow part is** (`analysis/check_slow_error.py`, 2026-12-14; real
-data, *b* not looked at). The AI first guessed it was each station's own
-winter; the check says the opposite. Typical mean error of a winter, real
-against what pieces of 56 days put back together show:
+**Where the slow part is: the data cannot tell** (`analysis/check_slow_error.py`,
+2026-12-14; real data, *b* not looked at). Typical mean error of a winter,
+real against what pieces of 56 days put back together show, and in how many
+of 300 tries the pieces gave a number at least as large as the real one:
 
 | Pollutant | Common to all stations | Each station's own |
 | --- | --- | --- |
-| PM10 | 2.3% against 1.9% | 2.8% against 3.3% |
-| PM2.5 | 2.7% against 2.3% | 3.4% against 3.7% |
-| NO₂ | 1.1% against 0.8% | 2.5% against 2.5% |
+| PM10 | 2.3% against 1.9%; 25% of tries | 2.8% against 3.3%; 90% |
+| PM2.5 | 2.7% against 2.3%; 30% | 3.4% against 3.7%; 72% |
+| NO₂ | 1.1% against 0.8%; 17% | 2.5% against 2.5%; 42% |
 
-The part the bootstrap misses is common to the whole Po Valley: some winters
-are a little dirtier or cleaner than the weather, the trend over the years
-and the calendar explain, everywhere at once. The student's ideas for its
-cause (2026-12-14): fuel and heating prices, the renewal of cars and
-boilers, Saharan dust. This is a hint, not a proof: the common part rests on
-only four winters. Already in the model: the straight-line trend over the
-years (`years`) and the shorter legal heating period of winter 2022-23, the
-gas-saving decree (`heating` in `table.py`). Whether to do something more
-about it is still to be decided by the student.
+The AI first guessed each station's own winter, then read the first two
+columns as "common to the whole Po Valley". The student pointed out that
+there are only four winters; the count of tries confirms it: a real number
+like these happens by chance in 17% to 30% of tries, so neither reading is
+supported. With four winters, these data cannot say what the slow part is.
+The student's ideas for its cause (2026-12-14), to name in the limits:
+fuel and heating prices, the renewal of cars and boilers, Saharan dust.
+Already in the model: the straight-line trend over the years (`years`) and
+the shorter legal heating period of winter 2022-23, the gas-saving decree
+(`heating` in `table.py`). What the test with fake restrictions measured
+(about 90% instead of 95% for PM10) does not depend on knowing the cause.
+Whether to do something more about it is still to be decided by the student.
 
 ## Warning check: the day before a restriction
 
