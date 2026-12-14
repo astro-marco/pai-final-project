@@ -25,7 +25,7 @@ from uncertainty import REPEATS, SEED, bootstrap, daily_sums, window_length  # n
 GUESSES = {"PM10": (-15, 15, 75), "PM2.5": (-15, 5, 80), "NO2": (-20, 0, 65)}  # from, to, how sure
 
 
-def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weather="C", way="B"):
+def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weather="C", way="B", seed=SEED):
     """Fit the model; return b, its bootstrap values, and what is needed to describe them.
 
     `way` is A, B or C, as at the top of main_model.py.
@@ -40,7 +40,7 @@ def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weathe
     length, by_station, together = window_length(rows, y - x @ weights, shared=way != "C")
     daily = daily_sums(x, y, cold, day)
     column = list(frame.columns).index(extra[0]) if extra else 0
-    values = {n: bootstrap(daily, n, column, repeats) for n in dict.fromkeys([length, *lengths])}
+    values = {n: bootstrap(daily, n, column, repeats, seed) for n in dict.fromkeys([length, *lengths])}
     return {"weight": weights[column], "sigma": sigma, "length": length, "N": (by_station, together),
             "values": values, "rows": len(rows), "weights": pd.Series(weights, index=frame.columns)}
 

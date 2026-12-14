@@ -770,6 +770,50 @@ These ranges are what the student's guesses are compared with. Days at the
 very start and end of the period fall into fewer windows, so they are picked
 a little less often; with four years of data this matters very little.
 
+### Is the range as wide as it should be? Test with fake restrictions
+
+**Why.** On SIMULATED pollution (`test_main_model.py`, 2026-12-13) the 95%
+range contained the true *b* 95, 91 and 88 times out of 100 when the noise
+shared by the whole plain has a memory of 0, 0.5 and 0.8 (windows of 7, 7
+and 14 days). 91 could be chance (it happens 6% of the time with a range
+that is really 95%); 88 is not (0.4%). So with long-lasting smog episodes
+the range can be too narrow, and we do not know how long-lasting the real
+ones are.
+
+**How** (decided by the student on 2026-12-14, before any fit; the "placebo
+laws" of Bertrand, Duflo and Mullainathan 2004, Quarterly Journal of
+Economics), in `test_fake_restrictions.py`:
+
+1. The cold half-years (October to March) of the training period are put in
+   one row, in order. 150 times, the real calendar of restrictions (all
+   stations together, so episodes and regions keep their real shape) is moved
+   along that row by a random number of days, at least 30 away from the real
+   one. A fake restriction is a day where the moved calendar has one and the
+   station had no real one.
+2. The main model is fitted with the real *P* and the fake one side by side.
+   The fake days had no restriction, so the true effect of the fake one is
+   **zero**. The weight of the real *P* is computed but never printed or
+   saved.
+3. For each of the 150, the 95% range of the fake effect is made exactly as
+   for *b* (same bootstrap, a different random seed each time), with the
+   window from the rule above and with 14, 28 and 56 days.
+
+**Rule**, for each pollutant on its own (a technical default set by the AI):
+
+- If the range from the rule's window contains zero **at least 136 times out
+  of 150**, the rule stays. Below 136 would happen less than once in 100 by
+  chance if the range were really 95%.
+- If not, *b* and every check that uses the rule's window take the first of
+  14, 28 and 56 days that is longer than the rule's window and passes. If
+  none passes, 56 days, and the writeup says the range is still too narrow.
+- The writeup gives the counts in one line, whatever they are.
+
+**What it cannot tell.** The fake restrictions fall on ordinary winter days,
+not on days picked by a forecast. So this test measures how *wide* the range
+should be, not whether *b* is pushed up by the forecasts: that is the job of
+the warning check. The 150 moved calendars all come from the same real one,
+so the count is a little less precise than 150 separate tries.
+
 ## Warning check: the day before a restriction
 
 Decided by the student on 2026-12-11, before any fit, after the audit.
