@@ -12,6 +12,7 @@ import json
 import subprocess
 import sys
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -25,10 +26,12 @@ from uncertainty import REPEATS, SEED, bootstrap, daily_sums, window_length  # n
 GUESSES = {"PM10": (-15, 15, 75), "PM2.5": (-15, 5, 80), "NO2": (-20, 0, 65)}  # from, to, how sure
 
 
-def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weather="C", way="B", seed=SEED):
+def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weather="C", way="B", seed=SEED,
+             window=None):
     """Fit the model; return b, its bootstrap values, and what is needed to describe them.
 
-    `way` is A, B or C, as at the top of main_model.py.
+    `way` is A, B or C, as at the top of main_model.py. `window` replaces the window length
+    found by the rule, when the test with fake restrictions says so (MODEL.md).
     """
     frame = design(rows, calendar, past, extra, weather, winter=way in "BC")
     x, y = frame.to_numpy(), rows["y"].to_numpy()
@@ -37,11 +40,13 @@ def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weathe
     if way == "C":
         x, y = within_day(x, y, day)
     weights, sigma = solve(sums(x, y, cold))
-    length, by_station, together = window_length(rows, y - x @ weights, shared=way != "C")
+    rule_length, by_station, together = window_length(rows, y - x @ weights, shared=way != "C")
+    length = window or rule_length
     daily = daily_sums(x, y, cold, day)
     column = list(frame.columns).index(extra[0]) if extra else 0
     values = {n: bootstrap(daily, n, column, repeats, seed) for n in dict.fromkeys([length, *lengths])}
-    return {"weight": weights[column], "sigma": sigma, "length": length, "N": (by_station, together),
+    return {"weight": weights[column], "sigma": sigma, "length": length, "rule_length": rule_length,
+            "N": (by_station, together),
             "values": values, "rows": len(rows), "weights": pd.Series(weights, index=frame.columns)}
 
 
@@ -90,32 +95,41 @@ def run_fit():
     commit, changed = code_version()
     made = datetime.now()
     winners = json.loads((PROJECT / "analysis" / "contest.json").read_text())
+    # The window for each pollutant, from the test with fake restrictions (MODEL.md).
+    fake = json.loads((PROJECT / "analysis" / "fake-restrictions.json").read_text())
+    windows = {name: part["decision"]["window_to_use"] for name, part in fake["pollutants"].items()}
     tables, low_floor = load(), load("table-floor-0.37.parquet")
     saved = {"made": made.isoformat(timespec="seconds"), "code_commit": commit,
              "code_changed_since_commit": changed, "repeats": REPEATS, "seed": SEED,
-             "way": "B, winter baseline (MODEL.md)", "pollutants": {}}
+             "way": "B, winter baseline (MODEL.md)", "fake_restrictions_commit": fake["code_commit"],
+             "pollutants": {}}
     for name, rows in tables.items():
         combination = winners[name]
+        window = None if windows[name] == "rule" else int(windows[name])
         print(f"{name}: calendar {combination[0]}, {combination[1]} ...", flush=True)
-        result = estimate(rows, *combination, lengths=(7, 14, 28))
+
+        fit = partial(estimate, window=window)  # every fit of this pollutant: the same window
+        result = fit(rows, *combination, lengths=(7, 14, 28))
         main = summary(result)
         low, high, sure = GUESSES[name]
         values = percent(result["values"][result["length"]])
         main["guess"] = {"from_percent": low, "to_percent": high, "how_sure_percent": sure,
                          "share_of_values_inside_percent": round(100 * float(np.mean((values >= low) & (values <= high))), 1)}
         main["N_days_by_station"] = int(result["N"][0])
+        main["window_from_the_rule_days"] = int(result["rule_length"])
+        main["window_from_fake_restrictions"] = windows[name]
         main["sigma_cold"], main["sigma_warm"] = (round(float(v), 4) for v in result["sigma"][::-1])
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
-        checks["same day: one parameter for each day"] = summary(estimate(rows, *combination, way="C"))
-        checks["only reconstructed weather"] = summary(estimate(rows, *combination, weather="A"))
+        checks["same day: one parameter for each day"] = summary(fit(rows, *combination, way="C"))
+        checks["only reconstructed weather"] = summary(fit(rows, *combination, weather="A"))
         checks["only days with all the measured weather"] = summary(
-            estimate(rows[rows["complete"]].reset_index(drop=True), *combination))
-        checks["floor of 0.37"] = summary(estimate(low_floor[name], *combination))
+            fit(rows[rows["complete"]].reset_index(drop=True), *combination))
+        checks["floor of 0.37"] = summary(fit(low_floor[name], *combination))
         if rows["new_instrument"].any():
             checks["without the new instruments"] = summary(
-                estimate(rows[rows["new_instrument"] == 0].reset_index(drop=True), *combination))
+                fit(rows[rows["new_instrument"] == 0].reset_index(drop=True), *combination))
         known = rows[rows["eve"].notna()].reset_index(drop=True)
-        warning = summary(estimate(known, *combination, extra=("eve",)))
+        warning = summary(fit(known, *combination, extra=("eve",)))
         # The rule of MODEL.md, "Warning check": only a whole 95% range on one side counts.
         warning["alarm"] = ("above zero" if warning["low_percent"] > 0 else
                             "below zero" if warning["high_percent"] < 0 else "none")
@@ -150,6 +164,8 @@ def run_show():
               f" {g['share_of_values_inside_percent']:.0f}% of the values are inside")
         print(f"  N: {r['N_days_by_station']} days by station;"
               f" sigma {r['sigma_cold']:.3f} in the cold half, {r['sigma_warm']:.3f} in the warm one")
+        print(f"  windows: {r['window_days']} days (the rule found {r['window_from_the_rule_days']};"
+              f" the test with fake restrictions says: {r['window_from_fake_restrictions']})")
         for label, check in part["checks"].items():
             line("check, " + label, check)
             if "alarm" in check:

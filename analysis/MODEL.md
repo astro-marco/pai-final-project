@@ -814,6 +814,33 @@ should be, not whether *b* is pushed up by the forecasts: that is the job of
 the warning check. The 150 moved calendars all come from the same real one,
 so the count is a little less precise than 150 separate tries.
 
+**Result** (run of 2026-12-14 with committed code 20ee050, 1,000 repeats;
+all numbers in `analysis/fake-restrictions.json`; no real *b* was computed
+for this test's output or seen). Times out of 150 that the 95% range
+contained zero:
+
+| Pollutant | Rule's window (7 days) | 14 days | 28 days | 56 days | Mean fake effect | Decision by the rule |
+| --- | --- | --- | --- | --- | --- | --- |
+| PM10 | 135 | 134 | 134 | 135 | +0.18% | **56 days**, and the writeup says the range is still too narrow (about 90% instead of 95%) |
+| PM2.5 | 138 | 139 | 136 | 136 | +0.39% | the rule's window stays |
+| NO₂ | 140 | 145 | 143 | 143 | −0.02% | the rule's window stays |
+
+`results.py fit` now takes the window from this file: 56 days for every PM10
+fit that uses the rule's window, the rule's window for PM2.5 and NO₂. The
+lines with 7, 14 and 28 days stay as they are.
+
+**How to read it** (the AI's reading, 2026-12-14): the mean fake effects are
+close to zero, so the winter baseline is not biased. For PM10, the ranges
+are a little too narrow whatever the window: their half width is 4.75% to
+4.86%, while the 150 fake effects spread as much as a half width of 5.21%
+(1.96 times their standard deviation). For PM2.5 the same numbers are 5.51%
+to 5.64% against 5.92% (it passes, just); for NO₂, 1.98% to 2.03% against
+2.01%. Longer windows did not help, so what the bootstrap misses is not a
+smog episode of up to 56 days but something slower: probably how a station's
+winter differs from its other winters, which the winter baseline (one for
+all four winters) does not take away. Whether to do something more about it
+is still to be decided by the student.
+
 ## Warning check: the day before a restriction
 
 Decided by the student on 2026-12-11, before any fit, after the audit.
