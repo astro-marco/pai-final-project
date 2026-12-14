@@ -950,12 +950,27 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   verdicts: close; close but detectably different (a real but small
   difference); cannot tell; different. The writeup also gives, always, the
   smallest Δ that would have given "close".
-- **Still to decide before the fit:** the number Δ, and whether the
-  comparison is in nine pairs (the main model with each size) or in three
-  groups (for each pollutant, the main model and the three sizes together).
-  The other details (training length, how the stations' baselines enter) are
-  fixed before the first training and written here. Sources read on
-  2026-12-14 for this choice: Jaeger 2026 (IZA DP
+- **Δ = 1 percentage point, the same for the three pollutants** (decided by
+  the student on 2026-12-14, before any fit; the other options were 2
+  points, or a number of the student's own). Why: with one baseline for the
+  whole year, the test with fake restrictions gave a fake effect of about 2
+  points (+2.4% PM10, +1.9% PM2.5), which the student judged a problem and
+  changed the model for, while about 0.2 points was accepted as zero. 1
+  point is half of that problem. With 1 point, "cannot tell" is possible if
+  the difference between the two *b* is uncertain; the writeup then gives
+  the smallest Δ that would have worked.
+- **Nine pairs: the main model with each size, for each pollutant**
+  (decided by the student on 2026-12-14, before any fit). This is the
+  question asked: do the straight lines give the same *b* as each network?
+  For each pollutant, the writeup says that the straight lines are good
+  enough only if all three pairs are "close"; otherwise it names each pair's
+  verdict. Not chosen: three groups (the main model and the three sizes
+  together, which also asks the networks to agree with each other, and is
+  always at least as strict), and pairs with the group's spread shown
+  without a verdict.
+- **Still to decide before the first training:** the other details
+  (training length, how the stations' baselines enter), written here.
+  Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
   made on the same data, a bootstrap that computes all of them on each
   resample, a tolerance fixed in advance "grounded in theory, policy, or the
