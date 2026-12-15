@@ -664,7 +664,13 @@ rules apply to training data and to the locked test set.
   stays the same. They are a small share of the rows, and a poorly known
   baseline mostly cancels out of *b*, which compares days with and without
   a restriction at the same station.
-- A season runs from 1 July to 30 June. The first rows of the period use
+- A season runs from 1 July to 30 June (written by the AI on 2026-12-09
+  with the locked test set, when the student chose "the last full season";
+  the reason, explained to the student on 2026-12-15: each season holds one
+  whole winter, the months of smog and restrictions, from 15 September to
+  15 April in Piedmont and from 1 October to 31 March or 30 April in
+  Emilia-Romagna, and the cut falls in midsummer, when there are none, like
+  a school year). The first rows of the period use
   the 14 days before its start only as past days (the student asked on
   2026-12-09 to keep the first two weeks of July 2021); those earlier days
   are never rows themselves. In the same way, test rows in July 2025 use June
@@ -1019,14 +1025,23 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   averaged (Lakshminarayanan et al. 2017, "deep ensembles", who recommend
   5). So there is still one *b* and the same bootstrap; the seeds are fixed
   in the code. It takes about 5 times longer.
-- **Still to decide before the first training:** found on 2026-12-15 in
-  Semenova et al. 2023, whether to leave out of the training
-  the days next to the season being predicted, because days close in time
-  are alike (they leave out the neighbouring blocks of time and recommend at
-  least 10 blocks; with our four seasons that would leave too little, but a
-  gap of some weeks around 1 July is possible). The same paper splits panels
-  like ours by time only, so that each unit's own effect is estimated in
-  every part.
+- **A gap of 56 days on each side of the season being predicted, for all
+  three pollutants** (decided by the student on 2026-12-15, before any
+  training; not chosen: no gap, or a gap as long as each pollutant's
+  bootstrap window, 56 days for PM10 and 7 for PM2.5 and NO₂). Days close in
+  time are alike, so a network that learned 30 June would have partly seen
+  1 July. Semenova et al. 2023 (Quantitative Economics) leave out the
+  neighbouring blocks of time when they fit the networks, and recommend at
+  least 10 blocks; with our four seasons that would leave too little, so
+  only a gap is left out. The 56 days before and after the season being
+  predicted are not used to train the networks for that season (they still
+  count in *b*). They fall between May and August, when there is never a
+  restriction, and are 5% to 10% of the training rows. The same paper splits
+  panels like ours by time only, so that each unit's own effect is
+  estimated in every part.
+- With this, the rules of the network check are complete. What is left are
+  the technical details of early stopping (written here before the first
+  training) and the code (`analysis/check_network.py`).
   Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
   made on the same data, a bootstrap that computes all of them on each
