@@ -968,8 +968,39 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   together, which also asks the networks to agree with each other, and is
   always at least as strict), and pairs with the group's spread shown
   without a verdict.
-- **Still to decide before the first training:** the other details
-  (training length, how the stations' baselines enter), written here.
+- **How long the networks train: early stopping** (decided by the student on
+  2026-12-15, before any training; not chosen: the weight penalty of
+  Chernozhukov et al., or a fixed number of passes). Part of the seasons the
+  network learns from is kept aside as a practice test, a block of time and
+  not random days (Roberts et al. 2017: days close in time are alike, so
+  random days would make the error look smaller). After each pass over the
+  data the prediction error on the practice test is computed (never *b*);
+  when it has stopped improving for a while, training stops and the network
+  of the best pass is kept (Prechelt 1998, "Early stopping – but when?").
+  Which block is the practice test, the largest number of passes, how long
+  to wait and whether to train again on all the seasons are technical
+  details of the AI, fixed and written here before the first training.
+- **How the baselines enter: as in the main model** (decided by the student
+  on 2026-12-15, before any training; not chosen: taking away each
+  instrument's mean first, or giving the network each station's means). Each
+  instrument keeps its pair of baselines (all year, and the extra for
+  October to March): 182 parameters for PM10 (91 instruments), 112 for PM2.5
+  (56), 176 for NO₂ (88). They are added to the network's output, not fed
+  into it: the network only sees weather, calendar and past days, as the
+  main model's weights do. The baselines and the network's weights are
+  learned together, in the same training, for both networks (the one for
+  pollution and the one for *P*). So the only difference from the main model
+  is that the weather, calendar and past days can act along curves. With
+  about 1,461 days per station, estimating one baseline per instrument
+  causes almost no bias (Nickell 1981: it shrinks like 1 divided by the
+  number of days). Clarke and Polselli 2024 (Econometrics Journal) recommend
+  first differences instead, but for panels without past outcomes among the
+  inputs; ours has them.
+- **Still to decide before the first training:** what to do with the rows
+  of the 11 instruments seen in one season only (6 for PM10, 5 for PM2.5,
+  under 1% of the rows), which have no baseline when their season is the one
+  predicted; and whether to train each network more than once, since each
+  training starts from random weights.
   Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
   made on the same data, a bootstrap that computes all of them on each
