@@ -150,8 +150,9 @@ on SIMULATED pollution):
 | `analysis/main_model.py` | the main model, the one that answers the question: its columns, the formula for the parameters, the score, the contest |
 | `analysis/uncertainty.py` | how sure we are of *b*: the block bootstrap and the window length |
 | `analysis/results.py` | the commands: `contest`, `weather`, `fit` (computes and saves *b* and every check) and `show` |
-| `analysis/check_network.py` | the check with the neural network (to be written) |
+| `analysis/check_network.py` | the check with the small neural network: `run` (computes and saves the nine *b*, without printing them) and `show` |
 | `analysis/test_main_model.py` | the test of the main model on SIMULATED pollution |
+| `analysis/test_check_network.py` | the test of the network check on SIMULATED pollution |
 
 ## Saving the result
 
@@ -1039,9 +1040,116 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   restriction, and are 5% to 10% of the training rows. The same paper splits
   panels like ours by time only, so that each unit's own effect is
   estimated in every part.
-- With this, the rules of the network check are complete. What is left are
-  the technical details of early stopping (written here before the first
-  training) and the code (`analysis/check_network.py`).
+- With this, the rules of the network check are complete.
+- **Technical details of the AI** (fixed on 2026-12-15, before any training
+  on the real pollution; tried only on SIMULATED pollution, see below). In
+  `analysis/check_network.py`:
+  - *Practice test:* the cold half (October to March) of the latest season
+    that trains: 2024-25, or 2023-24 when 2024-25 is the season predicted. It
+    is a whole winter because restrictions happen only in winter, so the
+    network for *P* can only be judged there; the latest, because a practice
+    test at the end of the data is the usual choice for data ordered in time.
+    No gap around it: it only chooses the pass at which to stop.
+  - *What the practice test measures:* the score (log₁₀ likelihood). For
+    pollution, a Normal with the two *σ* of the main model, measured again
+    after each pass. For *P*, which is a yes/no, a Bernoulli: the network
+    gives the chance of a restriction as σ(baselines + network), like a
+    logistic regression with one hidden layer; the chances of the 5 networks
+    are averaged.
+  - *Neurons:* tanh, which is the σ of logistic regression stretched to go
+    from −1 to 1 (tanh(*z*) = 2σ(2*z*) − 1): the networks it can make are the
+    same, and it learns faster (LeCun et al. 1998, "Efficient BackProp"; from
+    memory). Each input column is put in standard units on the rows that
+    train.
+  - *Starting point:* random weights into the neurons, zero weights out of
+    them, and each instrument's baselines at its mean: each network starts
+    from the baselines alone.
+  - *Optimizer:* Adam (Kingma and Ba 2015, "Adam: a method for stochastic
+    optimization"), with the numbers they suggest (step 0.001, 0.9 and
+    0.999), on groups of 256 rows in random order.
+  - *How long:* at most **200 passes**; training stops after **20 passes**
+    without a better practice score, and the best pass is noted. In a trial
+    with PM2.5's real inputs and record of restrictions and SIMULATED
+    pollution (2021-22 predicted), the networks for pollution reached their
+    best between pass 7 and 60 and those for *P* between pass 1 and 27, so
+    both numbers leave room. The networks for *P* stop early: restrictions
+    come in few waves, which a network soon learns by heart.
+  - *Training again on all the seasons that train* (this changes "the
+    network of the best pass is kept" above): each network is then trained
+    again from the same starting weights on all its seasons, the practice
+    winter included, for its own best number of passes, and that network is
+    the one kept. Without this, the networks would learn from two winters
+    only (of four, one is predicted and one would be the practice test). This
+    is one of the ways described by Goodfellow, Bengio and Courville 2016
+    ("Deep learning", section 7.8; from memory: the book could not be opened
+    on 2026-12-14).
+  - *The last step:* *b* is the slope of the straight line through zero
+    between the two surprises (no constant, as in Chernozhukov et al. 2018),
+    with the two *σ*, found by the same formula as the main model. Its 95%
+    range comes from the same bootstrap copies as the main *b* on the same
+    rows (the same windows: 56 days for PM10, the rule's window for PM2.5
+    and NO₂).
+  - *Rows the networks have not seen:* a row is left out when its instrument
+    has no row in the same half of the year (October to March, or April to
+    September) among the rows that train its season's networks, because one
+    of its two baselines is then not learned. On the real tables this gives
+    exactly the 11 instruments above: 765 rows of PM10, 530 of PM2.5, none of
+    NO₂ (counted from the instruments and days only).
+  - *Seeds:* fixed in the code, one for each network, made from the seed of
+    the bootstrap (2026), the pollutant, the size, the season predicted,
+    which of the two networks and which of the 5.
+  - *What the networks cannot learn* (limits for the writeup): when 2021-22
+    is predicted, the extraordinary period (COVID-19, until 31 March 2022) is
+    never "yes" in the seasons that train, so its networks cannot know it;
+    and when 2021-22 or 2024-25 is predicted, the trend over the years goes a
+    little beyond the years seen. The main model, fitted on all four
+    seasons, does not have this problem.
+  - *Saving:* `check_network.py run` computes everything and saves it in
+    `analysis/results/network-….json` without printing any *b*, as in
+    "Saving the result"; `check_network.py show` prints it.
+- **Test on SIMULATED pollution: the check does not pass** (2026-12-15,
+  `analysis/test_check_network.py`; PM2.5's real inputs and record of
+  restrictions, made-up pollution with a true *b* of −5%, 4 data sets of
+  each kind; the rules for passing were written in the test before its first
+  run). The gradients, the four verdicts, the gap of 56 days and the
+  practice test are right. But the networks' *b* is not close enough to the
+  *b* of the right straight-line model (the one that made the data; with the
+  curve, the main model plus the curve as one more column):
+
+  | Made-up pollution | Right model | Main model | 2 neurons | 8 neurons | 32 neurons |
+  | --- | --- | --- | --- | --- | --- |
+  | straight lines | −5.83% | −5.83% | −5.04% (+0.79) | −4.43% (+1.40) | −4.70% (+1.13) |
+  | curve in the boundary layer, 0.02·*z*² | −5.04% | −2.90% | −3.19% (+1.85) | −3.39% (+1.66) | −3.66% (+1.38) |
+
+  (Means of 4 data sets; in brackets, points from the right model. The rule
+  was: within 1 point for each size and each kind; 5 of the 6 fail.)
+  - *What it means.* When the straight lines are right, the networks' *b* is
+    about 1 point closer to zero than it should be; when they are wrong by
+    about 2 points, the networks are wrong by almost as much, in the same
+    direction. So the check cannot tell these two cases apart. 23 of the 24
+    verdicts were "cannot tell" and one "different": the distances
+    between the two *b* spread more than 1 point ("close" would have needed a
+    margin of 1.7 to 3.9 points, 2.3 to 3.1 on average for each size and
+    kind). Run twice, the test gave exactly the same numbers.
+  - *Why* (the AI's reading, from extra runs on the same kind of made-up
+    data). It is not a mistake in the program: the gradients agree with
+    small numerical steps to 1e-9, and the program gives the same numbers
+    when run again. Each network learns from three seasons and predicts the
+    fourth, and what it does not learn well (an effect of the past days
+    learned a little too weak, for example) stays in both surprises and
+    moves *b*. The networks for *P* are also a little overconfident in the
+    seasons they have not seen (for example, rows given a chance of 10-20%
+    had a restriction 8% of the time), which alone moves *b* about 5% of its
+    size towards zero. What method A promises holds when there are many
+    rows that do not depend on each other; here restrictions come in 24
+    waves, so the networks for *P* have little to learn from.
+  - *Tried, not adopted* (SIMULATED pollution only, 8 neurons): each network
+    with a straight-line part as well (direct connections from the inputs
+    to the output, so that the neurons only have to learn the curves). The
+    distance from the right model fell to +0.82 points with straight lines
+    and +1.24 with the curve; the verdicts stayed "cannot tell".
+  - **The check is not run on the real data until the student decides what
+    to do.**
   Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
   made on the same data, a bootstrap that computes all of them on each
