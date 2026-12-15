@@ -996,11 +996,37 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   number of days). Clarke and Polselli 2024 (Econometrics Journal) recommend
   first differences instead, but for panels without past outcomes among the
   inputs; ours has them.
-- **Still to decide before the first training:** what to do with the rows
-  of the 11 instruments seen in one season only (6 for PM10, 5 for PM2.5,
-  under 1% of the rows), which have no baseline when their season is the one
-  predicted; and whether to train each network more than once, since each
-  training starts from random weights.
+- **Rows of an instrument the network has not seen: left out of both *b*
+  of the pair** (decided by the student on 2026-12-15, before any training;
+  not chosen: leaving them out of the network's *b* only, or giving them a
+  level taken from another instrument or from the mean of all). 11
+  instruments appear in one season only (6 for PM10, 5 for PM2.5, under 1%
+  of the rows; 10 are new instruments that started in 2024-25, with 100 to
+  170 days each, and one PM2.5 instrument has only 2021-22), so they have no
+  baseline when their season is the one predicted. Their rows are left out
+  of the network's *b*, and for the comparison the main *b* is computed
+  again on the same rows (Jaeger 2026: estimates from the same data); the
+  main answer keeps all rows. The contest did the same. Semenova et al. 2023
+  (Quantitative Economics) split panels like ours by time only, so that
+  each unit's own effect is estimated in every part, which these
+  instruments are not.
+- **Five networks for each case, with their predictions averaged** (decided
+  by the student on 2026-12-15, before any training; not chosen: one
+  training with a fixed seed, or one *b* per training and their median).
+  Each network (for pollution and for *P*, each size, each season predicted,
+  each pollutant) is trained 5 times; the 5 differ only in their random
+  starting weights and the order of the data, and their predictions are
+  averaged (Lakshminarayanan et al. 2017, "deep ensembles", who recommend
+  5). So there is still one *b* and the same bootstrap; the seeds are fixed
+  in the code. It takes about 5 times longer.
+- **Still to decide before the first training:** found on 2026-12-15 in
+  Semenova et al. 2023, whether to leave out of the training
+  the days next to the season being predicted, because days close in time
+  are alike (they leave out the neighbouring blocks of time and recommend at
+  least 10 blocks; with our four seasons that would leave too little, but a
+  gap of some weeks around 1 July is possible). The same paper splits panels
+  like ours by time only, so that each unit's own effect is estimated in
+  every part.
   Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
   made on the same data, a bootstrap that computes all of them on each
