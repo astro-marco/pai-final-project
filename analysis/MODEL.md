@@ -318,7 +318,8 @@ Decided by the student on 2026-12-09.
 - **Main answer:** one weight *b* for all regions and all levels.
 - **Extra, if the data allows:** the same model with one weight per region
   (*b* for Piedmont, *b* for Emilia-Romagna, and so on), to see whether some
-  regions' rules work better than others.
+  regions' rules work better than others. **Dropped by the student on
+  2026-12-16**, see "Extras not done".
 
 ### Where only some bans apply
 
@@ -390,6 +391,8 @@ municipality).
   towns with and without a traffic ban".
 - **Still to check before the extra:** whether the rules stop vehicles on
   Sundays and holidays.
+- **This extra was dropped by the student on 2026-12-16**, see "Extras not
+  done".
 
 ### Which municipality each station is in
 
@@ -562,7 +565,8 @@ exactly these, so there are none to add.
   student preferred an earlier start; the AI dropped it after the search found
   that no earlier record follows the current rules, and 2020-21 is a COVID
   winter).
-- **Extra: Lombardy with a rebuilt record.** Lombardy publishes its rules
+- **Extra: Lombardy with a rebuilt record** (**dropped by the student on
+  2026-12-16**, see "Extras not done"). Lombardy publishes its rules
   (checks on Monday and Thursday, level 1 and level 2 after a number of
   days over 50 µg/m³ of PM10, per province), so its levels can be rebuilt
   by applying those rules to the measured PM10, with the version of the
@@ -1276,6 +1280,39 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
    municipality each station is in" above.
 7. ~~Heating season by climate zone~~: decided, see "Heating season" above.
 
+## Extras not done
+
+Decided by the student on 2026-12-16, before any fit (options: dropping all
+three; keeping only one *b* per region; keeping that and the two terms). The
+writeup names them in one line among the limits, with the reason on GitHub.
+
+- **One *b* per region.** It would say whether the effect differs between
+  Piedmont and Emilia-Romagna, not why: the rules, the geography, the
+  stations and how much the forecasts push *b* upwards all differ between
+  them. And it could only see large differences: on SIMULATED pollution
+  (real inputs and record of restrictions) the 95% range of the difference
+  between the two regions was 1.1 to 1.4 times as wide as that of the single
+  *b*; with the real widths from the test with fake restrictions, about ±5
+  points for PM10, ±8 for PM2.5 and ±2.4 for NO₂ (an approximation). From the
+  record alone, Piedmont has 17 waves of restrictions and Emilia-Romagna 25
+  (more than 7 days apart).
+- **Two terms, heating bans and traffic ban.** The "traffic ban" column was
+  never built, the rule on Sundays and holidays was never checked, and the
+  term would compare towns with and without a traffic ban, which also differ
+  in size.
+- **Lombardy with a rebuilt record.** Nothing of Lombardy was downloaded: it
+  would mean building the data again for a third region (stations,
+  municipalities, climate zones, patron saints, measured weather) and
+  finding the official rules of each season, and the rebuilt *P* would only
+  be an estimate of the true one.
+- **Not added either** (the student's question, 2026-12-16): the stations of
+  Lombardy and Veneto as more data. Their restriction days are unknown, so
+  their rows cannot enter the model (counting them as days without
+  restrictions would push *b* towards zero, all the more since the regions
+  often act on the same days), and their pollution on the same day as an
+  input would take away part of the effect. Their weather stations would be
+  a correct input, but only for a few stations near the borders.
+
 ## What goes in the writeup (two pages)
 
 Decided by the student on 2026-12-10. The main answer is computed first; any
@@ -1287,10 +1324,11 @@ extra that is not done in time is named as not done.
 - **Figure 1:** the effect of restrictions on the three pollutants, with
   the ranges.
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
-- **One line each:** calibration at the other five thresholds; Lombardy
-  with a rebuilt record; the two separate terms (heating bans, traffic
-  ban); one *b* per region; *b* from the same-day model; *b* with the reconstructed weather alone and on days with all
-  the measured weather; the check with
+- **One line each:** calibration at the other five thresholds; *b* from the
+  same-day model; *b* with the reconstructed weather alone and on days with all
+  the measured weather; the warning check (the day before a restriction);
+  the check with the small neural networks (its verdicts, and what the test
+  on SIMULATED pollution showed); the check with
   the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows; the
   test with fake restrictions (times out of 150 the range contained zero)
   and, for PM10, the widened range.
@@ -1325,6 +1363,9 @@ extra that is not done in time is named as not done.
   four winters the data cannot say what. The student's ideas: fuel and
   heating prices, the renewal of cars and boilers, Saharan dust.
 - **Scores** are compared only within one pollutant and on the same rows.
+- **Extras not done** (added on 2026-12-16): one *b* per region, the two
+  terms for heating bans and traffic ban, Lombardy with a rebuilt record
+  (see "Extras not done").
 
 ## Questions from the audit of 2026-12-09 (all decided)
 
