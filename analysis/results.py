@@ -3,14 +3,19 @@
     .venv/bin/python -I analysis/results.py contest   # prints scores only, never b
     .venv/bin/python -I analysis/results.py weather   # A, B or C; prints scores only, never b
     .venv/bin/python -I analysis/results.py fit       # computes b and saves it, without printing it
-    .venv/bin/python -I analysis/results.py show      # prints the last saved result (shows b)
+    .venv/bin/python -I analysis/results.py fit "the error found"   # a new run, only for an error
+    .venv/bin/python -I analysis/results.py show      # lists the runs, prints the one that counts (shows b)
+    .venv/bin/python -I analysis/results.py show NAME # prints that file (shows b)
 
 The main model is in main_model.py, how sure we are of b in uncertainty.py.
 """
 
+import hashlib
 import json
+import platform
 import subprocess
 import sys
+from importlib.metadata import version
 from datetime import datetime
 from functools import partial
 from pathlib import Path
@@ -99,26 +104,105 @@ def run_weather():
 
 
 RESULTS = PROJECT / "analysis" / "results"
+DATA_FILES = ("table.parquet", "table-floor-0.37.parquet", "measured-weather.parquet")
 
 
 def code_version():
-    """The commit the code comes from, and whether it had changes not yet committed."""
+    """The commit the code comes from, and whether it had changes not yet committed.
+
+    The saved results are not counted as changes (audit of 2026-12-16): without this, every
+    run after the first one would be named "-changed".
+    """
     def git(*words):
         return subprocess.run(["git", *words], cwd=PROJECT, capture_output=True, text=True).stdout.strip()
-    return git("rev-parse", "--short", "HEAD"), bool(git("status", "--porcelain", "analysis"))
+    return (git("rev-parse", "--short", "HEAD"),
+            bool(git("status", "--porcelain", "--", "analysis", ":(exclude)analysis/results")))
+
+
+def data_used():
+    """What a run was made with (audit of 2026-12-16): data/ is not in git, so each data file
+    gets a fingerprint (sha256), and the versions of Python and of the packages are kept."""
+    return {"data_sha256": {name: hashlib.sha256((PROJECT / "data" / name).read_bytes()).hexdigest()
+                            for name in DATA_FILES},
+            "python": platform.python_version(),
+            **{package: version(package) for package in ("numpy", "pandas", "pyarrow")}}
+
+
+def new_run(kind, command):
+    """Before a run: the version of the code, and the reason for it if a run was already saved.
+
+    The rule of MODEL.md ("Saving the result"): the first run made with committed code counts;
+    a new one is made only for an error in the program, and the reason is saved with it.
+    """
+    commit, changed = code_version()
+    earlier = sorted(RESULTS.glob(f"{kind}-*.json"))
+    reason = " ".join(sys.argv[2:]).strip() or None
+    if earlier and not reason:
+        sys.exit(f"A run is already saved ({len(earlier)} file(s), for example {earlier[0].name}). A new one is"
+                 f' made only for an error in the program: {command} "the error found". Nothing was computed.')
+    return commit, changed, reason
+
+
+def save(kind, saved, made, commit, changed):
+    """Write a run in a new file; a file that exists is never overwritten."""
+    RESULTS.mkdir(exist_ok=True)
+    stem = f"{kind}-{made:%Y-%m-%d-%H%M}-{commit}{'-changed' if changed else ''}"
+    for count in range(1, 1000):
+        file = RESULTS / f"{stem}{f'-{count}' if count > 1 else ''}.json"
+        try:
+            with open(file, "x") as out:
+                out.write(json.dumps(saved, indent=2) + "\n")
+            return file
+        except FileExistsError:
+            pass
+    sys.exit(f"Could not find a free name for {stem}")
+
+
+def saved_runs(kind):
+    """List every saved run, oldest first, and mark the one the rule names; return its file and content.
+
+    Without a name after `show`, the one that counts is printed: the first made with committed
+    code. If there is none, the newest, with a warning that it does not count.
+    """
+    found = []
+    for file in RESULTS.glob(f"{kind}-*.json"):
+        saved = json.loads(file.read_text())
+        found.append((saved["made"], file.stat().st_mtime, file, saved))
+    if not found:
+        return None, None
+    found.sort(key=lambda run: run[:2])
+    counts = next((run for run in found if not run[3]["code_changed_since_commit"]), None)
+    print("Saved runs, oldest first:")
+    for run in found:
+        print(f"  {run[2].name}: " + ("the first with committed code, the one that counts (MODEL.md)" if run is counts else
+                                     "code with changes not committed: does not count"
+                                     if run[3]["code_changed_since_commit"] else
+                                     "a new run for an error: the PDF gives it too, with the reason"))
+        if run[3].get("reason_for_a_new_run"):
+            print(f"    reason: {run[3]['reason_for_a_new_run']}")
+    if len(sys.argv) > 2:
+        file = RESULTS / sys.argv[2]
+        return file, json.loads(file.read_text())
+    if counts is None:
+        print("  None was made with committed code, so none counts: the newest is printed.")
+    run = counts or found[-1]
+    return run[2], run[3]
 
 
 def run_fit():
     """Compute b and every check, and save them in a new file; nothing about b is printed."""
-    commit, changed = code_version()
+    commit, changed, reason = new_run("fit", "results.py fit")
     made = datetime.now()
     winners = json.loads((PROJECT / "analysis" / "contest.json").read_text())
     # The window for each pollutant, from the test with fake restrictions (MODEL.md).
     fake = json.loads((PROJECT / "analysis" / "fake-restrictions.json").read_text())
     windows = {name: part["decision"]["window_to_use"] for name, part in fake["pollutants"].items()}
     tables, low_floor = load(), load("table-floor-0.37.parquet")
+    for name, rows in tables.items():  # the same rows in the same order, so the floor can be counted
+        assert low_floor[name][["station", "day"]].equals(rows[["station", "day"]])
     saved = {"made": made.isoformat(timespec="seconds"), "code_commit": commit,
-             "code_changed_since_commit": changed, "repeats": REPEATS, "seed": SEED,
+             "code_changed_since_commit": changed, "reason_for_a_new_run": reason, "made_with": data_used(),
+             "repeats": REPEATS, "seed": SEED,
              "way": "B, winter baseline (MODEL.md)", "fake_restrictions_commit": fake["code_commit"],
              "pollutants": {}}
     for name, rows in tables.items():
@@ -134,6 +218,12 @@ def run_fit():
         main["guess"] = {"from_percent": low, "to_percent": high, "how_sure_percent": sure,
                          "share_of_values_inside_percent": round(100 * float(np.mean((values >= low) & (values <= high))), 1)}
         main["N_days_by_station"] = int(result["N"][0])
+        main["N_days_all_stations_together"] = int(result["N"][1])
+        # If N is over 56, the writeup says that the model leaves a slow pattern unexplained (MODEL.md).
+        main["N_over_56"] = bool(max(result["N"]) > 56)
+        # How many rows the floor of 1 µg/m³ touched (MODEL.md, "Data cleaning rules"): the only
+        # rows where the two tables differ.
+        main["rows_raised_to_1"] = int((rows["y"] != low_floor[name]["y"]).sum())
         main["window_from_the_rule_days"] = int(result["rule_length"])
         main["window_from_fake_restrictions"] = windows[name]
         main["sigma_cold"], main["sigma_warm"] = (round(float(v), 4) for v in result["sigma"][::-1])
@@ -161,19 +251,16 @@ def run_fit():
         checks["warning check, the day before a restriction starts"] = warning
         saved["pollutants"][name] = {"calendar": combination[0], "past_days": combination[1],
                                      "result": main, "checks": checks}
-    RESULTS.mkdir(exist_ok=True)
-    file = RESULTS / f"fit-{made:%Y-%m-%d-%H%M}-{commit}{'-changed' if changed else ''}.json"
-    file.write_text(json.dumps(saved, indent=2) + "\n")
+    file = save("fit", saved, made, commit, changed)
     print(f"Saved in {file}, not opened. To see it: results.py show")
 
 
 def run_show():
-    """Print a saved result: the file named after `show`, or the newest one."""
-    files = [RESULTS / sys.argv[2]] if len(sys.argv) > 2 else sorted(RESULTS.glob("fit-*.json"))
-    if not files:
+    """List the saved runs and print one: the file named after `show`, or the one that counts."""
+    file, saved = saved_runs("fit")
+    if file is None:
         sys.exit("No saved result yet: run results.py fit first.")
-    saved = json.loads(files[-1].read_text())
-    print(f"{files[-1].name}: made {saved['made']}, code {saved['code_commit']}"
+    print(f"\n{file.name}: made {saved['made']}, code {saved['code_commit']}"
           f"{' with changes not committed' if saved['code_changed_since_commit'] else ''}")
 
     def line(label, r):
@@ -187,8 +274,11 @@ def run_show():
         g = r["guess"]
         print(f"  the student was {g['how_sure_percent']}% sure of {g['from_percent']}% to {g['to_percent']}%:"
               f" {g['share_of_values_inside_percent']:.0f}% of the values are inside")
-        print(f"  N: {r['N_days_by_station']} days by station;"
-              f" sigma {r['sigma_cold']:.3f} in the cold half, {r['sigma_warm']:.3f} in the warm one")
+        print(f"  N: {r['N_days_by_station']} days by station, {r['N_days_all_stations_together']} from all"
+              f" stations together" + ("; over 56: the writeup says the model leaves a slow pattern unexplained"
+                                       if r["N_over_56"] else ""))
+        print(f"  sigma {r['sigma_cold']:.3f} in the cold half, {r['sigma_warm']:.3f} in the warm one;"
+              f" rows raised to 1 µg/m³: {r['rows_raised_to_1']}")
         print(f"  windows: {r['window_days']} days (the rule found {r['window_from_the_rule_days']};"
               f" the test with fake restrictions says: {r['window_from_fake_restrictions']})")
         if "widened_by_fake_restrictions" in r:

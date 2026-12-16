@@ -50,7 +50,7 @@ import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from main_model import FIRST, LAST, PROJECT, design, load, percent, score, solve, sums  # noqa: E402
-from results import code_version, estimate  # noqa: E402
+from results import data_used, estimate, new_run, save, saved_runs  # noqa: E402
 from uncertainty import REPEATS, SEED, bootstrap, daily_sums  # noqa: E402
 
 # ------------------------------------------------ the rules decided by the student (MODEL.md)
@@ -70,7 +70,6 @@ PROCESSES = 4
 
 SEASONS = [(pd.Timestamp(f"{year}-07-01"), pd.Timestamp(f"{year + 1}-06-30"))
            for year in range(FIRST.year, LAST.year)]
-RESULTS = PROJECT / "analysis" / "results"
 
 
 # ----------------------------------------------------------------------- the columns
@@ -137,7 +136,7 @@ def start_weights(seed, inputs_count, size, instruments, straight=False):
     """Random starting weights of one network; the output weights start at zero, so the
     network starts from the baselines alone. `straight` adds the straight-line part, `v`:
     one weight from each input straight to the output, starting at zero."""
-    random = np.random.default_rng(seed)
+    random = np.random.default_rng(seed + [0])  # the starting weights; seed + [1] is the order of the data
     weights = {"w1": random.normal(0, 1 / np.sqrt(inputs_count), (inputs_count, size)),
                "c1": np.zeros(size), "w2": np.zeros(size),
                "a": np.zeros(instruments), "a_winter": np.zeros(instruments)}
@@ -297,10 +296,14 @@ def share(arrays):
 
 
 def seeds_of(case):
-    """The fixed seeds of the 5 networks of one case: (pollutant, size, season, target, version)."""
+    """The fixed seeds of the 5 networks of one case: (pollutant, size, season, target, version).
+
+    One seed for each network; it gets [0] added for its starting weights and [1] for the
+    order of the data, so no two random streams are the same (audit of 2026-12-16).
+    """
     pollutant, size, season, kind, version = case
     base = [SEED, ["PM10", "PM2.5", "NO2", "simulated"].index(pollutant), size, season, ["y", "P"].index(kind)]
-    return [base + [member] + [VERSIONS.index(version)] * (version != VERSIONS[0]) for member in range(MEMBERS)]
+    return [base + [member, VERSIONS.index(version)] for member in range(MEMBERS)]
 
 
 def one_case(case):
@@ -426,13 +429,14 @@ def check(rows, calendar, past, window=None, name="simulated", processes=PROCESS
 
 def run():
     """The check on the real data: saved in a new file, nothing about b is printed."""
-    commit, changed = code_version()
+    commit, changed, reason = new_run("network", "check_network.py run")
     made = datetime.now()
     winners = json.loads((PROJECT / "analysis" / "contest.json").read_text())
     fake = json.loads((PROJECT / "analysis" / "fake-restrictions.json").read_text())
     windows = {name: part["decision"]["window_to_use"] for name, part in fake["pollutants"].items()}
     saved = {"made": made.isoformat(timespec="seconds"), "code_commit": commit,
-             "code_changed_since_commit": changed, "repeats": REPEATS, "seed": SEED,
+             "code_changed_since_commit": changed, "reason_for_a_new_run": reason, "made_with": data_used(),
+             "repeats": REPEATS, "seed": SEED,
              "settings": {"sizes": SIZES, "versions": VERSIONS, "members": MEMBERS, "gap_days": GAP,
                           "delta_points": DELTA,
                           "max_passes": MAX_PASSES, "patience": PATIENCE, "batch": BATCH,
@@ -444,20 +448,17 @@ def run():
         print(f"{name}: calendar {calendar}, {past} ...", flush=True)
         saved["pollutants"][name] = {"calendar": calendar, "past_days": past,
                                      **check(rows, calendar, past, window, name)}
-    RESULTS.mkdir(exist_ok=True)
-    file = RESULTS / f"network-{made:%Y-%m-%d-%H%M}-{commit}{'-changed' if changed else ''}.json"
-    file.write_text(json.dumps(saved, indent=2) + "\n")
+    file = save("network", saved, made, commit, changed)
     print(f"Saved in {file}, not opened. To see it: check_network.py show")
 
 
 def show(saved=None, title=""):
-    """Print a saved result: the file named after `show`, or the newest one."""
+    """List the saved runs and print one: the file named after `show`, or the one that counts."""
     if saved is None:
-        files = [RESULTS / sys.argv[2]] if len(sys.argv) > 2 else sorted(RESULTS.glob("network-*.json"))
-        if not files:
+        file, saved = saved_runs("network")
+        if file is None:
             sys.exit("No saved result yet: run check_network.py run first.")
-        saved = json.loads(files[-1].read_text())
-        title = (f"{files[-1].name}: made {saved['made']}, code {saved['code_commit']}"
+        title = (f"\n{file.name}: made {saved['made']}, code {saved['code_commit']}"
                  f"{' with changes not committed' if saved['code_changed_since_commit'] else ''}")
     print(title)
     for name, part in saved["pollutants"].items():

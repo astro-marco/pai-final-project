@@ -170,6 +170,25 @@ any run): the first run made with committed code (a name without
 `-changed`). The model is run again only if an error is found in the
 program; then the PDF gives both runs and the reason. No run is deleted.
 
+**Changed after the audit of 2026-12-16, before any run** (findings 1 to 5;
+the same for `check_network.py run`):
+
+- The saved results do not count as changes to the code, so a run after the
+  first one is not named `-changed` only because the first file exists.
+- Each file also holds what the run was made with: a fingerprint (sha256)
+  of each data file (`data/` is not in git, so the commit alone does not say
+  which table was used) and the versions of Python, numpy, pandas and
+  pyarrow.
+- A file is never overwritten; two runs in the same minute get `-2`, `-3`.
+- If a run is already saved, a new one starts only with its reason, as in
+  `results.py fit "the error found"`, and the reason is saved in the file.
+- `show` lists every run, oldest first, marks the one that counts and prints
+  it; `show NAME` prints another one.
+- The fit also saves *N* found the second way (all stations together),
+  whether *N* is over 56, and how many rows the floor of 1 µg/m³ touched.
+- Until a result file is committed, the app's view of the changes shows it
+  as a new file, with *b* inside: it is not opened before `show`.
+
 ## Comparison with the student's guess
 
 - PM10: the student is 75% sure that the effect is between −15% and +15%.
@@ -1101,7 +1120,11 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
     NO₂ (counted from the instruments and days only).
   - *Seeds:* fixed in the code, one for each network, made from the seed of
     the bootstrap (2026), the pollutant, the size, the season predicted,
-    which of the two networks and which of the 5.
+    which of the two networks, which of the 5 and which version; then one
+    part for the starting weights and one for the order of the data.
+    (Corrected on 2026-12-16, finding 8 of the audit: before, the starting
+    weights of each network "network + straight lines" had the same seed as
+    the order of the data of its plain twin. The test below was run again.)
   - *What the networks cannot learn* (limits for the writeup): when 2021-22
     is predicted, the extraordinary period (COVID-19, until 31 March 2022) is
     never "yes" in the seasons that train, so its networks cannot know it;
@@ -1183,23 +1206,33 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
     advise using several estimators and comparing them. So the test below is
     a check of the program, not a proof that "Best" has the smallest bias.
 - **Test on SIMULATED pollution with "Best"** (2026-12-16, the same test,
-  data sets and rules as above): 4 of the 6 cases pass, 2 do not.
+  data sets and rules as above), **run again after the correction of the
+  seeds** (finding 8 of the audit of 2026-12-16): 3 of the 6 cases pass, 3
+  do not.
 
   | Made-up pollution | Right model | Main model | 2 neurons | 8 neurons | 32 neurons |
   | --- | --- | --- | --- | --- | --- |
-  | straight lines | −5.83% | −5.83% | −5.31% (+0.52) | −5.13% (+0.70) | −5.05% (+0.78) |
-  | curve in the boundary layer, 0.02·*z*² | −5.04% | −2.90% | −3.56% (+1.49) | −3.76% (+1.29) | −4.12% (+0.92) |
+  | straight lines | −5.83% | −5.83% | −5.27% (+0.56) | −5.32% (+0.51) | −5.05% (+0.78) |
+  | curve in the boundary layer, 0.02·*z*² | −5.04% | −2.90% | −3.57% (+1.48) | −3.71% (+1.33) | −3.81% (+1.23) |
 
   (Means of 4 data sets; in brackets, points from the right model; within
   1 point passes.) "Best" chose the version with the straight-line part
   every time, for pollution and for *P*. Compared with the first version,
   the networks' *b* is closer to the right one in all six cases, and with
-  the curve it is now between the main model's and the right one (the main
-  model is 2.14 points off). The verdicts did not change: 23 of 24 "cannot
-  tell", 1 "different"; "close" would have needed a margin of 1.6 to 3.8
-  points (2.3 to 2.8 on average). So, with four winters, the check can say
-  how far the networks' *b* is from the main one, but not "close" with a
-  margin of 1 point.
+  the curve it is between the main model's and the right one (the main
+  model is 2.14 points off). All 24 verdicts are "cannot tell"; "close"
+  would have needed a margin of 1.8 to 3.3 points (2.2 to 2.6 on average).
+  So, with four winters, the check can say how far the networks' *b* is
+  from the main one, but not "close" with a margin of 1 point.
+  - *Before the correction of the seeds* the same test gave, with the curve,
+    +1.49, +1.29 and +0.92 points (so 4 of 6 passed), and 23 verdicts
+    "cannot tell" and 1 "different". Only the random starting weights and
+    the order of the data changed, and the 32-neuron case moved by 0.3
+    points: so the random part of training alone moves these numbers by a
+    few tenths of a point, and one case passing or failing near the line
+    of 1 point says little. The result that stays is the same: the networks
+    get closer to the right *b* than the main model with the curve, but not
+    within 1 point.
 - **The check is not run on the real data until the student says so.**
   Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
