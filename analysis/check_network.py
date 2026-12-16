@@ -23,6 +23,13 @@ Each network:
     all its seasons for the best number of passes (the details are in MODEL.md);
   - is trained 5 times, with fixed seeds, and the 5 predictions are averaged.
 
+"Best", as in Chernozhukov et al. 2018 (decided by the student on 2026-12-16):
+each network comes in two versions, as above and with a straight-line part
+(direct connections from the inputs to the output, so that the neurons only add
+curves to straight lines). For each pollutant, size and prediction (pollution
+or P), the version with the higher score on the seasons it was not trained on
+is kept. The choice uses the scores only, never b; the scores are saved.
+
 The test with SIMULATED pollution, where the true b is known, is in
 test_check_network.py. Nothing here prints b, except `show`.
 """
@@ -42,7 +49,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from main_model import FIRST, LAST, PROJECT, design, load, percent, solve, sums  # noqa: E402
+from main_model import FIRST, LAST, PROJECT, design, load, percent, score, solve, sums  # noqa: E402
 from results import code_version, estimate  # noqa: E402
 from uncertainty import REPEATS, SEED, bootstrap, daily_sums  # noqa: E402
 
@@ -51,6 +58,7 @@ SIZES = (2, 8, 32)  # neurons in the one hidden layer
 MEMBERS = 5  # networks for each case, their predictions averaged
 GAP = 56  # days before and after the season predicted that are not used to train for it
 DELTA = 1.0  # percentage points: "close" if 95% of the distances between the two b are below it
+VERSIONS = ("network", "network + straight lines")  # "Best" keeps the one that predicts better
 
 # ------------------------------------------ technical details of the AI (MODEL.md, fixed before training)
 MAX_PASSES = 200  # passes over the data, at most
@@ -125,13 +133,17 @@ def kept_rows(rows, parts=None):
 
 # --------------------------------------------------------------------- the network
 
-def start_weights(seed, inputs_count, size, instruments):
+def start_weights(seed, inputs_count, size, instruments, straight=False):
     """Random starting weights of one network; the output weights start at zero, so the
-    network starts from the baselines alone."""
+    network starts from the baselines alone. `straight` adds the straight-line part, `v`:
+    one weight from each input straight to the output, starting at zero."""
     random = np.random.default_rng(seed)
-    return {"w1": random.normal(0, 1 / np.sqrt(inputs_count), (inputs_count, size)),
-            "c1": np.zeros(size), "w2": np.zeros(size),
-            "a": np.zeros(instruments), "a_winter": np.zeros(instruments)}
+    weights = {"w1": random.normal(0, 1 / np.sqrt(inputs_count), (inputs_count, size)),
+               "c1": np.zeros(size), "w2": np.zeros(size),
+               "a": np.zeros(instruments), "a_winter": np.zeros(instruments)}
+    if straight:
+        weights["v"] = np.zeros(inputs_count)
+    return weights
 
 
 def output(weights, x, instrument, cold):
@@ -140,7 +152,10 @@ def output(weights, x, instrument, cold):
     picked = np.take_along_axis(weights["a"], instrument, 1) if instrument.ndim == 2 else weights["a"][:, instrument]
     winter = (np.take_along_axis(weights["a_winter"], instrument, 1) if instrument.ndim == 2
               else weights["a_winter"][:, instrument])
-    return hidden, np.einsum("mrh,mh->mr", hidden, weights["w2"]) + picked + winter * cold
+    out = np.einsum("mrh,mh->mr", hidden, weights["w2"]) + picked + winter * cold
+    if "v" in weights:  # the straight-line part
+        out = out + (weights["v"] @ x.T if x.ndim == 2 else np.einsum("mri,mi->mr", x, weights["v"]))
+    return hidden, out
 
 
 def gradients(weights, x, instrument, cold, target, kind, row_weight):
@@ -168,6 +183,8 @@ def gradients(weights, x, instrument, cold, target, kind, row_weight):
              "w2": np.einsum("mbh,mb->mh", hidden, d_out),
              "a": np.bincount(flat, d_out.ravel(), members * instruments).reshape(members, instruments),
              "a_winter": np.bincount(flat, (d_out * cold).ravel(), members * instruments).reshape(members, instruments)}
+    if "v" in weights:
+        grads["v"] = np.einsum("mbi,mb->mi", x, d_out)
     return loss, grads
 
 
@@ -184,7 +201,7 @@ def two_sigmas(out, target, cold):
     return np.stack([np.sqrt(((target[cold == h] - out[:, cold == h]) ** 2).mean(axis=1)) for h in (0, 1)], axis=1)
 
 
-def learn(x, instrument, cold, target, kind, fit, size, seeds, practice=None, passes=None):
+def learn(x, instrument, cold, target, kind, fit, size, seeds, practice=None, passes=None, straight=False):
     """Train MEMBERS networks side by side (they never mix: each has its own weights, data order
     and Adam steps), with early stopping on the rows `practice`, or for `passes[m]` passes each.
 
@@ -193,7 +210,7 @@ def learn(x, instrument, cold, target, kind, fit, size, seeds, practice=None, pa
     """
     members = len(seeds)
     instruments = instrument.max() + 1
-    starts = [start_weights(seed, x.shape[1], size, instruments) for seed in seeds]
+    starts = [start_weights(seed, x.shape[1], size, instruments, straight) for seed in seeds]
     weights = {name: np.stack([s[name] for s in starts]) for name in starts[0]}
     fx, fi, fc, ft = x[fit], instrument[fit], cold[fit], target[fit]
     # The baselines start at each instrument's mean (only to save passes: they are learned anyway).
@@ -233,12 +250,12 @@ def learn(x, instrument, cold, target, kind, fit, size, seeds, practice=None, pa
                     best[name][m] = weights[name][m]
             continue
         out = output(weights, px, pi, pc)[1]
-        score = row_scores(out, pt, kind, sigma, pc).mean(axis=1)
-        better = (score > best_score) & (waited < PATIENCE)
+        now = row_scores(out, pt, kind, sigma, pc).mean(axis=1)
+        better = (now > best_score) & (waited < PATIENCE)
         for m in np.flatnonzero(better):
             for name in weights:
                 best[name][m] = weights[name][m]
-            best_pass[m], best_score[m] = done_passes, score[m]
+            best_pass[m], best_score[m] = done_passes, now[m]
         waited = np.where(better, 0, waited + 1)
         if (waited >= PATIENCE).all():
             break
@@ -280,15 +297,16 @@ def share(arrays):
 
 
 def seeds_of(case):
-    """The fixed seeds of the 5 networks of one case: (pollutant, size, season, target)."""
-    pollutant, size, season, kind = case
+    """The fixed seeds of the 5 networks of one case: (pollutant, size, season, target, version)."""
+    pollutant, size, season, kind, version = case
     base = [SEED, ["PM10", "PM2.5", "NO2", "simulated"].index(pollutant), size, season, ["y", "P"].index(kind)]
-    return [base + [member] for member in range(MEMBERS)]
+    return [base + [member] + [VERSIONS.index(version)] * (version != VERSIONS[0]) for member in range(MEMBERS)]
 
 
 def one_case(case):
     """Train the networks of one case and predict the season they have not seen."""
-    _, size, season, kind = case
+    _, size, season, kind, version = case
+    straight = version == VERSIONS[1]
     x, instrument, cold = DATA["x"], DATA["instrument"], DATA["cold"]
     target = DATA[kind]
     fold = DATA["folds"][season]
@@ -299,8 +317,9 @@ def one_case(case):
     seeds = seeds_of(case)
     early = seen(instrument, cold, train & ~practice, practice)  # practice rows with a baseline
     _, best_pass, best_score = learn(x, instrument, cold, target, kind, train & ~practice, size, seeds,
-                                     practice=early)
-    weights, *_ = learn(x, instrument, cold, target, kind, train, size, seeds, passes=np.maximum(best_pass, 1))
+                                     practice=early, straight=straight)
+    weights, *_ = learn(x, instrument, cold, target, kind, train, size, seeds, passes=np.maximum(best_pass, 1),
+                        straight=straight)
     rows = np.flatnonzero(fold["predict"])
     return case, rows, predict(weights, x[rows], instrument[rows], cold[rows], kind), best_pass, best_score
 
@@ -325,6 +344,20 @@ def compare(main_values, network_values, delta=DELTA):
             "difference_low_points": round(float(low), 3), "difference_high_points": round(float(high), 3)}
 
 
+def season_score(prediction, target, kind, cold):
+    """Mean score (log10 likelihood) of predictions of seasons the networks have not seen.
+
+    Pollution: Normal, with the two sigmas that raise the score most for these errors. P:
+    Bernoulli, with the mean chance of the 5 networks. Higher is better.
+    """
+    if kind == "y":
+        error = target - prediction
+        sigma = np.array([np.sqrt(np.mean(error[cold == h] ** 2)) for h in (0, 1)])
+        return float(score(error, sigma[cold]).mean())
+    chance = np.clip(prediction, 1e-12, 1 - 1e-12)
+    return float(np.mean(target * np.log10(chance) + (1 - target) * np.log10(1 - chance)))
+
+
 def ranged(weight, values):
     low, high = np.percentile(percent(values), [2.5, 97.5])
     return {"effect_percent": round(float(percent(weight)), 3),
@@ -345,15 +378,16 @@ def check(rows, calendar, past, window=None, name="simulated", processes=PROCESS
     parts = folds(rows)
     kept = kept_rows(rows, parts)
     arrays = {"x": x, "instrument": instrument, "cold": cold, "y": y, "P": p, "folds": parts}
-    cases = [(name, size, season, kind) for size in SIZES[::-1] for season in range(len(SEASONS))
-             for kind in ("y", "P")]
-    predictions = {(size, kind): np.full(len(rows), np.nan) for size in SIZES for kind in ("y", "P")}
+    cases = [(name, size, season, kind, version) for size in SIZES[::-1] for season in range(len(SEASONS))
+             for kind in ("y", "P") for version in VERSIONS]
+    predictions = {(size, kind, version): np.full(len(rows), np.nan)
+                   for size in SIZES for kind in ("y", "P") for version in VERSIONS}
     training = {}
     with ProcessPoolExecutor(processes, initializer=share, initargs=(arrays,)) as pool:
         for count, (case, where, values, best_pass, best_score) in enumerate(pool.map(one_case, cases), 1):
-            _, size, season, kind = case
-            predictions[size, kind][where] = values
-            training[f"{size} neurons, season {season + 1}, {kind}"] = {
+            _, size, season, kind, version = case
+            predictions[size, kind, version][where] = values
+            training[f"{size} neurons, {version}, season {season + 1}, {kind}"] = {
                 "best_passes": best_pass.tolist(), "practice_scores": np.round(best_score, 5).tolist()}
             progress(f"  {name}: network {count} of {len(cases)} trained", flush=True)
 
@@ -368,13 +402,20 @@ def check(rows, calendar, past, window=None, name="simulated", processes=PROCESS
               "window_days": int(length),
               "main_on_the_same_rows": ranged(main["weight"], main["values"][length]), "sizes": {}}
     for size in SIZES:
-        surprise_y = y[kept] - predictions[size, "y"][kept]
-        surprise_p = p[kept] - predictions[size, "P"][kept]
+        # "Best": for each prediction, the version with the higher score on the seasons not seen.
+        scores = {kind: {version: season_score(predictions[size, kind, version][kept], target[kept], kind, cold_kept)
+                         for version in VERSIONS} for kind, target in (("y", y), ("P", p))}
+        chosen = {kind: max(VERSIONS, key=lambda version: scores[kind][version]) for kind in scores}
+        surprise_y = y[kept] - predictions[size, "y", chosen["y"]][kept]
+        surprise_p = p[kept] - predictions[size, "P", chosen["P"]][kept]
         assert np.isfinite(surprise_y).all() and np.isfinite(surprise_p).all()
         slope = surprise_p[:, None]
         weight, sigma = solve(sums(slope, surprise_y, cold_kept))
         values = bootstrap(daily_sums(slope, surprise_y, cold_kept, day), length, 0, repeats, seed)
         result["sizes"][str(size)] = {**ranged(weight[0], values), **compare(main["values"][length], values),
+                                      "chosen": chosen,
+                                      "scores_on_seasons_not_seen": {k: {v: round(x, 5) for v, x in d.items()}
+                                                                     for k, d in scores.items()},
                                       "sigma_warm_cold": np.round(sigma, 4).tolist()}
     result["all_three_close"] = all(part["verdict"] == "close" for part in result["sizes"].values())
     result["training"] = training
@@ -392,7 +433,8 @@ def run():
     windows = {name: part["decision"]["window_to_use"] for name, part in fake["pollutants"].items()}
     saved = {"made": made.isoformat(timespec="seconds"), "code_commit": commit,
              "code_changed_since_commit": changed, "repeats": REPEATS, "seed": SEED,
-             "settings": {"sizes": SIZES, "members": MEMBERS, "gap_days": GAP, "delta_points": DELTA,
+             "settings": {"sizes": SIZES, "versions": VERSIONS, "members": MEMBERS, "gap_days": GAP,
+                          "delta_points": DELTA,
                           "max_passes": MAX_PASSES, "patience": PATIENCE, "batch": BATCH,
                           "learning_rate": LEARNING_RATE},
              "pollutants": {}}
@@ -429,6 +471,10 @@ def show(saved=None, title=""):
                   f" {r['high_percent']:+.2f}%; difference {r['difference_low_points']:+.2f} to"
                   f" {r['difference_high_points']:+.2f} points; {r['verdict']}"
                   f" (close from a margin of {r['smallest_delta_for_close']:.2f} points)")
+            for kind, label in (("y", "pollution"), ("P", "P")):
+                got = r["scores_on_seasons_not_seen"][kind]
+                print(f"      {label}: {r['chosen'][kind]} chosen; scores on the seasons not seen: "
+                      + ", ".join(f"{version} {value:.5f}" for version, value in got.items()))
         print(f"  the straight lines are good enough (all three close): {'yes' if part['all_three_close'] else 'no'}")
 
 

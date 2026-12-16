@@ -19,7 +19,13 @@ Two kinds of made-up pollution:
 For each, the right straight-line model (the main model with the curve as one
 more column) is fitted too: the networks should find the same b as it does.
 
-Rules, fixed before the first run: the test passes if (1) the gradients agree
+The check uses "Best" (MODEL.md, decided by the student on 2026-12-16): each
+prediction comes from the version of the network, with or without a
+straight-line part, that predicts better the seasons it was not trained on;
+each line says which ("chosen" pollution/P; "straight" is the one with the
+straight-line part).
+
+Rules, fixed before the first run (2026-12-15) and kept for "Best": the test passes if (1) the gradients agree
 with small numerical steps, (2) the four verdicts come out right on made-up
 distances, (3) no row that trains a season's networks is within 56 days of it,
 and (4) for each size and each kind of pollution, the networks' b is on average
@@ -60,13 +66,17 @@ def test_gradients():
     members, batch, inputs, size, instruments = 2, 7, 4, 3, 3
     weights = {"w1": random.normal(0, 1, (members, inputs, size)), "c1": random.normal(0, 1, (members, size)),
                "w2": random.normal(0, 1, (members, size)), "a": random.normal(0, 1, (members, instruments)),
-               "a_winter": random.normal(0, 1, (members, instruments))}
+               "a_winter": random.normal(0, 1, (members, instruments)), "v": random.normal(0, 1, (members, inputs))}
     x = random.normal(0, 1, (members, batch, inputs))
     instrument = random.integers(0, instruments, (members, batch))
     cold = random.integers(0, 2, (members, batch))
     row_weight = random.uniform(0.5, 2, (members, batch))
-    for kind, target in (("y", random.normal(0, 1, (members, batch))),
-                         ("P", random.integers(0, 2, (members, batch)).astype(float))):
+    full, plain = weights, {name: value for name, value in weights.items() if name != "v"}
+    for kind, target, weights, version in (
+            ("y", random.normal(0, 1, (members, batch)), weights, "with the straight-line part"),
+            ("P", random.integers(0, 2, (members, batch)).astype(float), weights, "with the straight-line part"),
+            ("y", random.normal(0, 1, (members, batch)), plain, "without it"),
+            ("P", random.integers(0, 2, (members, batch)).astype(float), plain, "without it")):
         _, grads = network.gradients(weights, x, instrument, cold, target, kind, row_weight)
         worst = 0.0
         for name, value in weights.items():
@@ -78,7 +88,13 @@ def test_gradients():
                 down = network.gradients(weights, x, instrument, cold, target, kind, row_weight)[0].sum()
                 value[index] = old
                 worst = max(worst, abs((up - down) / 2e-6 - grads[name][index]))
-        verdict(worst < 1e-7, f"gradients for {kind}: largest difference {worst:.1e}")
+        verdict(worst < 1e-7, f"gradients for {kind}, {version}: largest difference {worst:.1e}")
+    # The one prediction of a row is the same through the batched and the plain way.
+    rows = random.normal(0, 1, (5, inputs))
+    one = network.output(full, rows, instrument[0, :5], cold[0, :5])[1]
+    many = network.output(full, np.broadcast_to(rows, (members, 5, inputs)), instrument[:, :5] * 0 + instrument[0, :5],
+                          np.broadcast_to(cold[0, :5], (members, 5)))[1]
+    verdict(np.abs(one - many).max() < 1e-12, "the same prediction for one set of rows and for a batch")
 
 
 def test_verdicts():
@@ -143,6 +159,7 @@ def test_known_b(rows):
         inside = {size: 0 for size in network.SIZES}
         verdicts = {size: [] for size in network.SIZES}
         smallest = {size: [] for size in network.SIZES}
+        chosen = {size: [] for size in network.SIZES}
         for test in range(SETS):
             started = time.time()
             rows["y"] = simulated(rows, x, weights, random, curve)
@@ -161,8 +178,10 @@ def test_known_b(rows):
                 inside[size] += r["low_percent"] <= -5 <= r["high_percent"]
                 verdicts[size].append(r["verdict"])
                 smallest[size].append(r["smallest_delta_for_close"])
+                chosen[size].append(tuple("straight" if r["chosen"][k] == network.VERSIONS[1] else "plain"
+                                          for k in ("y", "P")))
                 line += (f"; {size} neurons {r['effect_percent']:+.2f}% ({r['verdict']},"
-                         f" close from {r['smallest_delta_for_close']:.1f})")
+                         f" close from {r['smallest_delta_for_close']:.1f}; chosen {'/'.join(chosen[size][-1])})")
             print(line + f" [{time.time() - started:.0f} s]", flush=True)
         print(f"  {kind}, mean of {SETS} data sets (true b -5.00%): right model {np.mean(found['right model']):+.2f}%,"
               f" main {np.mean(found['main']):+.2f}%")
@@ -170,7 +189,8 @@ def test_known_b(rows):
             gap = np.mean(np.array(found[size]) - np.array(found["right model"]))
             print(f"    {size:>2} neurons: {np.mean(found[size]):+.2f}%; range contains -5% {inside[size]} times"
                   f" of {SETS}; verdicts {dict(pd.Series(verdicts[size]).value_counts())};"
-                  f" smallest margin for close {np.mean(smallest[size]):.2f} points on average")
+                  f" smallest margin for close {np.mean(smallest[size]):.2f} points on average;"
+                  f" chosen (pollution/P) {dict(pd.Series(['/'.join(c) for c in chosen[size]]).value_counts())}")
             verdict(abs(gap) < network.DELTA,
                     f"{kind}, {size} neurons: on average {gap:+.2f} points from the right model")
 

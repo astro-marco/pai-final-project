@@ -1107,7 +1107,7 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   - *Saving:* `check_network.py run` computes everything and saves it in
     `analysis/results/network-….json` without printing any *b*, as in
     "Saving the result"; `check_network.py show` prints it.
-- **Test on SIMULATED pollution: the check does not pass** (2026-12-15,
+- **Test on SIMULATED pollution: the first version does not pass** (2026-12-15,
   `analysis/test_check_network.py`; PM2.5's real inputs and record of
   restrictions, made-up pollution with a true *b* of −5%, 4 data sets of
   each kind; the rules for passing were written in the test before its first
@@ -1143,13 +1143,60 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
     size towards zero. What method A promises holds when there are many
     rows that do not depend on each other; here restrictions come in 24
     waves, so the networks for *P* have little to learn from.
-  - *Tried, not adopted* (SIMULATED pollution only, 8 neurons): each network
-    with a straight-line part as well (direct connections from the inputs
-    to the output, so that the neurons only have to learn the curves). The
-    distance from the right model fell to +0.82 points with straight lines
-    and +1.24 with the curve; the verdicts stayed "cannot tell".
-  - **The check is not run on the real data until the student decides what
-    to do.**
+  - *Tried* (SIMULATED pollution only, 8 neurons): each network with a
+    straight-line part as well (direct connections from the inputs to the
+    output, so that the neurons only have to learn the curves). The distance
+    from the right model fell to +0.82 points with straight lines and +1.24
+    with the curve; the verdicts stayed "cannot tell".
+- **"Best", decided by the student on 2026-12-16**, after the test above and
+  before any training on the real pollution (not chosen: keeping the first
+  version with the test's warning, or always adding the straight-line part).
+  As in the column "Best" of Chernozhukov et al. 2018 (Section 6), each
+  network comes in two versions: the one above, and one with a straight-line
+  part (one weight from each input straight to the output, starting at zero,
+  so that the neurons only add curves to straight lines). For each
+  pollutant, size and prediction (pollution or *P*), the program keeps the
+  version with the higher score on the seasons it was not trained on: the
+  four seasons, each predicted by networks that did not see it, on the rows
+  that enter *b* (for pollution a Normal with the two *σ* that fit those
+  errors best, for *P* a Bernoulli). Pollution and *P* may end up with
+  different versions. The choice uses the scores only, never *b*; the scores
+  of both versions are saved and reported, as Bach et al. 2024 (CLeaR)
+  advise. The training takes twice as long.
+  - *Why* (the AI's reading of the sources, 2026-12-16): researchers put
+    straight-line methods among the candidates (Chernozhukov et al. report a
+    lasso with squares and interactions next to the networks; Ahrens,
+    Hansen, Schaffer and Wiemann 2024 combine linear and flexible methods
+    and note that the best may be a simple one), and choose by how well each
+    predicts data it has not seen, never by the estimate. A network with a
+    straight-line part contains the main model, so the check asks whether
+    curves add something to the straight lines. Bach et al. 2024 find that
+    better predictions go with a smaller bias, but that this measure is
+    noisy with little data.
+  - *Caution:* Advani, Kitagawa and Słoczyński 2019 (Journal of Applied
+    Econometrics) find that simulations built on the real data are often
+    worse than chance at choosing the estimator with the smallest bias, and
+    advise using several estimators and comparing them. So the test below is
+    a check of the program, not a proof that "Best" has the smallest bias.
+- **Test on SIMULATED pollution with "Best"** (2026-12-16, the same test,
+  data sets and rules as above): 4 of the 6 cases pass, 2 do not.
+
+  | Made-up pollution | Right model | Main model | 2 neurons | 8 neurons | 32 neurons |
+  | --- | --- | --- | --- | --- | --- |
+  | straight lines | −5.83% | −5.83% | −5.31% (+0.52) | −5.13% (+0.70) | −5.05% (+0.78) |
+  | curve in the boundary layer, 0.02·*z*² | −5.04% | −2.90% | −3.56% (+1.49) | −3.76% (+1.29) | −4.12% (+0.92) |
+
+  (Means of 4 data sets; in brackets, points from the right model; within
+  1 point passes.) "Best" chose the version with the straight-line part
+  every time, for pollution and for *P*. Compared with the first version,
+  the networks' *b* is closer to the right one in all six cases, and with
+  the curve it is now between the main model's and the right one (the main
+  model is 2.14 points off). The verdicts did not change: 22 of 24 "cannot
+  tell", 2 "different"; "close" would have needed a margin of 1.6 to 3.8
+  points (2.3 to 2.8 on average). So, with four winters, the check can say
+  how far the networks' *b* is from the main one, but not "close" with a
+  margin of 1 point.
+- **The check is not run on the real data until the student says so.**
   Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
   made on the same data, a bootstrap that computes all of them on each
