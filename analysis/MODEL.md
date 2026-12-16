@@ -1191,8 +1191,8 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   every time, for pollution and for *P*. Compared with the first version,
   the networks' *b* is closer to the right one in all six cases, and with
   the curve it is now between the main model's and the right one (the main
-  model is 2.14 points off). The verdicts did not change: 22 of 24 "cannot
-  tell", 2 "different"; "close" would have needed a margin of 1.6 to 3.8
+  model is 2.14 points off). The verdicts did not change: 23 of 24 "cannot
+  tell", 1 "different"; "close" would have needed a margin of 1.6 to 3.8
   points (2.3 to 2.8 on average). So, with four winters, the check can say
   how far the networks' *b* is from the main one, but not "close" with a
   margin of 1 point.
