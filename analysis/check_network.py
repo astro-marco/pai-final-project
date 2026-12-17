@@ -58,6 +58,7 @@ SIZES = (2, 8, 32)  # neurons in the one hidden layer
 MEMBERS = 5  # networks for each case, their predictions averaged
 GAP = 56  # days before and after the season predicted that are not used to train for it
 DELTA = 1.0  # percentage points: "close" if 95% of the distances between the two b are below it
+ALPHA = 0.05  # "detectably different" if the p-value of the equality test is this or less (Jaeger 2026)
 VERSIONS = ("network", "network + straight lines")  # "Best" keeps the one that predicts better
 
 # ------------------------------------------ technical details of the AI (MODEL.md, fixed before training)
@@ -329,22 +330,32 @@ def one_case(case):
 
 # --------------------------------------------------------------------- the comparison
 
-def compare(main_values, network_values, delta=DELTA):
+def compare(main_weight, main_values, network_weight, network_values, delta=DELTA, alpha=ALPHA):
     """The verdict on one pair, from the same bootstrap copies (MODEL.md, following Jaeger 2026).
 
-    The distance of each copy is the difference between the two b in percentage points.
-    "Close": 95% of the distances are below delta. "Detectably different": the 95% range of the
-    differences does not contain zero. The smallest delta that would have given "close" is
-    always given.
+    The difference is the main b minus the network's b, in percentage points, found on the data
+    and on each copy. "Close" (Jaeger's minimum equivalence bound): 95% of the copies' distances
+    from zero are below delta. "Detectably different" (Jaeger's range test of equality; for two
+    estimates the range is their distance): the copies are moved so that they are centred on zero,
+    and p = (1 + copies at least as far from the difference found as it is from zero) / (copies + 1)
+    is alpha or less. The window is the same test drawn as a range: centred on the difference
+    found, the same width on both sides, and it leaves zero out exactly when p is alpha or less.
+    The smallest delta that would have given "close" is always given.
     """
+    found = float(percent(main_weight) - percent(network_weight))
     difference = percent(np.asarray(main_values)) - percent(np.asarray(network_values))
     smallest = float(np.quantile(np.abs(difference), 0.95, method="inverted_cdf"))
-    low, high = np.percentile(difference, [2.5, 97.5])
-    close, different = smallest < delta, not (low <= 0 <= high)
+    distance = np.sort(np.abs(difference - found))
+    p_value = (1 + int(np.sum(distance >= abs(found)))) / (len(distance) + 1)
+    allowed = int(np.floor(alpha * (len(distance) + 1) - 1))  # copies as far as that, at most, for p <= alpha
+    width = float(distance[-allowed - 1]) if allowed >= 0 else np.inf
+    close, different = smallest < delta, p_value <= alpha
+    assert different == (abs(found) > width)
     verdict = {(True, False): "close", (True, True): "close but detectably different",
                (False, False): "cannot tell", (False, True): "different"}[(close, different)]
     return {"verdict": verdict, "smallest_delta_for_close": round(smallest, 3),
-            "difference_low_points": round(float(low), 3), "difference_high_points": round(float(high), 3)}
+            "difference_points": round(found, 3), "equality_p_value": round(p_value, 4),
+            "difference_low_points": round(found - width, 3), "difference_high_points": round(found + width, 3)}
 
 
 def season_score(prediction, target, kind, cold):
@@ -415,7 +426,7 @@ def check(rows, calendar, past, window=None, name="simulated", processes=PROCESS
         slope = surprise_p[:, None]
         weight, sigma = solve(sums(slope, surprise_y, cold_kept))
         values = bootstrap(daily_sums(slope, surprise_y, cold_kept, day), length, 0, repeats, seed)
-        result["sizes"][str(size)] = {**ranged(weight[0], values), **compare(main["values"][length], values),
+        result["sizes"][str(size)] = {**ranged(weight[0], values), **compare(main["weight"], main["values"][length], weight[0], values),
                                       "chosen": chosen,
                                       "scores_on_seasons_not_seen": {k: {v: round(x, 5) for v, x in d.items()}
                                                                      for k, d in scores.items()},
@@ -469,8 +480,9 @@ def show(saved=None, title=""):
               f" 95% range {m['low_percent']:+.2f}% to {m['high_percent']:+.2f}%")
         for size, r in part["sizes"].items():
             print(f"  {size:>2} neurons: {r['effect_percent']:+.2f}%, 95% range {r['low_percent']:+.2f}% to"
-                  f" {r['high_percent']:+.2f}%; difference {r['difference_low_points']:+.2f} to"
-                  f" {r['difference_high_points']:+.2f} points; {r['verdict']}"
+                  f" {r['high_percent']:+.2f}%; difference {r['difference_points']:+.2f} points"
+                  f" (window {r['difference_low_points']:+.2f} to {r['difference_high_points']:+.2f},"
+                  f" p {r['equality_p_value']:.3f}); {r['verdict']}"
                   f" (close from a margin of {r['smallest_delta_for_close']:.2f} points)")
             for kind, label in (("y", "pollution"), ("P", "P")):
                 got = r["scores_on_seasons_not_seen"][kind]

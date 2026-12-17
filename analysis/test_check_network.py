@@ -101,12 +101,30 @@ def test_verdicts():
     """The four verdicts, on made-up bootstrap values with known differences (in points)."""
     random = np.random.default_rng(5)
     main = TRUE_B + random.normal(0, 0.01, 1000)
+
+    def network_b(main_b, difference):  # the network's b that is `difference` points below the main one
+        return np.log10(1 + (main_model.percent(main_b) - difference) / 100)
+
     for mean, spread, wanted in ((0, 0.2, "close"), (0.6, 0.1, "close but detectably different"),
                                  (0.3, 1.0, "cannot tell"), (3, 0.5, "different")):
-        other = np.log10(1 + (main_model.percent(main) - random.normal(mean, spread, 1000)) / 100)
-        found = network.compare(main, other)
+        other = network_b(main, random.normal(mean, spread, 1000))
+        found = network.compare(TRUE_B, main, network_b(TRUE_B, mean), other)
         verdict(found["verdict"] == wanted, f"difference {mean} ± {spread} points: {found['verdict']}"
-                f" (close from a margin of {found['smallest_delta_for_close']:.2f})")
+                f" (close from a margin of {found['smallest_delta_for_close']:.2f}, p {found['equality_p_value']:.3f})")
+    # A lopsided bell, as in the drawing shown to the student on 2026-12-17: the middle 95% of the
+    # copies contains zero, Jaeger's window centred on the difference found does not.
+    tail = random.gamma(4, 0.18, 1000)
+    copies = 0.8 - (tail - tail.mean())
+    found = network.compare(TRUE_B, main, network_b(TRUE_B, 0.8), network_b(main, copies))
+    low, high = np.percentile(copies, [2.5, 97.5])
+    verdict(low < 0 < high and found["verdict"] == "different" and found["difference_low_points"] > 0,
+            f"lopsided copies: middle 95% {low:+.2f} to {high:+.2f}, window {found['difference_low_points']:+.2f}"
+            f" to {found['difference_high_points']:+.2f}, p {found['equality_p_value']:.3f}: {found['verdict']}")
+    # The p-value counted by hand on four copies: distances 0.1, 0.3, 0.5 and 0.9 from the difference 0.6.
+    four = np.full(4, TRUE_B)
+    found = network.compare(TRUE_B, four, network_b(TRUE_B, 0.6), network_b(four, np.array([0.5, 0.9, 1.1, 1.5])),
+                            alpha=0.5)
+    verdict(abs(found["equality_p_value"] - (1 + 1) / 5) < 1e-9, f"p counted on four copies: {found['equality_p_value']}")
 
 
 def test_seasons(rows):

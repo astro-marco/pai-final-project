@@ -988,7 +988,8 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   it is applied (a technical default of the AI, following Jaeger 2026): on
   each copy of the bootstrap, with the same windows, both *b* are computed as
   percentages and their distance taken; they are "close" if 95% of these
-  distances are below Δ. The equality test uses the same copies. Four
+  distances are below Δ. The equality test uses the same copies, and is
+  Jaeger's (see below). Four
   verdicts: close; close but detectably different (a real but small
   difference); cannot tell; different. The writeup also gives, always, the
   smallest Δ that would have given "close".
@@ -1000,11 +1001,23 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
     table in III.C). He says it "adapts the logic" of the two one-sided
     tests of Schuirmann 1987; for two estimates near each other it is
     stricter than those tests (about 1.96 standard errors instead of 1.645),
-    which is the audit's point. The equality test is not quite his: the code
-    asks whether the 95% range of the differences contains zero, while he
-    moves every copy so that it is centred on the estimate and counts how
+    which is the audit's point. The equality test was not quite his: the
+    code asked whether the 95% range of the differences contains zero, while
+    he moves every copy so that it is centred on the estimate and counts how
     often its distance is at least as large as the one found (a p-value,
-    "different" if 0.05 or less). **Open, for the student to decide.**
+    "different" if 0.05 or less). The two give the same verdict when the
+    copies form a symmetric bell, and can differ when it is lopsided.
+  - *Equality test: Jaeger's, decided by the student on 2026-12-17, before
+    any run on the real data* (options: his test, or keeping the range and
+    writing that it differs from his). With *d* the main *b* minus the
+    network's *b*, in points, found on the data, and *d*\* the same on each
+    copy: p = (1 + the number of copies with |*d*\* − *d*| ≥ |*d*|) / (1,000
+    + 1), and "detectably different" if p ≤ 0.05. The writeup gives the same
+    test as a window: centred on *d*, the same width on both sides (the
+    951st of the 1,000 distances |*d*\* − *d*|), which leaves zero out
+    exactly when p ≤ 0.05. `compare` in `check_network.py`; its test checks
+    the four verdicts, a lopsided bell where the old way and his disagree,
+    and p counted by hand on four copies.
 - **Δ = 1 percentage point, the same for the three pollutants** (decided by
   the student on 2026-12-14, before any fit; the other options were 2
   points, or a number of the student's own). Why: with one baseline for the
