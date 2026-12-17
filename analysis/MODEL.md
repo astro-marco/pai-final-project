@@ -187,7 +187,11 @@ the same for `check_network.py run`):
 - The fit also saves *N* found the second way (all stations together),
   whether *N* is over 56, and how many rows the floor of 1 µg/m³ touched.
 - Until a result file is committed, the app's view of the changes shows it
-  as a new file, with *b* inside: it is not opened before `show`.
+  as a new file, with *b* inside. So **each result file is committed right
+  after its run, without opening it** (decided by the student on
+  2026-12-17; not chosen: committing it after looking with `show`). `show`
+  still prints it whenever the student chooses; the commit's own view of
+  changes is not opened before that.
 
 ## Comparison with the student's guess
 
@@ -791,9 +795,13 @@ of single rows:
    Each row keeps its real past days, worked out before the windows are
    cut, so a window never takes its past days from an unrelated one.
 3. Repeat this 1,000 times. The spread of the *b* values tells us how sure we
-   are. **The range we report is the middle 95%** of them, without the 25
-   lowest and the 25 highest (decided by the student on 2026-12-11, before any
-   fit): it is a confidence interval, made by a method that should miss the
+   are. **The range we report is the middle 95%** of them, from the 2.5th to
+   the 97.5th percentile (decided by the student on 2026-12-11, before any
+   fit; this said "without the 25 lowest and the 25 highest" until
+   2026-12-17, when the audit found that the percentiles fall a hair inside
+   those values, a difference that does not show with one decimal: the
+   student kept the code, which is also how the test with fake restrictions
+   was run, and the words were corrected): it is a confidence interval, made by a method that should miss the
    true effect about once in 20 times.
 
 These ranges are what the student's guesses are compared with. Days at the
@@ -980,6 +988,19 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
   verdicts: close; close but detectably different (a real but small
   difference); cannot tell; different. The writeup also gives, always, the
   smallest Δ that would have given "close".
+  - *Checked against Jaeger's text on 2026-12-17* (finding 9 of the audit,
+    at the student's request). The rule for "close" is his: the "minimum
+    equivalence bound" is the 95th percentile of the bootstrap ranges (for
+    two estimates, the range is their distance), and the estimates are
+    called equivalent if it is within the tolerance (Section III.A and the
+    table in III.C). He says it "adapts the logic" of the two one-sided
+    tests of Schuirmann 1987; for two estimates near each other it is
+    stricter than those tests (about 1.96 standard errors instead of 1.645),
+    which is the audit's point. The equality test is not quite his: the code
+    asks whether the 95% range of the differences contains zero, while he
+    moves every copy so that it is centred on the estimate and counts how
+    often its distance is at least as large as the one found (a p-value,
+    "different" if 0.05 or less). **Open, for the student to decide.**
 - **Δ = 1 percentage point, the same for the three pollutants** (decided by
   the student on 2026-12-14, before any fit; the other options were 2
   points, or a number of the student's own). Why: with one baseline for the
