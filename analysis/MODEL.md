@@ -182,6 +182,11 @@ the same for `check_network.py run`):
 - A file is never overwritten; two runs in the same minute get `-2`, `-3`.
 - If a run is already saved, a new one starts only with its reason, as in
   `results.py fit "the error found"`, and the reason is saved in the file.
+  This holds even when the only earlier run was made with code not
+  committed, which does not count: the first run with committed code then
+  asks for a reason too, and the reason written is "the earlier run was made
+  with code not committed" (kept stricter by the student on 2026-12-17,
+  finding 2 of the review of the changes after the audit).
 - `show` lists every run, oldest first, marks the one that counts and prints
   it; `show NAME` prints another one.
 - The fit also saves *N* found the second way (all stations together),
@@ -778,7 +783,9 @@ of single rows:
    the data. After the final fit on the training data, we find *N*, the
    number of days after which the model's errors at a station stop being
    related to each other: the first lag at which their correlation,
-   averaged over stations, falls below 0.1. *N* is found in two ways and the
+   averaged over stations, falls below 0.1 (the search stops at 120 days,
+   so an *N* of 120 means 120 or more: `show` and the writeup say so). *N*
+   is found in two ways and the
    longer one is used (decided by the student on 2026-12-11, after the second
    audit): as just said, and from the errors averaged over all stations day
    by day. The second way can see an error shared by the whole plain, which
@@ -925,11 +932,14 @@ active on that day, so its weight cannot be an effect of one.
 
 - If the weight is close to zero, there is no warning.
 - If it is clearly above zero (its whole 95% range, from the same bootstrap,
-  is above zero: decided by the student on 2026-12-11), restrictions come on days already more polluted
+  is above zero: decided by the student on 2026-12-11; for a pollutant whose
+  range failed the test with fake days before, its widened range: see the
+  next section), restrictions come on days already more polluted
   than the model expects, and the writeup says that *b* is probably pushed
   upwards (the effect of restrictions looks smaller than it is).
 - If it is clearly below zero (its whole 95% range is below zero: decided by
-  the student on 2026-12-13, before any fit), restrictions come on days
+  the student on 2026-12-13, before any fit; for a pollutant whose range
+  failed the test with fake days before, its widened range), restrictions come on days
   already cleaner than the model expects (for example, smog has just peaked),
   and the writeup says that *b* is probably pushed downwards (the effect looks
   bigger than it is).
@@ -970,8 +980,15 @@ because a yes/no answer needs one rule, fixed now. In
    true effect is **zero**. The weights of the real *P* and of the real day
    before are computed but never printed or saved.
 3. Its 95% range is made exactly as for this check: the same bootstrap and
-   the window used for *b* (56 days for PM10, the rule's window for PM2.5 and
-   NO₂), a different random seed for each fake.
+   the same choice of window as for *b*: 56 days for PM10; for PM2.5 and NO₂
+   the rule's window, found (as in the real check) on the model of this
+   check, which gave 7 days for every fake. A different random seed for each
+   fake. (Corrected on 2026-12-17 after the review of the changes: this said
+   "the window used for *b*".) Because the real check finds its window in the
+   same way, `results.py fit` saves the windows this test measured next to
+   the one it used, and `show` warns if they differ; the writeup then says
+   that the range of that check was not measured by this test (decided by
+   the student on 2026-12-17, finding 3 of the review).
 
 **Rule**, for each pollutant on its own (technical defaults of the AI, the
 same as for *b*): if the range contains zero at least 136 times out of 150,

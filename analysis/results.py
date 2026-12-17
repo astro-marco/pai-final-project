@@ -154,13 +154,14 @@ def new_run(kind, command):
 
 def save(kind, saved, made, commit, changed):
     """Write a run in a new file; a file that exists is never overwritten."""
+    text = json.dumps(saved, indent=2) + "\n"  # first, so that a failure leaves no empty file behind
     RESULTS.mkdir(exist_ok=True)
     stem = f"{kind}-{made:%Y-%m-%d-%H%M}-{commit}{'-changed' if changed else ''}"
     for count in range(1, 1000):
         file = RESULTS / f"{stem}{f'-{count}' if count > 1 else ''}.json"
         try:
             with open(file, "x") as out:
-                out.write(json.dumps(saved, indent=2) + "\n")
+                out.write(text)
             return file
         except FileExistsError:
             pass
@@ -264,11 +265,18 @@ def run_fit():
         warning["alarm"] = ("above zero" if used["low_percent"] > 0 else
                             "below zero" if used["high_percent"] < 0 else "none")
         warning["alarm_decided_by"] = "the widened range" if day_before_factor else "the 95% range"
+        # The windows the test with fake days before measured; show warns if this one is not among them.
+        warning["windows_tested_by_fake_days_before"] = days_before["pollutants"][name]["decision"]["windows_seen"]
         checks["warning check, the day before a restriction starts"] = warning
         saved["pollutants"][name] = {"calendar": combination[0], "past_days": combination[1],
                                      "result": main, "checks": checks}
     file = save("fit", saved, made, commit, changed)
     print(f"Saved in {file}, not opened. To see it: results.py show")
+
+
+def days(n):
+    """N as the writeup gives it: window_length in uncertainty.py stops looking at 120 days."""
+    return "120 or more" if n >= 120 else str(n)
 
 
 def run_show():
@@ -290,7 +298,7 @@ def run_show():
         g = r["guess"]
         print(f"  the student was {g['how_sure_percent']}% sure of {g['from_percent']}% to {g['to_percent']}%:"
               f" {g['share_of_values_inside_percent']:.0f}% of the values are inside")
-        print(f"  N: {r['N_days_by_station']} days by station, {r['N_days_all_stations_together']} from all"
+        print(f"  N: {days(r['N_days_by_station'])} days by station, {days(r['N_days_all_stations_together'])} from all"
               f" stations together" + ("; over 56: the writeup says the model leaves a slow pattern unexplained"
                                        if r["N_over_56"] else ""))
         print(f"  sigma {r['sigma_cold']:.3f} in the cold half, {r['sigma_warm']:.3f} in the warm one;"
@@ -309,6 +317,10 @@ def run_show():
                       f" {w['low_percent']:+.1f}% to {w['high_percent']:+.1f}%")
             if "alarm" in check:
                 print(f"    alarm (rule of MODEL.md, decided by {check['alarm_decided_by']}): {check['alarm']}")
+                tested = check["windows_tested_by_fake_days_before"]
+                if check["window_days"] not in tested:
+                    print(f"    WARNING: windows of {check['window_days']} days, but the test with fake days before"
+                          f" measured {tested}: the writeup must say so (MODEL.md)")
 
 
 if __name__ == "__main__":
