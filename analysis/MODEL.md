@@ -945,6 +945,42 @@ active on that day, so its weight cannot be an effect of one.
 It is a warning, not a proof: that day's smog also helped to shape the
 forecast, so there can be false alarms. The main answer is never changed by it.
 
+### Is the range of the day before as wide as it should be?
+
+**Why.** The test with fake restrictions found the 95% range of *b* for PM10
+a little too narrow (135 of 150, about 90% instead of 95%), so a false alarm
+of this check may be more likely than 1 in 20. The factor 1.077 was measured
+on *b*, not on this weight, which rests on far fewer days (only the day
+before each wave), so it may be too narrow by a different amount, or not at
+all, and for any of the three pollutants.
+
+**Decided by the student on 2026-12-17, before any fit** (finding 6 of the
+audit; options: (a) leave it and write it among the limits; (b) give the
+verdict also with the range widened by 1.077, next to the other; (c) decide
+it only with the range widened by 1.077; (d) measure it): measure it, and if
+the range is too narrow, **decide the alarm only with the widened range**,
+because a yes/no answer needs one rule, fixed now. In
+`test_fake_day_before.py`:
+
+1. The same 150 moved calendars as the test with fake restrictions. A fake
+   day before is a day when the moved calendar has no restriction and has
+   one the next day (inside a cold half-year), at a station that had neither
+   a real restriction nor a real day before on that day.
+2. It goes into the model of this check, next to the real day before, so its
+   true effect is **zero**. The weights of the real *P* and of the real day
+   before are computed but never printed or saved.
+3. Its 95% range is made exactly as for this check: the same bootstrap and
+   the window used for *b* (56 days for PM10, the rule's window for PM2.5 and
+   NO₂), a different random seed for each fake.
+
+**Rule**, for each pollutant on its own (technical defaults of the AI, the
+same as for *b*): if the range contains zero at least 136 times out of 150,
+the check uses its 95% range. If not, the window stays, the range is widened
+around the weight by this test's own factor (1.96 times the spread of the
+150 fake effects divided by the mean half width of their ranges, in log₁₀
+units, as for *b*), and the alarm is decided only by the widened range. The
+writeup gives the counts in one line, whatever they are.
+
 ## Check with a small neural network
 
 Decided by the student on 2026-12-11, before any fit (option 2 of 3). The main
