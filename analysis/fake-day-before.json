@@ -1,0 +1,6358 @@
+{
+ "made": "2026-12-17T13:49:58",
+ "code_commit": "49acab2",
+ "code_changed_since_commit": false,
+ "repeats": 1000,
+ "seed": 2026,
+ "simulated": false,
+ "pollutants": {
+  "PM10": {
+   "decision": {
+    "fakes": 150,
+    "contains_zero": 131,
+    "pass_from": 136,
+    "windows_seen": [
+     56
+    ],
+    "window_to_use": "used",
+    "still_too_narrow": true,
+    "mean_fake_effect_percent": -0.271,
+    "mean_fake_days": 871.0
+   },
+   "each_fake": [
+    {
+     "move_days": 295,
+     "fake_days": 900,
+     "real_days_before": 1222,
+     "fake_effect_percent": 6.16,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -1.664,
+       "high_percent": 13.601,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 386,
+     "fake_days": 834,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.324,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.749,
+       "high_percent": 12.556,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 632,
+     "fake_days": 786,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.61,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.289,
+       "high_percent": 8.035,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 381,
+     "fake_days": 783,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.013,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.366,
+       "high_percent": 8.059,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 54,
+     "fake_days": 809,
+     "real_days_before": 1222,
+     "fake_effect_percent": 5.737,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -0.831,
+       "high_percent": 12.581,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 599,
+     "fake_days": 756,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.414,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.965,
+       "high_percent": -0.58,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 508,
+     "fake_days": 877,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.409,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.444,
+       "high_percent": 6.692,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 392,
+     "fake_days": 836,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.043,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.463,
+       "high_percent": 7.619,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 146,
+     "fake_days": 806,
+     "real_days_before": 1222,
+     "fake_effect_percent": 6.52,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -1.372,
+       "high_percent": 13.674,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 359,
+     "fake_days": 738,
+     "real_days_before": 1222,
+     "fake_effect_percent": 4.478,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.916,
+       "high_percent": 12.091,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 471,
+     "fake_days": 818,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.277,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.436,
+       "high_percent": 10.275,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 285,
+     "fake_days": 917,
+     "real_days_before": 1222,
+     "fake_effect_percent": -8.647,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -14.247,
+       "high_percent": -2.022,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 221,
+     "fake_days": 823,
+     "real_days_before": 1222,
+     "fake_effect_percent": 5.0,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -0.958,
+       "high_percent": 11.873,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 473,
+     "fake_days": 967,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.72,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.214,
+       "high_percent": 7.45,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 318,
+     "fake_days": 944,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.243,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.404,
+       "high_percent": 6.529,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 448,
+     "fake_days": 947,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.359,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.11,
+       "high_percent": 3.593,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 293,
+     "fake_days": 896,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.053,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.724,
+       "high_percent": 8.309,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 77,
+     "fake_days": 868,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.268,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.561,
+       "high_percent": 3.789,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 273,
+     "fake_days": 956,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.695,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.711,
+       "high_percent": 8.914,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 643,
+     "fake_days": 916,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.719,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.578,
+       "high_percent": 7.894,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 142,
+     "fake_days": 874,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.224,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.224,
+       "high_percent": 8.643,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 625,
+     "fake_days": 795,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.39,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.557,
+       "high_percent": 3.915,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 515,
+     "fake_days": 913,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.272,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.645,
+       "high_percent": 4.781,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 416,
+     "fake_days": 865,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.423,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.713,
+       "high_percent": 6.111,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 675,
+     "fake_days": 962,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.049,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.761,
+       "high_percent": 2.375,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 262,
+     "fake_days": 847,
+     "real_days_before": 1222,
+     "fake_effect_percent": 3.704,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -4.301,
+       "high_percent": 11.583,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 395,
+     "fake_days": 761,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.489,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.762,
+       "high_percent": 11.276,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 457,
+     "fake_days": 938,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.481,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.568,
+       "high_percent": 4.208,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 83,
+     "fake_days": 839,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.443,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.005,
+       "high_percent": 5.6,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 595,
+     "fake_days": 869,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.057,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.742,
+       "high_percent": 3.251,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 290,
+     "fake_days": 932,
+     "real_days_before": 1222,
+     "fake_effect_percent": 6.656,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -0.884,
+       "high_percent": 13.699,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 618,
+     "fake_days": 788,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.091,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.461,
+       "high_percent": 10.481,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 294,
+     "fake_days": 884,
+     "real_days_before": 1222,
+     "fake_effect_percent": 4.697,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -2.5,
+       "high_percent": 11.882,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 606,
+     "fake_days": 852,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.315,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.524,
+       "high_percent": 6.551,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 540,
+     "fake_days": 951,
+     "real_days_before": 1222,
+     "fake_effect_percent": 3.654,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.087,
+       "high_percent": 14.997,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 304,
+     "fake_days": 867,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.114,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.405,
+       "high_percent": 8.627,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 456,
+     "fake_days": 929,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.602,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.931,
+       "high_percent": 5.045,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 585,
+     "fake_days": 714,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.32,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.1,
+       "high_percent": 1.977,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 686,
+     "fake_days": 997,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.258,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.3,
+       "high_percent": 4.366,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 670,
+     "fake_days": 950,
+     "real_days_before": 1222,
+     "fake_effect_percent": -6.51,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.069,
+       "high_percent": 0.812,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 537,
+     "fake_days": 917,
+     "real_days_before": 1222,
+     "fake_effect_percent": 4.407,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.166,
+       "high_percent": 12.052,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 226,
+     "fake_days": 794,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.741,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.935,
+       "high_percent": 9.304,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 31,
+     "fake_days": 908,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.258,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.679,
+       "high_percent": 8.702,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 68,
+     "fake_days": 774,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.55,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.144,
+       "high_percent": 4.94,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 589,
+     "fake_days": 853,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.645,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.363,
+       "high_percent": 3.261,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 331,
+     "fake_days": 882,
+     "real_days_before": 1222,
+     "fake_effect_percent": 6.509,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 1.445,
+       "high_percent": 11.814,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 649,
+     "fake_days": 932,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.351,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.471,
+       "high_percent": 8.419,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 554,
+     "fake_days": 936,
+     "real_days_before": 1222,
+     "fake_effect_percent": 7.062,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 1.242,
+       "high_percent": 13.83,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 340,
+     "fake_days": 897,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.726,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.122,
+       "high_percent": 15.673,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 431,
+     "fake_days": 817,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.75,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -9.924,
+       "high_percent": 6.57,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 545,
+     "fake_days": 818,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.784,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -9.017,
+       "high_percent": 5.763,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 697,
+     "fake_days": 906,
+     "real_days_before": 1222,
+     "fake_effect_percent": -8.63,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -17.933,
+       "high_percent": 1.275,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 490,
+     "fake_days": 928,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.885,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.917,
+       "high_percent": 8.06,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 372,
+     "fake_days": 729,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.339,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.662,
+       "high_percent": 13.113,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 679,
+     "fake_days": 786,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.573,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.913,
+       "high_percent": 3.951,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 690,
+     "fake_days": 951,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.155,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.945,
+       "high_percent": 6.161,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 384,
+     "fake_days": 895,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.293,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.006,
+       "high_percent": 8.545,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 240,
+     "fake_days": 856,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.523,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -2.889,
+       "high_percent": 8.589,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 306,
+     "fake_days": 793,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.769,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.046,
+       "high_percent": 4.565,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 203,
+     "fake_days": 846,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.99,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -14.064,
+       "high_percent": 2.359,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 485,
+     "fake_days": 903,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.623,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.63,
+       "high_percent": 5.366,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 644,
+     "fake_days": 989,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.094,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.768,
+       "high_percent": 6.732,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 237,
+     "fake_days": 789,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.984,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.693,
+       "high_percent": 5.513,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 280,
+     "fake_days": 836,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.86,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.839,
+       "high_percent": 6.87,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 90,
+     "fake_days": 970,
+     "real_days_before": 1222,
+     "fake_effect_percent": 5.612,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -0.683,
+       "high_percent": 11.906,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 151,
+     "fake_days": 899,
+     "real_days_before": 1222,
+     "fake_effect_percent": 7.603,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 0.428,
+       "high_percent": 14.609,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 691,
+     "fake_days": 929,
+     "real_days_before": 1222,
+     "fake_effect_percent": 3.143,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.133,
+       "high_percent": 9.959,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 94,
+     "fake_days": 926,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.252,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -4.217,
+       "high_percent": 9.959,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 629,
+     "fake_days": 855,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.68,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.607,
+       "high_percent": 5.771,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 696,
+     "fake_days": 907,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.13,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.61,
+       "high_percent": 2.188,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 191,
+     "fake_days": 832,
+     "real_days_before": 1222,
+     "fake_effect_percent": 8.75,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 0.367,
+       "high_percent": 17.088,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 278,
+     "fake_days": 797,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.392,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.807,
+       "high_percent": 2.085,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 218,
+     "fake_days": 834,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.618,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -16.204,
+       "high_percent": 8.383,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 309,
+     "fake_days": 916,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.24,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -14.34,
+       "high_percent": 5.012,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 188,
+     "fake_days": 724,
+     "real_days_before": 1222,
+     "fake_effect_percent": 9.335,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -0.647,
+       "high_percent": 18.41,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 81,
+     "fake_days": 862,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.989,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -4.133,
+       "high_percent": 8.203,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 648,
+     "fake_days": 931,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.974,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -4.029,
+       "high_percent": 12.082,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 481,
+     "fake_days": 885,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.058,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.943,
+       "high_percent": 8.271,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 238,
+     "fake_days": 825,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.985,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -9.907,
+       "high_percent": 3.677,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 43,
+     "fake_days": 877,
+     "real_days_before": 1222,
+     "fake_effect_percent": -6.857,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.667,
+       "high_percent": -0.518,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 360,
+     "fake_days": 643,
+     "real_days_before": 1222,
+     "fake_effect_percent": 7.477,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 0.235,
+       "high_percent": 14.67,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 143,
+     "fake_days": 908,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.729,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.218,
+       "high_percent": 5.073,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 636,
+     "fake_days": 822,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.579,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -9.383,
+       "high_percent": 3.943,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 535,
+     "fake_days": 885,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.834,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.458,
+       "high_percent": 5.279,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 501,
+     "fake_days": 875,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.683,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -14.352,
+       "high_percent": 2.208,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 600,
+     "fake_days": 819,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.024,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.42,
+       "high_percent": 2.923,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 124,
+     "fake_days": 882,
+     "real_days_before": 1222,
+     "fake_effect_percent": 7.989,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 0.689,
+       "high_percent": 15.084,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 377,
+     "fake_days": 815,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.315,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.267,
+       "high_percent": 14.249,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 72,
+     "fake_days": 896,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.759,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.671,
+       "high_percent": 1.881,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 385,
+     "fake_days": 887,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.582,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.29,
+       "high_percent": 9.411,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 363,
+     "fake_days": 788,
+     "real_days_before": 1222,
+     "fake_effect_percent": 8.277,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 0.349,
+       "high_percent": 16.562,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 254,
+     "fake_days": 890,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.62,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.929,
+       "high_percent": 4.613,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 185,
+     "fake_days": 887,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.769,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.27,
+       "high_percent": 9.227,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 260,
+     "fake_days": 864,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.665,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.094,
+       "high_percent": 4.832,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 496,
+     "fake_days": 787,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.808,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.835,
+       "high_percent": 3.773,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 498,
+     "fake_days": 844,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.133,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.471,
+       "high_percent": 5.841,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 513,
+     "fake_days": 859,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.505,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.204,
+       "high_percent": 12.215,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 500,
+     "fake_days": 932,
+     "real_days_before": 1222,
+     "fake_effect_percent": -12.232,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -19.662,
+       "high_percent": -3.492,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 630,
+     "fake_days": 923,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.066,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.37,
+       "high_percent": 10.667,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 364,
+     "fake_days": 758,
+     "real_days_before": 1222,
+     "fake_effect_percent": -7.17,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.68,
+       "high_percent": 0.258,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 590,
+     "fake_days": 809,
+     "real_days_before": 1222,
+     "fake_effect_percent": 8.06,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 0.978,
+       "high_percent": 15.72,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 32,
+     "fake_days": 866,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.261,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.69,
+       "high_percent": 9.011,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 183,
+     "fake_days": 820,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.499,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.985,
+       "high_percent": 9.568,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 51,
+     "fake_days": 841,
+     "real_days_before": 1222,
+     "fake_effect_percent": 10.943,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 4.096,
+       "high_percent": 17.405,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 646,
+     "fake_days": 960,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.369,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.316,
+       "high_percent": 7.856,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 219,
+     "fake_days": 845,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.977,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.34,
+       "high_percent": 12.255,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 414,
+     "fake_days": 864,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.666,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.845,
+       "high_percent": 3.542,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 225,
+     "fake_days": 784,
+     "real_days_before": 1222,
+     "fake_effect_percent": 4.828,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -2.951,
+       "high_percent": 12.847,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 621,
+     "fake_days": 887,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.109,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.593,
+       "high_percent": 10.079,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 264,
+     "fake_days": 880,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.01,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.939,
+       "high_percent": 5.79,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 352,
+     "fake_days": 948,
+     "real_days_before": 1222,
+     "fake_effect_percent": -11.985,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -19.333,
+       "high_percent": -2.842,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 197,
+     "fake_days": 834,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.186,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.924,
+       "high_percent": 5.337,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 169,
+     "fake_days": 821,
+     "real_days_before": 1222,
+     "fake_effect_percent": 3.089,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.759,
+       "high_percent": 10.108,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 442,
+     "fake_days": 858,
+     "real_days_before": 1222,
+     "fake_effect_percent": -2.52,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.586,
+       "high_percent": 5.822,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 658,
+     "fake_days": 1026,
+     "real_days_before": 1222,
+     "fake_effect_percent": -8.001,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -13.435,
+       "high_percent": -0.984,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 313,
+     "fake_days": 828,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.994,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.171,
+       "high_percent": 2.584,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 425,
+     "fake_days": 807,
+     "real_days_before": 1222,
+     "fake_effect_percent": 5.761,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.54,
+       "high_percent": 13.332,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 119,
+     "fake_days": 962,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.738,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.33,
+       "high_percent": 7.566,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 326,
+     "fake_days": 965,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.875,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -14.531,
+       "high_percent": 2.362,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 117,
+     "fake_days": 908,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.132,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -4.972,
+       "high_percent": 5.277,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 657,
+     "fake_days": 1024,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.336,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -4.421,
+       "high_percent": 9.523,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 672,
+     "fake_days": 991,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.682,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.757,
+       "high_percent": 5.63,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 233,
+     "fake_days": 866,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.919,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.137,
+       "high_percent": 5.644,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 281,
+     "fake_days": 852,
+     "real_days_before": 1222,
+     "fake_effect_percent": -4.696,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.685,
+       "high_percent": 3.575,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 287,
+     "fake_days": 941,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.302,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.91,
+       "high_percent": 8.629,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 303,
+     "fake_days": 966,
+     "real_days_before": 1222,
+     "fake_effect_percent": 5.607,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -1.007,
+       "high_percent": 12.015,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 575,
+     "fake_days": 814,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.065,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.651,
+       "high_percent": 8.394,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 538,
+     "fake_days": 913,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.784,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.682,
+       "high_percent": 3.156,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 568,
+     "fake_days": 837,
+     "real_days_before": 1222,
+     "fake_effect_percent": 11.432,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 2.9,
+       "high_percent": 21.967,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 660,
+     "fake_days": 1063,
+     "real_days_before": 1222,
+     "fake_effect_percent": -0.112,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.341,
+       "high_percent": 6.714,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 123,
+     "fake_days": 850,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.592,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -10.211,
+       "high_percent": 10.448,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 37,
+     "fake_days": 844,
+     "real_days_before": 1222,
+     "fake_effect_percent": -5.299,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -15.51,
+       "high_percent": 5.155,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 405,
+     "fake_days": 863,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.741,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.768,
+       "high_percent": 10.352,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 450,
+     "fake_days": 986,
+     "real_days_before": 1222,
+     "fake_effect_percent": 3.743,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -1.091,
+       "high_percent": 8.524,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 497,
+     "fake_days": 770,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.188,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -7.626,
+       "high_percent": 7.921,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 370,
+     "fake_days": 803,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.826,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.728,
+       "high_percent": 9.386,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 662,
+     "fake_days": 1022,
+     "real_days_before": 1222,
+     "fake_effect_percent": 8.175,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": 0.967,
+       "high_percent": 16.652,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 415,
+     "fake_days": 859,
+     "real_days_before": 1222,
+     "fake_effect_percent": -6.173,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -11.434,
+       "high_percent": -0.52,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 156,
+     "fake_days": 817,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.234,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -9.388,
+       "high_percent": 11.685,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 699,
+     "fake_days": 923,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.409,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -8.144,
+       "high_percent": 11.044,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 325,
+     "fake_days": 947,
+     "real_days_before": 1222,
+     "fake_effect_percent": 5.826,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -0.327,
+       "high_percent": 12.451,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 275,
+     "fake_days": 926,
+     "real_days_before": 1222,
+     "fake_effect_percent": 2.208,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -3.441,
+       "high_percent": 7.24,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 365,
+     "fake_days": 805,
+     "real_days_before": 1222,
+     "fake_effect_percent": 5.135,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -2.669,
+       "high_percent": 14.306,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 111,
+     "fake_days": 873,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.917,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -5.044,
+       "high_percent": 7.019,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 510,
+     "fake_days": 846,
+     "real_days_before": 1222,
+     "fake_effect_percent": -3.001,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -12.477,
+       "high_percent": 7.437,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 125,
+     "fake_days": 845,
+     "real_days_before": 1222,
+     "fake_effect_percent": -1.127,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.129,
+       "high_percent": 4.106,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 530,
+     "fake_days": 750,
+     "real_days_before": 1222,
+     "fake_effect_percent": -6.516,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -16.496,
+       "high_percent": 4.307,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 182,
+     "fake_days": 894,
+     "real_days_before": 1222,
+     "fake_effect_percent": 0.573,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.613,
+       "high_percent": 8.808,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 319,
+     "fake_days": 1009,
+     "real_days_before": 1222,
+     "fake_effect_percent": -11.649,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -16.713,
+       "high_percent": -5.83,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 694,
+     "fake_days": 864,
+     "real_days_before": 1222,
+     "fake_effect_percent": 1.621,
+     "window_days": 56,
+     "ranges": {
+      "used": {
+       "low_percent": -6.648,
+       "high_percent": 11.399,
+       "contains_zero": true
+      }
+     }
+    }
+   ]
+  },
+  "PM2.5": {
+   "decision": {
+    "fakes": 150,
+    "contains_zero": 139,
+    "pass_from": 136,
+    "windows_seen": [
+     7
+    ],
+    "window_to_use": "used",
+    "still_too_narrow": false,
+    "mean_fake_effect_percent": -0.095,
+    "mean_fake_days": 477.0
+   },
+   "each_fake": [
+    {
+     "move_days": 295,
+     "fake_days": 495,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.455,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.917,
+       "high_percent": 14.753,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 386,
+     "fake_days": 450,
+     "real_days_before": 696,
+     "fake_effect_percent": 4.969,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.437,
+       "high_percent": 17.836,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 632,
+     "fake_days": 421,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.957,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.055,
+       "high_percent": 12.983,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 381,
+     "fake_days": 431,
+     "real_days_before": 696,
+     "fake_effect_percent": 4.836,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.095,
+       "high_percent": 13.357,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 54,
+     "fake_days": 444,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.775,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.192,
+       "high_percent": 6.737,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 599,
+     "fake_days": 415,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.436,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.422,
+       "high_percent": 3.862,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 508,
+     "fake_days": 487,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.617,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.958,
+       "high_percent": 7.062,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 392,
+     "fake_days": 456,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.717,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.598,
+       "high_percent": 11.615,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 146,
+     "fake_days": 433,
+     "real_days_before": 696,
+     "fake_effect_percent": 7.793,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.046,
+       "high_percent": 17.506,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 359,
+     "fake_days": 411,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.83,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.169,
+       "high_percent": 15.644,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 471,
+     "fake_days": 450,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.327,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.259,
+       "high_percent": 11.913,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 285,
+     "fake_days": 500,
+     "real_days_before": 696,
+     "fake_effect_percent": -7.647,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -16.951,
+       "high_percent": 2.734,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 221,
+     "fake_days": 454,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.106,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.328,
+       "high_percent": 10.072,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 473,
+     "fake_days": 523,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.207,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.219,
+       "high_percent": 10.323,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 318,
+     "fake_days": 529,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.485,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.123,
+       "high_percent": 13.005,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 448,
+     "fake_days": 518,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.084,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.682,
+       "high_percent": 7.321,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 293,
+     "fake_days": 508,
+     "real_days_before": 696,
+     "fake_effect_percent": 4.623,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.785,
+       "high_percent": 12.234,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 77,
+     "fake_days": 474,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.817,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.549,
+       "high_percent": 4.79,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 273,
+     "fake_days": 512,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.056,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.188,
+       "high_percent": 7.897,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 643,
+     "fake_days": 502,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.16,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.685,
+       "high_percent": 11.727,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 142,
+     "fake_days": 476,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.291,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.509,
+       "high_percent": 7.828,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 625,
+     "fake_days": 427,
+     "real_days_before": 696,
+     "fake_effect_percent": -6.393,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -17.984,
+       "high_percent": 4.917,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 515,
+     "fake_days": 507,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.112,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.254,
+       "high_percent": 8.004,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 416,
+     "fake_days": 482,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.931,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -9.602,
+       "high_percent": 8.115,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 675,
+     "fake_days": 523,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.676,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.736,
+       "high_percent": 4.597,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 262,
+     "fake_days": 454,
+     "real_days_before": 696,
+     "fake_effect_percent": 6.139,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.694,
+       "high_percent": 17.497,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 395,
+     "fake_days": 409,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.109,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.86,
+       "high_percent": 10.273,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 457,
+     "fake_days": 507,
+     "real_days_before": 696,
+     "fake_effect_percent": -4.838,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.57,
+       "high_percent": 3.696,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 83,
+     "fake_days": 464,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.682,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.469,
+       "high_percent": 8.092,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 595,
+     "fake_days": 463,
+     "real_days_before": 696,
+     "fake_effect_percent": -5.068,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.887,
+       "high_percent": 4.592,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 290,
+     "fake_days": 519,
+     "real_days_before": 696,
+     "fake_effect_percent": 8.371,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.221,
+       "high_percent": 18.147,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 618,
+     "fake_days": 441,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.319,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.447,
+       "high_percent": 11.407,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 294,
+     "fake_days": 501,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.883,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -9.378,
+       "high_percent": 12.609,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 606,
+     "fake_days": 467,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.741,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.296,
+       "high_percent": 7.855,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 540,
+     "fake_days": 519,
+     "real_days_before": 696,
+     "fake_effect_percent": 4.173,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.026,
+       "high_percent": 16.306,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 304,
+     "fake_days": 471,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.338,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -9.195,
+       "high_percent": 9.672,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 456,
+     "fake_days": 511,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.257,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.209,
+       "high_percent": 7.058,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 585,
+     "fake_days": 392,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.055,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.186,
+       "high_percent": 6.883,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 686,
+     "fake_days": 542,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.028,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.465,
+       "high_percent": 7.401,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 670,
+     "fake_days": 524,
+     "real_days_before": 696,
+     "fake_effect_percent": -5.898,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.366,
+       "high_percent": 2.585,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 537,
+     "fake_days": 512,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.972,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.717,
+       "high_percent": 12.994,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 226,
+     "fake_days": 420,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.879,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.68,
+       "high_percent": 10.343,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 31,
+     "fake_days": 503,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.299,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.97,
+       "high_percent": 6.453,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 68,
+     "fake_days": 412,
+     "real_days_before": 696,
+     "fake_effect_percent": -6.002,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -14.912,
+       "high_percent": 3.666,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 589,
+     "fake_days": 458,
+     "real_days_before": 696,
+     "fake_effect_percent": -4.639,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.814,
+       "high_percent": 5.03,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 331,
+     "fake_days": 489,
+     "real_days_before": 696,
+     "fake_effect_percent": 6.319,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.651,
+       "high_percent": 14.316,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 649,
+     "fake_days": 506,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.543,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.757,
+       "high_percent": 11.189,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 554,
+     "fake_days": 502,
+     "real_days_before": 696,
+     "fake_effect_percent": 9.589,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 0.456,
+       "high_percent": 19.125,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 340,
+     "fake_days": 485,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.738,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.318,
+       "high_percent": 16.483,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 431,
+     "fake_days": 456,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.414,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.027,
+       "high_percent": 8.126,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 545,
+     "fake_days": 444,
+     "real_days_before": 696,
+     "fake_effect_percent": -4.809,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.951,
+       "high_percent": 2.345,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 697,
+     "fake_days": 501,
+     "real_days_before": 696,
+     "fake_effect_percent": -10.461,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -19.358,
+       "high_percent": -1.618,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 490,
+     "fake_days": 505,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.281,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.379,
+       "high_percent": 6.698,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 372,
+     "fake_days": 403,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.686,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.254,
+       "high_percent": 14.545,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 679,
+     "fake_days": 437,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.773,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.893,
+       "high_percent": 6.666,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 690,
+     "fake_days": 526,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.419,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.806,
+       "high_percent": 5.934,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 384,
+     "fake_days": 479,
+     "real_days_before": 696,
+     "fake_effect_percent": -4.187,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.704,
+       "high_percent": 5.181,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 240,
+     "fake_days": 463,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.226,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.972,
+       "high_percent": 8.992,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 306,
+     "fake_days": 431,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.574,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.356,
+       "high_percent": 3.808,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 203,
+     "fake_days": 444,
+     "real_days_before": 696,
+     "fake_effect_percent": -6.541,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -15.722,
+       "high_percent": 4.146,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 485,
+     "fake_days": 499,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.95,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.186,
+       "high_percent": 9.152,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 644,
+     "fake_days": 551,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.468,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.482,
+       "high_percent": 9.759,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 237,
+     "fake_days": 426,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.892,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.74,
+       "high_percent": 4.747,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 280,
+     "fake_days": 451,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.579,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.537,
+       "high_percent": 6.356,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 90,
+     "fake_days": 529,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.751,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.982,
+       "high_percent": 17.213,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 151,
+     "fake_days": 505,
+     "real_days_before": 696,
+     "fake_effect_percent": 8.29,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.515,
+       "high_percent": 18.629,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 691,
+     "fake_days": 512,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.325,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.836,
+       "high_percent": 11.937,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 94,
+     "fake_days": 504,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.408,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.818,
+       "high_percent": 13.394,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 629,
+     "fake_days": 475,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.43,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -16.126,
+       "high_percent": 10.651,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 696,
+     "fake_days": 510,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.259,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -9.674,
+       "high_percent": 5.227,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 191,
+     "fake_days": 459,
+     "real_days_before": 696,
+     "fake_effect_percent": 11.374,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 0.604,
+       "high_percent": 21.693,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 278,
+     "fake_days": 436,
+     "real_days_before": 696,
+     "fake_effect_percent": -5.879,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -15.712,
+       "high_percent": 4.81,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 218,
+     "fake_days": 455,
+     "real_days_before": 696,
+     "fake_effect_percent": -8.282,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -22.373,
+       "high_percent": 4.724,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 309,
+     "fake_days": 502,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.839,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.923,
+       "high_percent": 5.939,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 188,
+     "fake_days": 405,
+     "real_days_before": 696,
+     "fake_effect_percent": 7.174,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.175,
+       "high_percent": 16.385,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 81,
+     "fake_days": 484,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.063,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.978,
+       "high_percent": 11.408,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 648,
+     "fake_days": 507,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.546,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.498,
+       "high_percent": 15.184,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 481,
+     "fake_days": 495,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.244,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.825,
+       "high_percent": 11.192,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 238,
+     "fake_days": 445,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.234,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.762,
+       "high_percent": 7.436,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 43,
+     "fake_days": 479,
+     "real_days_before": 696,
+     "fake_effect_percent": -7.816,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -16.324,
+       "high_percent": 2.755,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 360,
+     "fake_days": 356,
+     "real_days_before": 696,
+     "fake_effect_percent": 6.003,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.498,
+       "high_percent": 15.238,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 143,
+     "fake_days": 494,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.323,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.956,
+       "high_percent": 8.354,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 636,
+     "fake_days": 442,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.174,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -9.619,
+       "high_percent": 7.195,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 535,
+     "fake_days": 492,
+     "real_days_before": 696,
+     "fake_effect_percent": -5.459,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -15.728,
+       "high_percent": 4.523,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 501,
+     "fake_days": 471,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.388,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.069,
+       "high_percent": 6.069,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 600,
+     "fake_days": 450,
+     "real_days_before": 696,
+     "fake_effect_percent": -6.53,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -15.134,
+       "high_percent": 1.749,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 124,
+     "fake_days": 477,
+     "real_days_before": 696,
+     "fake_effect_percent": 10.105,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 1.118,
+       "high_percent": 19.32,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 377,
+     "fake_days": 457,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.62,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.351,
+       "high_percent": 16.622,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 72,
+     "fake_days": 484,
+     "real_days_before": 696,
+     "fake_effect_percent": -5.797,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.943,
+       "high_percent": 3.651,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 385,
+     "fake_days": 475,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.909,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -15.62,
+       "high_percent": 12.776,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 363,
+     "fake_days": 431,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.317,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.267,
+       "high_percent": 16.492,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 254,
+     "fake_days": 480,
+     "real_days_before": 696,
+     "fake_effect_percent": -7.732,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -18.297,
+       "high_percent": 3.749,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 185,
+     "fake_days": 492,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.136,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -14.546,
+       "high_percent": 9.31,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 260,
+     "fake_days": 472,
+     "real_days_before": 696,
+     "fake_effect_percent": -4.984,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.603,
+       "high_percent": 3.947,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 496,
+     "fake_days": 428,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.901,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.267,
+       "high_percent": 8.061,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 498,
+     "fake_days": 459,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.707,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -9.986,
+       "high_percent": 8.962,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 513,
+     "fake_days": 475,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.366,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.682,
+       "high_percent": 14.303,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 500,
+     "fake_days": 504,
+     "real_days_before": 696,
+     "fake_effect_percent": -10.801,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -17.855,
+       "high_percent": -2.485,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 630,
+     "fake_days": 505,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.544,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.468,
+       "high_percent": 8.733,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 364,
+     "fake_days": 420,
+     "real_days_before": 696,
+     "fake_effect_percent": -10.577,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -24.067,
+       "high_percent": 1.035,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 590,
+     "fake_days": 441,
+     "real_days_before": 696,
+     "fake_effect_percent": 11.579,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 2.234,
+       "high_percent": 21.716,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 32,
+     "fake_days": 487,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.303,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.729,
+       "high_percent": 10.944,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 183,
+     "fake_days": 457,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.418,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -14.062,
+       "high_percent": 14.01,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 51,
+     "fake_days": 465,
+     "real_days_before": 696,
+     "fake_effect_percent": 12.707,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 3.106,
+       "high_percent": 21.694,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 646,
+     "fake_days": 533,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.608,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.513,
+       "high_percent": 11.167,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 219,
+     "fake_days": 459,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.961,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.634,
+       "high_percent": 13.604,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 414,
+     "fake_days": 477,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.912,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.374,
+       "high_percent": 9.285,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 225,
+     "fake_days": 423,
+     "real_days_before": 696,
+     "fake_effect_percent": 9.469,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.211,
+       "high_percent": 21.047,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 621,
+     "fake_days": 486,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.394,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.621,
+       "high_percent": 7.184,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 264,
+     "fake_days": 471,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.53,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.226,
+       "high_percent": 8.234,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 352,
+     "fake_days": 521,
+     "real_days_before": 696,
+     "fake_effect_percent": -12.087,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -22.904,
+       "high_percent": -0.192,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 197,
+     "fake_days": 445,
+     "real_days_before": 696,
+     "fake_effect_percent": -4.691,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -16.967,
+       "high_percent": 8.147,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 169,
+     "fake_days": 453,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.053,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.588,
+       "high_percent": 14.254,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 442,
+     "fake_days": 466,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.291,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.514,
+       "high_percent": 8.359,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 658,
+     "fake_days": 562,
+     "real_days_before": 696,
+     "fake_effect_percent": -8.669,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -17.063,
+       "high_percent": 1.131,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 313,
+     "fake_days": 453,
+     "real_days_before": 696,
+     "fake_effect_percent": -4.546,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.626,
+       "high_percent": 3.645,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 425,
+     "fake_days": 447,
+     "real_days_before": 696,
+     "fake_effect_percent": 8.204,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.508,
+       "high_percent": 17.77,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 119,
+     "fake_days": 529,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.116,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.994,
+       "high_percent": 13.598,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 326,
+     "fake_days": 522,
+     "real_days_before": 696,
+     "fake_effect_percent": -6.546,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.813,
+       "high_percent": 1.164,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 117,
+     "fake_days": 505,
+     "real_days_before": 696,
+     "fake_effect_percent": -0.585,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.515,
+       "high_percent": 7.216,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 657,
+     "fake_days": 560,
+     "real_days_before": 696,
+     "fake_effect_percent": 4.252,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.796,
+       "high_percent": 15.552,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 672,
+     "fake_days": 537,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.338,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.787,
+       "high_percent": 9.352,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 233,
+     "fake_days": 464,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.476,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.075,
+       "high_percent": 7.342,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 281,
+     "fake_days": 465,
+     "real_days_before": 696,
+     "fake_effect_percent": -6.159,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -14.778,
+       "high_percent": 3.984,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 287,
+     "fake_days": 513,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.848,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.836,
+       "high_percent": 8.935,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 303,
+     "fake_days": 520,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.283,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.411,
+       "high_percent": 13.582,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 575,
+     "fake_days": 446,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.27,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.603,
+       "high_percent": 10.18,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 538,
+     "fake_days": 509,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.461,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -14.411,
+       "high_percent": 6.869,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 568,
+     "fake_days": 452,
+     "real_days_before": 696,
+     "fake_effect_percent": 13.55,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 3.97,
+       "high_percent": 23.79,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 660,
+     "fake_days": 577,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.684,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.329,
+       "high_percent": 9.656,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 123,
+     "fake_days": 456,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.162,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.552,
+       "high_percent": 8.443,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 37,
+     "fake_days": 462,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.626,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.992,
+       "high_percent": 7.557,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 405,
+     "fake_days": 466,
+     "real_days_before": 696,
+     "fake_effect_percent": 5.375,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.375,
+       "high_percent": 14.12,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 450,
+     "fake_days": 539,
+     "real_days_before": 696,
+     "fake_effect_percent": 6.628,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.267,
+       "high_percent": 15.503,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 497,
+     "fake_days": 425,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.857,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.18,
+       "high_percent": 13.097,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 370,
+     "fake_days": 434,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.168,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.794,
+       "high_percent": 11.964,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 662,
+     "fake_days": 541,
+     "real_days_before": 696,
+     "fake_effect_percent": 8.386,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.927,
+       "high_percent": 19.857,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 415,
+     "fake_days": 474,
+     "real_days_before": 696,
+     "fake_effect_percent": -10.199,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -16.937,
+       "high_percent": -2.947,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 156,
+     "fake_days": 457,
+     "real_days_before": 696,
+     "fake_effect_percent": 0.191,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -11.865,
+       "high_percent": 12.206,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 699,
+     "fake_days": 518,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.615,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -12.534,
+       "high_percent": 7.033,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 325,
+     "fake_days": 516,
+     "real_days_before": 696,
+     "fake_effect_percent": 7.268,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.688,
+       "high_percent": 15.693,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 275,
+     "fake_days": 493,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.128,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.323,
+       "high_percent": 12.276,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 365,
+     "fake_days": 444,
+     "real_days_before": 696,
+     "fake_effect_percent": 6.228,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.891,
+       "high_percent": 16.536,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 111,
+     "fake_days": 490,
+     "real_days_before": 696,
+     "fake_effect_percent": 2.23,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.207,
+       "high_percent": 8.739,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 510,
+     "fake_days": 475,
+     "real_days_before": 696,
+     "fake_effect_percent": -3.435,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -13.54,
+       "high_percent": 7.13,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 125,
+     "fake_days": 465,
+     "real_days_before": 696,
+     "fake_effect_percent": -1.364,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.209,
+       "high_percent": 8.646,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 530,
+     "fake_days": 426,
+     "real_days_before": 696,
+     "fake_effect_percent": -2.783,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -10.474,
+       "high_percent": 5.857,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 182,
+     "fake_days": 494,
+     "real_days_before": 696,
+     "fake_effect_percent": 1.66,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.277,
+       "high_percent": 11.793,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 319,
+     "fake_days": 559,
+     "real_days_before": 696,
+     "fake_effect_percent": -12.786,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -20.569,
+       "high_percent": -3.603,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 694,
+     "fake_days": 489,
+     "real_days_before": 696,
+     "fake_effect_percent": 3.138,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.592,
+       "high_percent": 14.008,
+       "contains_zero": true
+      }
+     }
+    }
+   ]
+  },
+  "NO2": {
+   "decision": {
+    "fakes": 150,
+    "contains_zero": 143,
+    "pass_from": 136,
+    "windows_seen": [
+     7
+    ],
+    "window_to_use": "used",
+    "still_too_narrow": false,
+    "mean_fake_effect_percent": 0.065,
+    "mean_fake_days": 883.0
+   },
+   "each_fake": [
+    {
+     "move_days": 295,
+     "fake_days": 911,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.952,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.549,
+       "high_percent": 3.85,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 386,
+     "fake_days": 833,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.047,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.286,
+       "high_percent": 4.302,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 632,
+     "fake_days": 803,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.365,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.629,
+       "high_percent": 4.513,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 381,
+     "fake_days": 774,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.436,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.274,
+       "high_percent": 3.881,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 54,
+     "fake_days": 811,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.199,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.843,
+       "high_percent": 2.867,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 599,
+     "fake_days": 765,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.152,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.802,
+       "high_percent": 4.35,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 508,
+     "fake_days": 865,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.171,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.038,
+       "high_percent": 2.096,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 392,
+     "fake_days": 843,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.467,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.937,
+       "high_percent": 5.548,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 146,
+     "fake_days": 822,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.519,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 0.14,
+       "high_percent": 4.925,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 359,
+     "fake_days": 752,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.729,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.57,
+       "high_percent": 4.086,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 471,
+     "fake_days": 811,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.227,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.393,
+       "high_percent": 3.813,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 285,
+     "fake_days": 925,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.729,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.351,
+       "high_percent": 3.432,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 221,
+     "fake_days": 829,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.306,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.167,
+       "high_percent": 2.788,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 473,
+     "fake_days": 967,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.528,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.298,
+       "high_percent": 1.916,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 318,
+     "fake_days": 971,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.41,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.591,
+       "high_percent": 2.817,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 448,
+     "fake_days": 955,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.643,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.493,
+       "high_percent": 1.107,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 293,
+     "fake_days": 915,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.383,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.62,
+       "high_percent": 2.943,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 77,
+     "fake_days": 860,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.501,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.08,
+       "high_percent": 5.643,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 273,
+     "fake_days": 990,
+     "real_days_before": 1284,
+     "fake_effect_percent": -3.734,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.282,
+       "high_percent": -0.348,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 643,
+     "fake_days": 933,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.153,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.285,
+       "high_percent": 3.508,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 142,
+     "fake_days": 878,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.273,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.448,
+       "high_percent": 3.841,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 625,
+     "fake_days": 797,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.894,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.232,
+       "high_percent": 4.465,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 515,
+     "fake_days": 928,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.055,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.273,
+       "high_percent": 3.131,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 416,
+     "fake_days": 864,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.245,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.435,
+       "high_percent": 3.837,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 675,
+     "fake_days": 988,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.202,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.613,
+       "high_percent": 3.064,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 262,
+     "fake_days": 852,
+     "real_days_before": 1284,
+     "fake_effect_percent": 3.005,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.083,
+       "high_percent": 5.869,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 395,
+     "fake_days": 782,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.199,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.766,
+       "high_percent": 3.403,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 457,
+     "fake_days": 946,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.571,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.716,
+       "high_percent": 0.738,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 83,
+     "fake_days": 862,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.334,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.775,
+       "high_percent": 4.59,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 595,
+     "fake_days": 881,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.778,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.863,
+       "high_percent": 2.747,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 290,
+     "fake_days": 954,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.415,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.481,
+       "high_percent": 5.199,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 618,
+     "fake_days": 793,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.939,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.472,
+       "high_percent": 4.849,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 294,
+     "fake_days": 899,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.686,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.4,
+       "high_percent": 4.429,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 606,
+     "fake_days": 846,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.252,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.459,
+       "high_percent": 3.344,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 540,
+     "fake_days": 971,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.041,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.449,
+       "high_percent": 4.163,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 304,
+     "fake_days": 892,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.921,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.951,
+       "high_percent": 3.705,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 456,
+     "fake_days": 949,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.517,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.917,
+       "high_percent": 3.988,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 585,
+     "fake_days": 732,
+     "real_days_before": 1284,
+     "fake_effect_percent": -3.234,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.53,
+       "high_percent": 0.284,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 686,
+     "fake_days": 1020,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.677,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.045,
+       "high_percent": 0.672,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 670,
+     "fake_days": 978,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.276,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.168,
+       "high_percent": 2.698,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 537,
+     "fake_days": 940,
+     "real_days_before": 1284,
+     "fake_effect_percent": 4.131,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 0.901,
+       "high_percent": 6.918,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 226,
+     "fake_days": 790,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.228,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.957,
+       "high_percent": 3.757,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 31,
+     "fake_days": 930,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.828,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.732,
+       "high_percent": 3.236,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 68,
+     "fake_days": 780,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.143,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.256,
+       "high_percent": 0.868,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 589,
+     "fake_days": 867,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.918,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.43,
+       "high_percent": 1.489,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 331,
+     "fake_days": 896,
+     "real_days_before": 1284,
+     "fake_effect_percent": 3.567,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 0.75,
+       "high_percent": 6.09,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 649,
+     "fake_days": 952,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.41,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.213,
+       "high_percent": 3.395,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 554,
+     "fake_days": 950,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.81,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.099,
+       "high_percent": 6.615,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 340,
+     "fake_days": 907,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.093,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.026,
+       "high_percent": 2.98,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 431,
+     "fake_days": 833,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.509,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.793,
+       "high_percent": 6.21,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 545,
+     "fake_days": 826,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.842,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.99,
+       "high_percent": 2.16,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 697,
+     "fake_days": 915,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.698,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.667,
+       "high_percent": 0.548,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 490,
+     "fake_days": 944,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.156,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.471,
+       "high_percent": 2.285,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 372,
+     "fake_days": 731,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.719,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.729,
+       "high_percent": 5.312,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 679,
+     "fake_days": 798,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.496,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.97,
+       "high_percent": 3.691,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 690,
+     "fake_days": 974,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.124,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.471,
+       "high_percent": 4.998,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 384,
+     "fake_days": 896,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.256,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.239,
+       "high_percent": 3.15,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 240,
+     "fake_days": 867,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.124,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.832,
+       "high_percent": 4.66,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 306,
+     "fake_days": 824,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.121,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.673,
+       "high_percent": 3.285,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 203,
+     "fake_days": 862,
+     "real_days_before": 1284,
+     "fake_effect_percent": -4.562,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -7.778,
+       "high_percent": -0.721,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 485,
+     "fake_days": 907,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.062,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.699,
+       "high_percent": 3.662,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 644,
+     "fake_days": 1006,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.568,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.359,
+       "high_percent": 1.641,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 237,
+     "fake_days": 807,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.593,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.835,
+       "high_percent": 2.601,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 280,
+     "fake_days": 851,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.95,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.697,
+       "high_percent": 2.089,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 90,
+     "fake_days": 984,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.255,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.577,
+       "high_percent": 3.987,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 151,
+     "fake_days": 922,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.528,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.955,
+       "high_percent": 4.215,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 691,
+     "fake_days": 954,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.173,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.912,
+       "high_percent": 5.102,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 94,
+     "fake_days": 928,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.599,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.092,
+       "high_percent": 3.459,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 629,
+     "fake_days": 863,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.335,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.266,
+       "high_percent": 2.891,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 696,
+     "fake_days": 918,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.64,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.684,
+       "high_percent": 2.154,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 191,
+     "fake_days": 847,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.808,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.508,
+       "high_percent": 4.997,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 278,
+     "fake_days": 813,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.353,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.707,
+       "high_percent": 3.054,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 218,
+     "fake_days": 835,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.57,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.121,
+       "high_percent": 2.628,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 309,
+     "fake_days": 942,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.347,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.569,
+       "high_percent": 1.089,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 188,
+     "fake_days": 741,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.144,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.2,
+       "high_percent": 3.024,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 81,
+     "fake_days": 873,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.971,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.296,
+       "high_percent": 2.058,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 648,
+     "fake_days": 950,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.343,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.979,
+       "high_percent": 2.834,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 481,
+     "fake_days": 889,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.411,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.811,
+       "high_percent": 3.509,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 238,
+     "fake_days": 850,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.961,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.948,
+       "high_percent": 2.929,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 43,
+     "fake_days": 884,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.019,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.462,
+       "high_percent": 3.771,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 360,
+     "fake_days": 653,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.92,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.905,
+       "high_percent": 4.548,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 143,
+     "fake_days": 914,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.186,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.923,
+       "high_percent": 2.32,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 636,
+     "fake_days": 827,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.211,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.907,
+       "high_percent": 5.234,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 535,
+     "fake_days": 891,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.187,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.248,
+       "high_percent": 2.787,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 501,
+     "fake_days": 897,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.235,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.747,
+       "high_percent": 4.634,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 600,
+     "fake_days": 822,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.534,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.959,
+       "high_percent": 0.909,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 124,
+     "fake_days": 905,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.329,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.815,
+       "high_percent": 3.673,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 377,
+     "fake_days": 826,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.585,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -6.695,
+       "high_percent": 2.131,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 72,
+     "fake_days": 912,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.5,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.809,
+       "high_percent": 4.619,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 385,
+     "fake_days": 890,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.915,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.101,
+       "high_percent": 2.219,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 363,
+     "fake_days": 787,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.566,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.357,
+       "high_percent": 3.318,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 254,
+     "fake_days": 907,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.856,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.527,
+       "high_percent": 1.871,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 185,
+     "fake_days": 906,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.802,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.236,
+       "high_percent": 2.666,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 260,
+     "fake_days": 873,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.292,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.949,
+       "high_percent": 2.883,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 496,
+     "fake_days": 795,
+     "real_days_before": 1284,
+     "fake_effect_percent": -5.027,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -8.295,
+       "high_percent": -1.409,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 498,
+     "fake_days": 853,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.322,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.097,
+       "high_percent": 3.68,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 513,
+     "fake_days": 855,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.241,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.474,
+       "high_percent": 4.573,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 500,
+     "fake_days": 956,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.654,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.821,
+       "high_percent": 0.725,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 630,
+     "fake_days": 927,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.903,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.311,
+       "high_percent": 0.799,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 364,
+     "fake_days": 768,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.516,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.084,
+       "high_percent": 4.002,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 590,
+     "fake_days": 824,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.597,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.655,
+       "high_percent": 5.88,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 32,
+     "fake_days": 891,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.942,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.808,
+       "high_percent": 3.878,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 183,
+     "fake_days": 831,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.944,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.688,
+       "high_percent": 2.846,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 51,
+     "fake_days": 849,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.125,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.371,
+       "high_percent": 2.69,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 646,
+     "fake_days": 984,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.092,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.58,
+       "high_percent": 2.62,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 219,
+     "fake_days": 843,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.881,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.92,
+       "high_percent": 4.628,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 414,
+     "fake_days": 859,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.489,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.934,
+       "high_percent": 4.05,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 225,
+     "fake_days": 782,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.682,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.147,
+       "high_percent": 5.845,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 621,
+     "fake_days": 895,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.448,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.644,
+       "high_percent": 3.75,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 264,
+     "fake_days": 895,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.191,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.695,
+       "high_percent": 3.633,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 352,
+     "fake_days": 956,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.706,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.961,
+       "high_percent": 1.857,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 197,
+     "fake_days": 842,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.883,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.028,
+       "high_percent": 3.912,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 169,
+     "fake_days": 829,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.514,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.973,
+       "high_percent": 4.984,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 442,
+     "fake_days": 874,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.842,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.233,
+       "high_percent": 1.65,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 658,
+     "fake_days": 1042,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.272,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.75,
+       "high_percent": 2.237,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 313,
+     "fake_days": 856,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.224,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.437,
+       "high_percent": 2.122,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 425,
+     "fake_days": 814,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.008,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.72,
+       "high_percent": 4.065,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 119,
+     "fake_days": 982,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.581,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.324,
+       "high_percent": 2.345,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 326,
+     "fake_days": 972,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.538,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.862,
+       "high_percent": 2.41,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 117,
+     "fake_days": 924,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.088,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.154,
+       "high_percent": 2.273,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 657,
+     "fake_days": 1036,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.926,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.894,
+       "high_percent": 3.801,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 672,
+     "fake_days": 1013,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.377,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.981,
+       "high_percent": 2.181,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 233,
+     "fake_days": 866,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.248,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.658,
+       "high_percent": 3.236,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 281,
+     "fake_days": 857,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.734,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.923,
+       "high_percent": 1.532,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 287,
+     "fake_days": 942,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.155,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.449,
+       "high_percent": 1.978,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 303,
+     "fake_days": 974,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.066,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.203,
+       "high_percent": 2.063,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 575,
+     "fake_days": 823,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.821,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.482,
+       "high_percent": 4.149,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 538,
+     "fake_days": 937,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.924,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.703,
+       "high_percent": 3.988,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 568,
+     "fake_days": 853,
+     "real_days_before": 1284,
+     "fake_effect_percent": 3.871,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": 0.716,
+       "high_percent": 7.278,
+       "contains_zero": false
+      }
+     }
+    },
+    {
+     "move_days": 660,
+     "fake_days": 1079,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.782,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.392,
+       "high_percent": 3.918,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 123,
+     "fake_days": 869,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.628,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.549,
+       "high_percent": 3.989,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 37,
+     "fake_days": 859,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.494,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.351,
+       "high_percent": 3.478,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 405,
+     "fake_days": 865,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.697,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.468,
+       "high_percent": 0.291,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 450,
+     "fake_days": 1006,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.174,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.035,
+       "high_percent": 4.368,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 497,
+     "fake_days": 780,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.356,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.16,
+       "high_percent": 2.788,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 370,
+     "fake_days": 821,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.104,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.427,
+       "high_percent": 2.157,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 662,
+     "fake_days": 1047,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.621,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.17,
+       "high_percent": 5.824,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 415,
+     "fake_days": 860,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.412,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.021,
+       "high_percent": 3.285,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 156,
+     "fake_days": 832,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.619,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.697,
+       "high_percent": 6.216,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 699,
+     "fake_days": 938,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.418,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.542,
+       "high_percent": 4.779,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 325,
+     "fake_days": 957,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.533,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.529,
+       "high_percent": 5.636,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 275,
+     "fake_days": 947,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.26,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -3.954,
+       "high_percent": 1.162,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 365,
+     "fake_days": 828,
+     "real_days_before": 1284,
+     "fake_effect_percent": 0.936,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.253,
+       "high_percent": 4.327,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 111,
+     "fake_days": 874,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.219,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -1.649,
+       "high_percent": 3.725,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 510,
+     "fake_days": 832,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.184,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.272,
+       "high_percent": 1.172,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 125,
+     "fake_days": 869,
+     "real_days_before": 1284,
+     "fake_effect_percent": 2.892,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -0.547,
+       "high_percent": 6.337,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 530,
+     "fake_days": 768,
+     "real_days_before": 1284,
+     "fake_effect_percent": -0.555,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.526,
+       "high_percent": 3.169,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 182,
+     "fake_days": 912,
+     "real_days_before": 1284,
+     "fake_effect_percent": -1.289,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -4.318,
+       "high_percent": 1.857,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 319,
+     "fake_days": 1037,
+     "real_days_before": 1284,
+     "fake_effect_percent": -2.58,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -5.65,
+       "high_percent": 0.504,
+       "contains_zero": true
+      }
+     }
+    },
+    {
+     "move_days": 694,
+     "fake_days": 866,
+     "real_days_before": 1284,
+     "fake_effect_percent": 1.452,
+     "window_days": 7,
+     "ranges": {
+      "used": {
+       "low_percent": -2.824,
+       "high_percent": 6.129,
+       "contains_zero": true
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -981,6 +981,28 @@ around the weight by this test's own factor (1.96 times the spread of the
 units, as for *b*), and the alarm is decided only by the widened range. The
 writeup gives the counts in one line, whatever they are.
 
+**Result** (run of 2026-12-17 with committed code 49acab2, 1,000 repeats;
+all numbers in `analysis/fake-day-before.json`; the real day before and the
+real *b* were neither printed nor saved). Times out of 150 that the 95% range
+contained zero:
+
+| Pollutant | Window | Contains zero | Mean fake effect | Fake days before (real ones) | Decision by the rule |
+| --- | --- | --- | --- | --- | --- |
+| PM10 | 56 days | **131** | −0.27% | 871 (1,222) | too narrow: the alarm is decided by the range widened **1.140** times |
+| PM2.5 | 7 days | 139 | −0.10% | 477 (696) | the 95% range stays |
+| NO₂ | 7 days | 143 | +0.07% | 883 (1,284) | the 95% range stays |
+
+**How to read it** (the AI's reading, 2026-12-17): with a range that is
+really 95%, 131 or fewer would happen about twice in 10,000 tries, so for
+PM10 the range of the day before is too narrow, and more than that of *b*
+(131 against 135): its own factor is 1.140, while the factor of *b* is
+1.077, so borrowing that one would have left it too narrow. PM2.5 (139:
+13% of honest ranges give that or fewer) and NO₂ (143) pass. The mean fake
+effects are close to zero, so the model of this check is not biased on
+ordinary winter days. As for *b*, the 150 moved calendars come from the same
+real one, so the counts and the factor are a little less precise than 150
+separate tries would give.
+
 ## Check with a small neural network
 
 Decided by the student on 2026-12-11, before any fit (option 2 of 3). The main
