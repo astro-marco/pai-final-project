@@ -798,10 +798,14 @@ of single rows:
    are. **The range we report is the middle 95%** of them, from the 2.5th to
    the 97.5th percentile (decided by the student on 2026-12-11, before any
    fit; this said "without the 25 lowest and the 25 highest" until
-   2026-12-17, when the audit found that the percentiles fall a hair inside
-   those values, a difference that does not show with one decimal: the
-   student kept the code, which is also how the test with fake restrictions
-   was run, and the words were corrected): it is a confidence interval, made by a method that should miss the
+   2026-12-17, when the audit found that each end falls between the 25th and
+   the 26th value from its side, 97.5% of the way to the 26th, so the range
+   is a hair wider than those words say: on a simulated bell as wide as
+   PM10's, about 0.001 percentage points, a difference that does not show
+   with one decimal. The student kept the code, which is also how the test
+   with fake restrictions was run, and the words were corrected; a first
+   correction said "a hair inside", which was the AI's error, fixed the same
+   day): it is a confidence interval, made by a method that should miss the
    true effect about once in 20 times.
 
 These ranges are what the student's guesses are compared with. Days at the
