@@ -83,6 +83,15 @@ def widening(part):
     return float(1.96 * effects.std(ddof=1) / halves.mean())
 
 
+def widened(result, factor):
+    """The 95% range widened around the weight by `factor`, in log10 units (MODEL.md)."""
+    weight = result["weight"]
+    low, high = np.percentile(result["values"][result["length"]], [2.5, 97.5])
+    return {"factor": round(factor, 3),
+            "low_percent": round(float(percent(weight - factor * (weight - low))), 3),
+            "high_percent": round(float(percent(weight + factor * (high - weight))), 3)}
+
+
 def run_contest():
     winners = {}
     for name, rows in load().items():
@@ -197,6 +206,8 @@ def run_fit():
     # The window for each pollutant, from the test with fake restrictions (MODEL.md).
     fake = json.loads((PROJECT / "analysis" / "fake-restrictions.json").read_text())
     windows = {name: part["decision"]["window_to_use"] for name, part in fake["pollutants"].items()}
+    # The same test for the warning check (MODEL.md, "Is the range of the day before as wide as it should be?").
+    days_before = json.loads((PROJECT / "analysis" / "fake-day-before.json").read_text())
     tables, low_floor = load(), load("table-floor-0.37.parquet")
     for name, rows in tables.items():  # the same rows in the same order, so the floor can be counted
         assert low_floor[name][["station", "day"]].equals(rows[["station", "day"]])
@@ -204,6 +215,7 @@ def run_fit():
              "code_changed_since_commit": changed, "reason_for_a_new_run": reason, "made_with": data_used(),
              "repeats": REPEATS, "seed": SEED,
              "way": "B, winter baseline (MODEL.md)", "fake_restrictions_commit": fake["code_commit"],
+             "fake_days_before_commit": days_before["code_commit"],
              "pollutants": {}}
     for name, rows in tables.items():
         combination = winners[name]
@@ -229,11 +241,7 @@ def run_fit():
         main["sigma_cold"], main["sigma_warm"] = (round(float(v), 4) for v in result["sigma"][::-1])
         factor = widening(fake["pollutants"][name])
         if factor:  # a second, wider range next to the main one, never in its place
-            weight, (low_w, high_w) = result["weight"], np.percentile(result["values"][result["length"]], [2.5, 97.5])
-            main["widened_by_fake_restrictions"] = {
-                "factor": round(factor, 3),
-                "low_percent": round(float(percent(weight - factor * (weight - low_w))), 3),
-                "high_percent": round(float(percent(weight + factor * (high_w - weight))), 3)}
+            main["widened_by_fake_restrictions"] = widened(result, factor)
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
         checks["same day: one parameter for each day"] = summary(fit(rows, *combination, way="C"))
         checks["only reconstructed weather"] = summary(fit(rows, *combination, weather="A"))
@@ -244,10 +252,18 @@ def run_fit():
             checks["without the new instruments"] = summary(
                 fit(rows[rows["new_instrument"] == 0].reset_index(drop=True), *combination))
         known = rows[rows["eve"].notna()].reset_index(drop=True)
-        warning = summary(fit(known, *combination, extra=("eve",)))
-        # The rule of MODEL.md, "Warning check": only a whole 95% range on one side counts.
-        warning["alarm"] = ("above zero" if warning["low_percent"] > 0 else
-                            "below zero" if warning["high_percent"] < 0 else "none")
+        day_before = fit(known, *combination, extra=("eve",))
+        warning = summary(day_before)
+        # If the test with fake days before found this range too narrow, the alarm is decided only
+        # by the range widened by that test's own factor (decided by the student on 2026-12-17).
+        day_before_factor = widening(days_before["pollutants"][name])
+        if day_before_factor:
+            warning["widened_by_fake_days_before"] = widened(day_before, day_before_factor)
+        used = warning.get("widened_by_fake_days_before", warning)
+        # The rule of MODEL.md, "Warning check": only a whole range on one side counts.
+        warning["alarm"] = ("above zero" if used["low_percent"] > 0 else
+                            "below zero" if used["high_percent"] < 0 else "none")
+        warning["alarm_decided_by"] = "the widened range" if day_before_factor else "the 95% range"
         checks["warning check, the day before a restriction starts"] = warning
         saved["pollutants"][name] = {"calendar": combination[0], "past_days": combination[1],
                                      "result": main, "checks": checks}
@@ -287,8 +303,12 @@ def run_show():
                   f" {w['low_percent']:+.1f}% to {w['high_percent']:+.1f}%")
         for label, check in part["checks"].items():
             line("check, " + label, check)
+            if "widened_by_fake_days_before" in check:
+                w = check["widened_by_fake_days_before"]
+                print(f"    range widened {w['factor']:.2f} times, as the fake days before spread:"
+                      f" {w['low_percent']:+.1f}% to {w['high_percent']:+.1f}%")
             if "alarm" in check:
-                print(f"    alarm (rule of MODEL.md): {check['alarm']}")
+                print(f"    alarm (rule of MODEL.md, decided by {check['alarm_decided_by']}): {check['alarm']}")
 
 
 if __name__ == "__main__":
