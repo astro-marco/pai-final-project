@@ -34,6 +34,11 @@ each monitoring station *s* and each day *t*:
    - the **calendar** (months, weeks or seasons, heating season, Sunday or
      public holiday, Saturday): each has its own weight *g*; which ones is decided by
      the contest below;
+   - the **school closures and New Year's Day**: four yes/no (the Christmas
+     break, the summer break, the other school closures, 1 January), each
+     with its own weight *g*, the same in every combination of the contest
+     (decided by the student on 2026-12-18; see "School closures and New
+     Year's Day");
    - the **previous days' pollution** at the same station: each past day (or
      the mean of a past week) has its own weight *c*; how many is decided by
      the same contest. Past pollution enters as a base-10 logarithm, like
@@ -75,6 +80,7 @@ y(s, t) ~ Normal( a(s) + a_winter(s)·cold half + Σ w·weather + Σ g·calendar
 | *a_winter(s)*, one per instrument | How much more polluted the station usually is from October to March |
 | *w*, one per weather variable (8), plus one for altitude × boundary layer height | How much that variable raises or lowers pollution; the extra one says how that of the boundary layer changes with altitude |
 | *g*, one per calendar term (6 to 53, by contest) | How much that part of the calendar raises or lowers pollution |
+| *g*, four more: Christmas break, summer break, other school closures, 1 January | How much pollution changes on those days, on top of the rest of the calendar |
 | *c*, one per past day or past week (4 or 8, by contest; twice as many in the PM2.5 and NO₂ models, which also see past PM10) | How much of the previous days' pollution carries over to today |
 | *h* | How much a whole-day public transport strike changes pollution |
 | *k* | The trend: how much pollution changes in one year |
@@ -333,6 +339,74 @@ pollutant** (decided by the student on 2026-12-11): the three models may end
 up with different calendars and past days. The contest shows only the scores,
 never *b*. We keep the contest to
 these eight, because with many candidates one can win by luck.
+
+## School closures and New Year's Day
+
+Decided by the student on 2026-12-18, before any fit, after point C1 of the
+review of that day (`analysis/REVIEW-2026-12-18.md`). Four yes/no, each with
+its own weight *g*, are in all 8 combinations of the contest, next to the
+holidays (`OTHERS` in `analysis/main_model.py`, built in `analysis/table.py`):
+
+| Yes/no | "Yes" on | Why |
+| --- | --- | --- |
+| Christmas break | every day of the school Christmas break of the station's region (Sundays and holidays too: there the "Sunday or holiday" weight adds on top) | Schools closed, many offices and factories too; restrictions are twice as frequent in those weeks |
+| Summer break | every day outside the lessons of a school year | In early September schools are still closed and restrictions cannot start, but the calendar puts those days in autumn with October and November |
+| Other school closures | the bridges, Carnival, the Easter break and 2 November of the station's region | Restrictions almost never fall on them |
+| 1 January | every 1 January | The fireworks of the night before; restrictions were in force on 1 January in 2023, 2024 and 2025 |
+
+The dates come from the official school calendars, from 2021-22 to 2025-26
+(so the locked test set gets the same columns), in
+`analysis/school-holidays.csv` with the source of each row: for Piedmont the
+yearly resolutions of the regional government; for Emilia-Romagna its
+permanent calendar (resolution 353/2012, read in its official text) and the
+Region's yearly news; and the ministry's summaries. The options were (e)
+these four; (f) three, with the summer break among the other closures; (d)
+only the Christmas break and the other closures. Before that: (a) only the
+Christmas break, (b) fixed dates 24 December to 6 January, (c) one yes/no for
+all closures, which would give the Christmas weeks and a bridge the same
+effect. The student also chose to leave the extraordinary closures among the
+limits (below).
+
+**Why, in numbers.** Counted on the training dates only, reading no
+pollution value, at the stations that had restrictions. *delta* is how much
+a yes/no lines up with *P* once calendar D and the baselines are taken out
+(the weight of *P* when the yes/no is predicted from *P* and the calendar).
+Leaving a yes/no out would move *b* by about its true effect times *delta*:
+
+| Yes/no | *delta* (the three pollutants) | Left out, *b* would move by about |
+| --- | --- | --- |
+| Christmas break | +0.033 to +0.035 | −0.35 points for each 10% that it lowers pollution |
+| Summer break | −0.011 to −0.013, almost all from its September days | +0.12 points for each 10% |
+| Other school closures | −0.015 to −0.016 | +0.15 points for each 10% |
+| 1 January | +0.0014 to +0.0023 | +0.07 to +0.12 points if the fireworks raise pollution by 50% |
+
+**Overlap with the rest of the calendar.** How much of each yes/no the other
+columns already say (R², where 1 would be the same thing): with calendar C
+(weeks) the Christmas and summer breaks are almost the same as some weeks
+(0.92 and 0.95), so their weights are learned from few days; with calendar D
+0.22 and 0.81. No column is the same as the others. Restrictions fall only
+from October to March, so the summer break touches *b* only through
+September.
+
+**Not in the model** (limits, in the writeup):
+
+- **Each school may adapt its own calendar**, for example closing on a
+  bridge, and in Piedmont also starting lessons a few days earlier, not
+  before 2 September (Emilia-Romagna, resolution 353/2012, point 5;
+  Piedmont, the yearly resolutions, read in those of 2021 and 2025): those
+  days are not known school by school.
+- **Extraordinary closures** for bad weather or disasters: there is no
+  central record (each mayor orders them), and no archive of Piedmont's
+  alerts was found. Their rain is in the model, and restrictions were never
+  in force on the rainiest 1% of winter rows (0 of 468), on 3.8% of the next
+  9% and on 16.5% of the others, and on no row of the one red alert found
+  (Emilia-Romagna, 14-15 March 2025). What the model misses is the extra
+  change in traffic on those few days.
+- **The fireworks peak** also enters the past days of the following days,
+  and the model treats it like any other polluted day.
+- **The Christmas break** takes everything that is different in those
+  weeks, not only the schools: holidays from work, shopping, travel, heating
+  at home.
 
 ## What counts as an active restriction
 
@@ -1428,6 +1502,18 @@ https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-202
    municipality each station is in" above.
 7. ~~Heating season by climate zone~~: decided, see "Heating season" above.
 
+## Points from the independent review of 2026-12-18
+
+The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
+
+- ~~C1, the Christmas holidays~~: decided on 2026-12-18, four yes/no in the
+  main model (see "School closures and New Year's Day").
+- ~~C2, the sources of the method~~: decided on 2026-12-18, added to
+  `SOURCES.md` with what was read of each.
+- A1, A2, B1 to B4 and what to simplify (the network check): still open,
+  for the student to decide before the first fit; B3 also before the locked
+  test set is opened.
+
 ## Extras not done
 
 Decided by the student on 2026-12-16, before any fit (options: dropping all
@@ -1514,6 +1600,9 @@ extra that is not done in time is named as not done.
 - **Extras not done** (added on 2026-12-16): one *b* per region, the two
   terms for heating bans and traffic ban, Lombardy with a rebuilt record
   (see "Extras not done").
+- **School calendars** (added on 2026-12-18): the closures decided by each
+  school and the extraordinary closures for bad weather are not in the
+  model (see "School closures and New Year's Day").
 
 ## Questions from the audit of 2026-12-09 (all decided)
 

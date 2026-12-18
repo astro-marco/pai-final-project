@@ -40,7 +40,10 @@ WEATHERS = {
     "A": WEATHER,
     "C": WEATHER + [f"local_{name}" for name in ("temperature", "wind", "rain", "humidity")],
 }
-OTHERS = ["holiday", "saturday", "strike", "years", "extraordinary"]
+# The school closures and 1 January (fireworks) were added by the student's choice of
+# 2026-12-18, before any fit (MODEL.md, "School closures and New Year's Day").
+OTHERS = ["holiday", "saturday", "strike", "years", "extraordinary",
+          "christmas_break", "summer_break", "other_closures", "new_year"]
 CALENDARS = {"A": ["month"], "B": ["month", "heating"], "C": ["week"], "D": ["season", "heating"]}
 PASTS = {
     "four days": [f"past_{k}" for k in range(1, 5)],

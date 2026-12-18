@@ -229,8 +229,30 @@ def heating(day, zone):
     return pd.Timestamp(year, *start) <= day <= pd.Timestamp(year + 1, *end)
 
 
+def school(region):
+    """The days of the three kinds of school closure in a region (MODEL.md, "School closures").
+
+    From the official school calendars in analysis/school-holidays.csv. The summer
+    break is every day outside the lessons of a school year.
+    """
+    rows = pd.read_csv(PROJECT / "analysis" / "school-holidays.csv", parse_dates=["first_day", "last_day"])
+    rows = rows[rows["region"] == region]
+    lesson_rows = rows["what"].str.startswith("first and last day of lessons")
+    years = {f"{y}-{(y + 1) % 100:02d}" for y in range(FIRST.year, LAST.year)}
+    assert years <= set(rows.loc[lesson_rows, "school_year"]), f"school calendar missing for {region}"
+
+    def days(selected):
+        return {d for r in selected.itertuples() for d in pd.date_range(r.first_day, r.last_day)}
+
+    christmas, lessons = days(rows[rows["what"] == "Christmas"]), days(rows[lesson_rows])
+    other = days(rows[~lesson_rows & (rows["what"] != "Christmas")])
+    assert christmas <= lessons and other <= lessons
+    return christmas, lessons, other
+
+
 def calendar(stations):
     towns = pd.read_csv(PROJECT / "analysis" / "towns.csv", dtype=str).set_index("municipality_code")
+    closures = {region: school(region) for region in stations["region"].unique()}
     strikes = pd.read_csv(DATA / "strike-days.csv")
     strikes = strikes.set_index(["date", "province"])[["local", "trains", "general"]].max(axis=1).to_dict()
     tables = []
@@ -243,6 +265,10 @@ def calendar(stations):
         table["saturday"] = [int(d.weekday() == 5 and d.date() not in festive) for d in DAYS]
         table["heating"] = [int(heating(d, town["climate_zone"])) for d in DAYS]
         table["strike"] = [strikes.get((f"{d:%Y-%m-%d}", row.province), 0.0) for d in DAYS]
+        christmas, lessons, other = closures[row.region]
+        table["christmas_break"] = [int(d in christmas) for d in DAYS]
+        table["summer_break"] = [int(d not in lessons) for d in DAYS]
+        table["other_closures"] = [int(d in other) for d in DAYS]
         tables.append(table)
     table = pd.concat(tables, ignore_index=True)
     table["month"] = table["day"].dt.month
@@ -250,6 +276,7 @@ def calendar(stations):
     table["season"] = (table["month"] % 12) // 3  # 0 winter, 1 spring, 2 summer, 3 autumn
     table["years"] = (table["day"] - FIRST).dt.days / 365.25
     table["extraordinary"] = (table["day"] <= "2022-03-31").astype(int)
+    table["new_year"] = ((table["month"] == 1) & (table["day"].dt.day == 1)).astype(int)  # fireworks
     table["cold_half"] = table["month"].isin([10, 11, 12, 1, 2, 3]).astype(int)
     return table
 

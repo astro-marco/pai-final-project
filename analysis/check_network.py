@@ -14,7 +14,8 @@ model's b, and the two are compared with a margin of 1 percentage point
 
 Each network:
   - sees the same columns as the main model's weights (weather, calendar, past
-    days, strike, years, extraordinary period), never P and never the baselines;
+    days, strike, years, extraordinary period, school closures, 1 January), never
+    P and never the baselines;
   - adds to its output one pair of baselines for each instrument (all year,
     and the extra for October to March), learned together with its weights;
   - for pollution: Normal with two sigmas, as the main model; for P: Bernoulli,
