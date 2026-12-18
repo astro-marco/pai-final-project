@@ -143,7 +143,9 @@ out. Its *N* comes only from the errors at each station.
 
 The contest was run again with the winter baseline (2026-12-13, scores
 only): the winner is the same for all three pollutants, calendar D with seven
-days and the week before.
+days and the week before. Run again on 2026-12-18 with the school closures
+and 1 January (scores only): the same winner for all three, and weather C
+still beats weather A (see "School closures and New Year's Day").
 
 ## Where the code is
 
@@ -387,6 +389,23 @@ columns already say (R², where 1 would be the same thing): with calendar C
 0.22 and 0.81. No column is the same as the others. Restrictions fall only
 from October to March, so the summer break touches *b* only through
 September.
+
+**Scores** (2026-12-18, scores only, never *b*). The contests were run again
+with the four yes/no: the same winners (calendar D with seven days and the
+week before, weather C) for all three pollutants. The winner's mean score
+per row on 2024-25, against the same model without the four:
+
+| | All four | Only the Christmas break | Only the summer break | Only the other closures | Only 1 January |
+| --- | --- | --- | --- | --- | --- |
+| PM10 | −0.00234 | −0.00233 | +0.00006 | −0.00016 | −0.00020 |
+| PM2.5 | −0.00170 | −0.00159 | −0.00010 | −0.00001 | −0.00024 |
+| NO₂ | +0.00002 | −0.00013 | +0.00016 | −0.00000 | −0.00003 |
+
+So the four yes/no do not predict 2024-25 better: for the dusts the score
+is lower, almost all because of the Christmas break, whose weight is learned
+from only three Christmases (2021-22 to 2023-24). They were chosen to keep
+*b* from taking the credit or the blame of those days, not to predict better,
+and a score cannot tell whether *b* took it.
 
 **Not in the model** (limits, in the writeup):
 
@@ -901,7 +920,9 @@ shared by the whole plain has a memory of 0, 0.5 and 0.8 (windows of 7, 7
 and 14 days). 91 could be chance (it happens 6% of the time with a range
 that is really 95%); 88 is not (0.4%). So with long-lasting smog episodes
 the range can be too narrow, and we do not know how long-lasting the real
-ones are.
+ones are. Run again on 2026-12-18 with the school closures and 1 January
+(the other random weights change with the number of columns): 97, 90 and 87
+times out of 100 (windows of 7, 7 and 14 days), the same picture.
 
 **How** (decided by the student on 2026-12-14, before any fit; the "placebo
 laws" of Bertrand, Duflo and Mullainathan 2004, Quarterly Journal of
