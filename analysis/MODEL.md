@@ -405,7 +405,10 @@ So the four yes/no do not predict 2024-25 better: for the dusts the score
 is lower, almost all because of the Christmas break, whose weight is learned
 from only three Christmases (2021-22 to 2023-24). They were chosen to keep
 *b* from taking the credit or the blame of those days, not to predict better,
-and a score cannot tell whether *b* took it.
+and a score cannot tell whether *b* took it. Told this, the student chose on
+2026-12-18 to keep the Christmas break in all three models (not chosen:
+dropping it from the PM10 and PM2.5 models only; letting the score decide
+each yes/no).
 
 **Not in the model** (limits, in the writeup):
 
