@@ -976,6 +976,24 @@ contained zero:
 fit that uses the rule's window, the rule's window for PM2.5 and NO₂. The
 lines with 7, 14 and 28 days stay as they are.
 
+**Run again on 2026-12-18** with the school closures and 1 January
+(committed code 8dab23d, 1,000 repeats, the same 150 moved calendars; it
+replaced the file; no real *b* was computed for its output or seen):
+
+| Pollutant | Rule's window (7 days) | 14 days | 28 days | 56 days | Mean fake effect | Decision by the rule |
+| --- | --- | --- | --- | --- | --- | --- |
+| PM10 | 135 | **136** | 134 | 133 | +0.18% | **14 days** (it passes, by one) |
+| PM2.5 | 138 | 139 | 138 | 137 | +0.40% | the rule's window stays |
+| NO₂ | 140 | 145 | 142 | 142 | −0.02% | the rule's window stays |
+
+By the rule, PM10 now uses 14-day windows, and since it passes, `results.py
+fit` gives it no widened range (`widening` returns none). But the count
+moved by one try only: PM10's range still contains zero 133 to 136 times out
+of 150 (89% to 91%) whatever the window, as on 2026-12-14. Whether to keep
+the widened range for PM10 anyway is open, for the student, together with
+point B2 of the review of 2026-12-18 (the 150 tries are worth fewer than
+150 separate ones).
+
 **How to read it** (the AI's reading, 2026-12-14): the mean fake effects are
 close to zero, so the winter baseline is not biased. For PM10, the ranges
 are a little too narrow whatever the window: their half width is 4.75% to
@@ -1117,6 +1135,22 @@ effects are close to zero, so the model of this check is not biased on
 ordinary winter days. As for *b*, the 150 moved calendars come from the same
 real one, so the counts and the factor are a little less precise than 150
 separate tries would give.
+
+**Run again on 2026-12-18** with the school closures and 1 January
+(committed code 0e5c6b5, 1,000 repeats, the same 150 moved calendars, after
+the test with fake restrictions of that day; it replaced the file; the real
+day before and the real *b* were neither printed nor saved):
+
+| Pollutant | Window | Contains zero | Mean fake effect | Fake days before (real ones) | Decision by the rule |
+| --- | --- | --- | --- | --- | --- |
+| PM10 | 14 days | 137 | −0.28% | 871 (1,222) | the 95% range stays |
+| PM2.5 | 7 days | 138 | −0.10% | 477 (696) | the 95% range stays |
+| NO₂ | 7 days | 142 | +0.05% | 883 (1,284) | the 95% range stays |
+
+All three pass, so by the rule the alarm is decided by the 95% range and no
+range of the day before is widened. For PM10 two things changed at once
+(the window, now 14 days instead of 56, and the four yes/no), so this test
+cannot say which one moved the count from 131 to 137.
 
 ## Check with a small neural network
 
@@ -1620,6 +1654,9 @@ extra that is not done in time is named as not done.
   gives the widened range. Something slower than 56 days is missing; with
   four winters the data cannot say what. The student's ideas: fuel and
   heating prices, the renewal of cars and boilers, Saharan dust.
+  (2026-12-18: with the school closures, PM10 passes the rule with 14-day
+  windows, 136 out of 150, by one try; whether the writeup keeps the widened
+  range is open, see "Is the range as wide as it should be?".)
 - **Scores** are compared only within one pollutant and on the same rows.
 - **Extras not done** (added on 2026-12-16): one *b* per region, the two
   terms for heating bans and traffic ban, Lombardy with a rebuilt record
