@@ -7,9 +7,24 @@ choice was made before looking at how pollution and restrictions are related.
 
 ## The question
 
-On days with anti-smog restrictions, is the daily mean of PM10, PM2.5 and NO₂
-lower than the weather, the calendar and the previous days' pollution
-predict? By how much, as a percentage?
+**The student's question** (2026-12-08): do the anti-smog restrictions work,
+and by how much do they lower pollution, once the weather is taken into
+account?
+
+**What the model measures.** On days with anti-smog restrictions, is the daily
+mean of PM10, PM2.5 and NO₂ lower than the weather, the calendar and the
+previous days' pollution predict? By how much, as a percentage? This
+difference is *b*.
+
+**How the two are linked.** *b* answers the student's question only on one
+condition: that the forecast that switched the restrictions on knew no more
+about the coming pollution than our model does (see "When *b* is an effect").
+Without it, *b* is still a true description of those days, but not the effect
+of the restrictions. The student's guesses are about *b*.
+
+Corrected on 2026-12-19: the student noticed that this section gave only the
+second question, as if it were theirs. The first run on the real data was
+already saved, but nobody had opened it.
 
 ## The story
 
@@ -176,6 +191,35 @@ Piedmont on 125 of 140. On the review's SIMULATED data, with a true effect of
 −3% and a forecast that knows a quarter of what the model does not see, the
 main model found −0.9% and the same-day model −0.6%: close to each other, and
 both wrong. It shows that this can happen, not how much it happens here.
+
+**Do restrictions really start on a forecast? Yes, in both regions** (asked by
+the student on 2026-12-19, before anyone had opened the first run; checked on
+the official texts). Neither rule counts the days over the limit already
+*measured*, as Piedmont's older rule did until February 2021.
+
+| | Emilia-Romagna | Piedmont |
+| --- | --- | --- |
+| Source | the rule printed on all 330 bulletins of the four seasons, with the same words; Arpae's page on how the bulletin is made | annex 1 of D.D. 96/2021; Arpa Piemonte's report in D.D. 706/2025 |
+| On when | PM10 is forecast over 50 µg/m³ on the control day and on the two after it, in at least one station of the province | the same three days are all forecast over 50 µg/m³ (orange) or 75 (red), for the zone's reference value: the 75th percentile of its municipalities |
+| Off when | on a control day that condition no longer holds | at least two of the three days are forecast below 50 µg/m³ |
+| Who decides | an expert of Arpae, helped by the models, with caution: on whenever three days over the limit cannot be ruled out | the rule, on forecasts checked by Arpa's experts |
+| What the forecast uses | a chemical transport model (NINFA) with the weather forecast and the known emissions, then a statistical step (IBIS) with the pollution measured in the 14 days before | a chemical transport model; the act does not say whether measured pollution enters |
+
+*What the forecast may know and our model does not:* the chemistry of the air,
+the emissions, the smog that arrives from elsewhere, the expert's judgement.
+*What our model knows and the forecast did not:* the weather as it really was
+and the pollution measured up to the day before, while the forecast looks two
+days ahead. So the condition is neither sure nor absurd, and these sources
+cannot settle it (this comparison is the AI's reasoning, not in the sources).
+
+*How good the forecasts are.* Arpae compares its error with that of simply
+repeating the last value measured: 0 would be a perfect forecast, 1 one no
+better than that. For PM10 in 2021, at background stations, it was 0.62 for
+the same day, 0.65 for the next and 0.80 for the one after. In Piedmont, over
+the winters 2021-22 to 2023-24, on days when at least three quarters of the
+stations were over the limit the restrictions were on 43% of the time in Turin
+and 23% in the plain. So many smoggy days had no restriction, and the forecast
+was far from knowing everything; this does not prove that *b* is not pushed.
 
 The forecasts themselves cannot go in the model: the bulletins hold only the
 colors, no archive of Arpae's forecasts was found, and Copernicus keeps its

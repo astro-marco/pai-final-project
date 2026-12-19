@@ -91,3 +91,13 @@ only secondary sources. Added on 2026-12-18, after the independent review
 | Arpae, Ecoscienza 1/2014, article on the measures to reduce pollution | https://arpae.it/it/IMPORT_CMS3_15082020/arparivista-ecoscienza/ecoscienza-1-2014/quali-misure-per-ridurre-l2019inquinamento | The passage on the share of PM10 emitted directly (about 30%), read in the article's own text on 2026-12-19 (CC BY 4.0) |
 | Arpae, Ecoscienza 3/2020, "Aria e lockdown, l'analisi nel bacino padano" | https://arpae.it/it/ecoscienza/numeri-ecoscienza/anno-2020/numero-3-2020/qualita-dellaria/aria-e-lockdown-lanalisi-nel-bacino-padano | The passages on how much emissions and concentrations fell during the 2020 lockdown, read in the article's own text on 2026-12-19 (CC BY 4.0) |
 | Cutter and Neidell 2009, "Voluntary information programs and environmental regulation: evidence from 'Spare the Air'", Journal of Environmental Economics and Management 58(3): 253-265 | https://doi.org/10.1016/j.jeem.2009.03.003 | Only the abstract; comparing days just above and just below a threshold |
+
+## How the restrictions switch on (checked on 2026-12-19)
+
+| Source | Link | What was read, and what for |
+| --- | --- | --- |
+| Arpae, the 330 bulletins of 2021-22 to 2024-25 | Local copies in `data/raw/emilia` (archive listed above) | The sentence with the rule, searched by the computer in all 330: always the same (CC BY 4.0) |
+| Arpae, "Procedura per l'emissione del bollettino delle misure emergenziali" (changed on 8 April 2024) | https://www.arpae.it/it/temi-ambientali/aria/liberiamo-laria/bollettino-misure-emergenziali/procedura-di-emissione-del-bollettino | The whole page: forecast, models, expert's judgement, caution (CC BY 4.0) |
+| Arpae, "Verifica della catena modellistica di qualità dell'aria in Emilia-Romagna. Anno 2021. Seconda parte: previsioni", July 2022 | https://www.arpae.it/it/temi-ambientali/aria/report-aria/verifica-catena-modellistica/verifica_previsioni_ibis_emr3_2021.pdf | Sections 1 to 3, 6, 7.2 (Table 3) and 8: what the forecast uses, and its error against repeating the last value (CC BY 4.0) |
+| Regione Piemonte, annex 1 of D.D. 96/2021, and D.D. 706/2025 with Arpa Piemonte's report | Links above ("Rule that switches the measures on in Piedmont") | Annex 1: the rule and the forecast system; the report: sections 1.1 to 1.3, without the table of section 1.3. Official acts; only facts are used |
+| Emilia-Romagna, D.G.R. 33 of 13 January 2021 (the change to forecasts) | Summary: https://www.tuttoambiente.it/news/emilia-romagna-misure-straordinarie-qualita-dellaria/ | Only this summary: the text of the act was not found |
