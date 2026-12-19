@@ -259,6 +259,16 @@ each pollutant, the share of the bootstrap's *b* values that fall inside the
 student's range, next to how sure the student was. Three guesses are too few
 to say whether the student is calibrated in general.
 
+**Changed by the student on 2026-12-19, before any fit** (point B4 of the
+review): no share. The writeup says whether the widened 95% range is **all
+inside** the guess, **partly inside** or **all outside**; the program writes
+it itself (`judge` in `results.py`). The sentence that three guesses are too
+few stays. The reason: the share says how steady the calculation is, not how
+probable it is that the real effect is there, so it cannot be compared with
+how sure the student was; and for PM10 it would be 95 to 100% for any *b*
+between −10% and +10%. Not chosen: keeping the share with a sentence that
+explains it; leaving it as it was.
+
 ## Weather data
 
 Decided by the student on 2026-12-09: the main source is a weather
@@ -1711,8 +1721,10 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
   writeup (see "What goes in the writeup").
 - ~~B3, the locked test set checks the predictions, not *b*~~: decided on
   2026-12-19, one sentence in the writeup (see "The final test").
-- B4 and what to simplify (the network check): still open, for the student to
-  decide before the first fit.
+- ~~B4, how the guesses are judged~~: decided on 2026-12-19, with the range
+  and no share (see "Comparison with the student's guess").
+- What to simplify (the network check): still open, for the student to decide
+  before the first fit.
 
 ## Extras not done
 

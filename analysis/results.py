@@ -92,6 +92,15 @@ def widened(result, factor):
             "high_percent": round(float(percent(weight + factor * (high - weight))), 3)}
 
 
+def judge(wide, low, high):
+    """Where the writeup's range lies compared with the student's guess (MODEL.md)."""
+    if low <= wide["low_percent"] and wide["high_percent"] <= high:
+        return "all inside"
+    if wide["high_percent"] < low or wide["low_percent"] > high:
+        return "all outside"
+    return "partly inside"
+
+
 def run_contest():
     winners = {}
     for name, rows in load().items():
@@ -226,10 +235,6 @@ def run_fit():
         fit = partial(estimate, window=window)  # every fit of this pollutant: the same window
         result = fit(rows, *combination, lengths=(7, 14, 28))
         main = summary(result)
-        low, high, sure = GUESSES[name]
-        values = percent(result["values"][result["length"]])
-        main["guess"] = {"from_percent": low, "to_percent": high, "how_sure_percent": sure,
-                         "share_of_values_inside_percent": round(100 * float(np.mean((values >= low) & (values <= high))), 1)}
         main["N_days_by_station"] = int(result["N"][0])
         main["N_days_all_stations_together"] = int(result["N"][1])
         # If N is over 56, the writeup says that the model leaves a slow pattern unexplained (MODEL.md).
@@ -243,6 +248,9 @@ def run_fit():
         # The range of the writeup, for all three pollutants, whether or not the range passed the
         # test (decided by the student on 2026-12-19). The one before widening stays in the file.
         main["widened_by_fake_restrictions"] = widened(result, widening(fake["pollutants"][name]))
+        low, high, sure = GUESSES[name]
+        main["guess"] = {"from_percent": low, "to_percent": high, "how_sure_percent": sure,
+                         "the_range_is": judge(main["widened_by_fake_restrictions"], low, high)}
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
         checks["same day: one parameter for each day"] = summary(fit(rows, *combination, way="C"))
         checks["only reconstructed weather"] = summary(fit(rows, *combination, weather="A"))
@@ -301,7 +309,7 @@ def run_show():
               f" (before widening, for GitHub: {r['low_percent']:+.1f}% to {r['high_percent']:+.1f}%)")
         g = r["guess"]
         print(f"  the student was {g['how_sure_percent']}% sure of {g['from_percent']}% to {g['to_percent']}%:"
-              f" {g['share_of_values_inside_percent']:.0f}% of the values are inside")
+              f" the range of the writeup is {g['the_range_is']}")
         print(f"  N: {days(r['N_days_by_station'])} days by station, {days(r['N_days_all_stations_together'])} from all"
               f" stations together" + ("; over 56: the writeup says the model leaves a slow pattern unexplained"
                                        if r["N_over_56"] else ""))
