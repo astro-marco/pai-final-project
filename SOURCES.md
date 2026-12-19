@@ -101,3 +101,14 @@ only secondary sources. Added on 2026-12-18, after the independent review
 | Arpae, "Verifica della catena modellistica di qualità dell'aria in Emilia-Romagna. Anno 2021. Seconda parte: previsioni", July 2022 | https://www.arpae.it/it/temi-ambientali/aria/report-aria/verifica-catena-modellistica/verifica_previsioni_ibis_emr3_2021.pdf | Sections 1 to 3, 6, 7.2 (Table 3) and 8: what the forecast uses, and its error against repeating the last value (CC BY 4.0) |
 | Regione Piemonte, annex 1 of D.D. 96/2021, and D.D. 706/2025 with Arpa Piemonte's report | Links above ("Rule that switches the measures on in Piedmont") | Annex 1: the rule and the forecast system; the report: sections 1.1 to 1.3, without the table of section 1.3. Official acts; only facts are used |
 | Emilia-Romagna, D.G.R. 33 of 13 January 2021 (the change to forecasts) | Summary: https://www.tuttoambiente.it/news/emilia-romagna-misure-straordinarie-qualita-dellaria/ | Only this summary: the text of the act was not found |
+
+## Emissions and chemistry: could they go in the model? (checked on 2026-12-19)
+
+Nothing here was downloaded as data or used in a calculation.
+
+| Source | Link | What was read, and what for |
+| --- | --- | --- |
+| Arpae, INEMAR inventory of emissions 2023 (report of February 2026) | https://www.arpae.it/it/temi-ambientali/aria/inventari-emissioni/inventario-inemar/inemar_2023_febbraio_2026.pdf | The passages on the goal and the method: estimates for a whole year, by municipality (CC BY 4.0) |
+| Arpae, report on the chemical species in PM2.5, 2025 | https://www.arpae.it/it/temi-ambientali/aria/report-aria/archivio-pdf-specie-chimiche-dal-2020/report_specie_chimiche_particolato_2025.pdf | The introduction and section 1.2: the four sites and how often each is analysed (CC BY 4.0) |
+| Copernicus Atmosphere Monitoring Service (CAMS), global atmospheric composition forecasts | https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts | The catalogue entry and the list of dates and variables: kept from 2015-01-01 (CC BY 4.0). Documentation searched only for emissions and assimilation: https://confluence.ecmwf.int/spaces/CKB/pages/212454117/CAMS+Global+atmospheric+composition+forecast+data+documentation |
+| CAMS, European air quality forecasts | https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-forecasts | The catalogue entry: kept from 2023-12-14 on the day of the check (CC BY 4.0) |

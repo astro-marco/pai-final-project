@@ -207,6 +207,9 @@ the official texts). Neither rule counts the days over the limit already
 
 *What the forecast may know and our model does not:* the chemistry of the air,
 the emissions, the smog that arrives from elsewhere, the expert's judgement.
+*What both know, in Emilia-Romagna:* the pollution measured in the previous 14
+days. The version of the past days that won the contest looks just as far back
+(each of the last 7 days, and the mean of the 7 before).
 *What our model knows and the forecast did not:* the weather as it really was
 and the pollution measured up to the day before, while the forecast looks two
 days ahead. So the condition is neither sure nor absurd, and these sources
@@ -221,9 +224,33 @@ stations were over the limit the restrictions were on 43% of the time in Turin
 and 23% in the plain. So many smoggy days had no restriction, and the forecast
 was far from knowing everything; this does not prove that *b* is not pushed.
 
-The forecasts themselves cannot go in the model: the bulletins hold only the
-colors, no archive of Arpae's forecasts was found, and Copernicus keeps its
-own for three years only (read in a search summary).
+The forecasts that decided the restrictions cannot go in the model: the
+bulletins hold only the colors, and no archive of Arpae's forecasts was found.
+
+**Could emissions and chemistry go in the model?** (asked by the student on
+2026-12-19, before anyone had opened the first run)
+
+- *Emissions.* No record of what is really emitted each day was found. Arpae's inventory (INEMAR, the
+  latest is for 2023) is an estimate of a whole year for each municipality. A
+  number that stays the same all year adds almost nothing here: the baselines,
+  the calendar and the trend already hold it (the AI's reasoning).
+- *Chemistry, measured.* Arpae analyses what PM2.5 is made of at four sites
+  only, every day in Bologna and every other day in Parma, Rimini and
+  Molinella. Those substances are also part of the PM2.5 of that same day, so
+  restrictions would lower them too, and putting them in the model would hide
+  part of the effect (the AI's reasoning).
+- *Both, inside another forecast.* Copernicus (CAMS) makes forecasts with a
+  chemical model and an inventory of emissions. The European ones (about 10 km)
+  are kept for three years only, now from 2023-12-14. **The global ones (about
+  40 km) are kept from 2015**, with PM10, PM2.5 and NO₂ up to five days ahead,
+  so they cover all the training seasons and the test one. (Corrected on
+  2026-12-19: this section said that Copernicus keeps its forecasts for three
+  years only, which is true of the European ones.) They are not the forecasts
+  that decided the restrictions, one cell of their grid holds several stations,
+  and the system changed during our years.
+
+Not decided: whether to use the global forecasts in one more check, never in
+place of the main model.
 
 ## Where the code is
 
@@ -936,9 +963,13 @@ people drive, so traffic and NO₂ may go up.
 
 ## Past days: the two versions in the contest
 
-Decided by the student on 2026-12-09. Restrictions switch on after several
-polluted days, so the model sees more than yesterday. Two versions take part
-in the contest above, each paired with all four calendar candidates:
+Decided by the student on 2026-12-09. Smog carries over from one day to the
+next, and restrictions switch on when PM10 is *forecast* over the limit for
+three days, a forecast that in Emilia-Romagna also uses the pollution measured
+in the 14 days before (see "When *b* is an effect"). So the model sees more
+than yesterday. (Corrected on 2026-12-19: this said that restrictions switch
+on "after several polluted days".) Two versions take part in the contest
+above, each paired with all four calendar candidates:
 
 | Version | Past pollution in the model | How many weights |
 | --- | --- | --- |
