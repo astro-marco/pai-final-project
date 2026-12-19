@@ -1616,6 +1616,17 @@ Piedmont's rule for switching the measures on changed on 2025-09-26 (see
 "Weather variables", checks), so in the test winter "measures on" means milder
 smog than in training. The writeup says so next to the test's score.
 
+**The test checks the predictions, not *b*** (decided by the student on
+2026-12-19, before any fit; point B3 of the review). The writeup says it in
+one sentence: "The test checks the predictions and the calibration, not the
+effect of the restrictions." Only about 7% of the rows have a restriction, so
+a *b* wrong by 3 points would change the mean score per row by only about
+0.00015 (an approximation), and a model with a wrong *b* can pass the test.
+Not chosen: also scoring the model with and without *b* on the locked test
+set (one winter instead of four gives a range about twice as wide, the bias
+from the forecasts stays, and Piedmont's rule changed that winter); nothing
+more.
+
 Decided by the student on 2026-12-09. For each of the three models:
 
 1. **Score on new data.** The mean score per row on the locked test set
@@ -1698,9 +1709,10 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
   check").
 - ~~B1, a range that contains zero~~: decided on 2026-12-19, two lines in the
   writeup (see "What goes in the writeup").
-- B3, B4 and what to simplify (the network check): still open,
-  for the student to decide before the first fit; B3 also before the locked
-  test set is opened.
+- ~~B3, the locked test set checks the predictions, not *b*~~: decided on
+  2026-12-19, one sentence in the writeup (see "The final test").
+- B4 and what to simplify (the network check): still open, for the student to
+  decide before the first fit.
 
 ## Extras not done
 
