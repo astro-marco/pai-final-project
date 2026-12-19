@@ -1696,7 +1696,9 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
 - ~~A2, the warning check sees little~~: decided on 2026-12-19, more careful
   words for its verdicts and for the limit on the forecasts (see "Warning
   check").
-- B1, B3, B4 and what to simplify (the network check): still open,
+- ~~B1, a range that contains zero~~: decided on 2026-12-19, two lines in the
+  writeup (see "What goes in the writeup").
+- B3, B4 and what to simplify (the network check): still open,
   for the student to decide before the first fit; B3 also before the locked
   test set is opened.
 
@@ -1745,6 +1747,17 @@ extra that is not done in time is named as not done.
   model expected, for the three pollutants, with the ranges (the widened ones
   only, decided on 2026-12-19). The condition for calling it an effect is in
   the text next to it.
+- **Two lines on what the ranges can say** (decided by the student on
+  2026-12-19, before any fit; point B1 of the review; not chosen: only "the
+  data cannot tell" when a range contains zero; nothing more). A range that
+  contains zero does not mean "no effect", so the writeup gives:
+  - for each pollutant, the falls that the data rule out (larger than the low
+    end of the widened range), with the condition of "When *b* is an effect":
+    if the forecast pushes *b* upwards, the real fall can be larger;
+  - the falls that the data could see 8 times out of 10 (whole widened range
+    below zero): at least about **7% for PM10, 8% for PM2.5 and 3% for NO₂**,
+    worked out from the fake restrictions only, so approximate. A real fall of
+    3% would be seen about 21%, 17% and 87% of the time.
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
 - **One line each:** calibration at the other five thresholds; *b* from the
   same-day model; *b* with the reconstructed weather alone and on days with all
