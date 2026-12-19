@@ -2,17 +2,22 @@
 
     .venv/bin/python -I analysis/test_squares.py      # 20 made-up data sets of each kind, for each pollutant
     .venv/bin/python -I analysis/test_squares.py 2    # 2 of each, only to see that it runs
+    .venv/bin/python -I analysis/test_squares.py 20 "other weather"   # one kind only
 
 Weather, calendar, past days and restrictions are the real ones, but the
 pollution of each day is made up by the computer from weights we choose, with a
 true b of -5%. The real pollution of the day (y) is thrown away at once: this
 test says nothing about the real answer.
 
-Three kinds of made-up pollution:
+Four kinds of made-up pollution:
   straight lines: what the main model assumes;
   curve: 0.02 x z^2 in the boundary layer (z: in standard units);
   bend: a curve that is not a square, flat down to z = -0.5 and then a slope of
-    0.12 for each unit below it.
+    0.12 for each unit below it;
+  other weather (added on 2026-12-19, after the student asked about curves in the
+    other columns): the boundary layer is straight, and the other five bend, with a
+    slope of 0.06 beyond half a unit: more pollution when it is cold, with little
+    wind, humid and with high pressure, less when it rains a lot.
 For each, "the right model" is the main model with the true curve as one more
 column.
 
@@ -44,7 +49,9 @@ import main_model  # noqa: E402
 from uncertainty import DELTA, REPEATS, SEED, bootstrap, compare, daily_sums  # noqa: E402
 
 TRUE_B = np.log10(0.95)  # a restriction lowers pollution by 5%
-KINDS = ("straight lines", "curve", "bend")
+KINDS = ("straight lines", "curve", "bend", "other weather")
+BENDS = {"temperature": (-1, 1), "wind": (-1, 1), "humidity": (1, 1), "pressure": (1, 1),
+         "rain": (1, -1)}  # "other weather": the side that bends, and whether pollution rises (1) or falls (-1)
 WINDOWS = {"PM10": 14, "PM2.5": 7, "NO2": 7}  # days, as in the fit (MODEL.md)
 PROCESSES = 3  # each needs a few GB of memory
 
@@ -78,9 +85,11 @@ def one_case(case):
     calendar, past = json.loads((main_model.PROJECT / "analysis" / "contest.json").read_text())[name]
     rows = main_model.load()[name].drop(columns="y")  # the real pollution is thrown away here
     random = np.random.default_rng([SEED, main_model.POLLUTANTS.index(name), KINDS.index(kind)])
-    layer = rows["log_boundary_layer"]
-    z = ((layer - layer.mean()) / layer.std()).to_numpy()
-    curve = {"straight lines": 0 * z, "curve": 0.02 * z**2, "bend": 0.12 * np.maximum(0, -0.5 - z)}[kind]
+    units = lambda column: ((rows[column] - rows[column].mean()) / rows[column].std()).to_numpy()
+    z = units("log_boundary_layer")
+    curve = {"straight lines": 0 * z, "curve": 0.02 * z**2, "bend": 0.12 * np.maximum(0, -0.5 - z),
+             "other weather": sum(sign * 0.06 * np.maximum(0, side * units(column) - 0.5)
+                                  for column, (side, sign) in BENDS.items())}[kind]
     rows["curve"] = curve
     cold = rows["cold_half"].to_numpy()
     day = (rows["day"] - main_model.FIRST).dt.days.to_numpy()
@@ -109,7 +118,8 @@ def main():
     sets = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     enough = int(np.ceil(0.9 * sets))
     failed = 0
-    cases = [(name, kind, sets) for name in main_model.POLLUTANTS for kind in KINDS]
+    kinds = sys.argv[2:] or KINDS
+    cases = [(name, kind, sets) for name in main_model.POLLUTANTS for kind in kinds]
     print(f"SIMULATED pollution, true b -5.00%, {sets} data sets of each kind, {REPEATS} bootstrap copies", flush=True)
     with ProcessPoolExecutor(PROCESSES) as pool:
         for name, kind, b, verdicts, margin, seconds in pool.map(one_case, cases):

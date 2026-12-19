@@ -1309,7 +1309,13 @@ What the writeup says for each verdict (a technical default of the AI):
 - *different*: *b* changes if the weather can bend, and by how much.
 
 **Not the answer:** whatever the verdict, the main model stays the only one that
-gives the answer and the only one tested on the locked test set.
+gives the answer and the only one tested on the locked test set. Confirmed by
+the student on 2026-12-19, before any fit, after asking why the squares were
+not in the main model (not chosen: putting them in the main model of all three
+pollutants; a contest on the 2024-25 scores, pollutant by pollutant). The
+reasons: squares of the inputs are not in the course book, the model stays
+easier to explain in two pages, the tests already made stay valid, and the
+writeup shows both *b* anyway.
 
 **What it does not see:** curves in the past days or in the calendar, and two
 inputs that act together (altitude × boundary layer is already in the main
@@ -1340,9 +1346,24 @@ right model is the main model with the true curve as one more column):
 With straight lines, "close" needed a margin of 0.5 to 0.7 points on average,
 so 1 point leaves room. With the bend, which is not a square, the squares stay
 0.3 to 0.4 points short of the right model: they follow it, but not exactly.
-*What the test does not show:* only curves in the boundary layer were tried,
-and both move the main model's *b* by 2 to 3 points; smaller ones may end in
-"cannot tell".
+
+**One more kind, added on the same day** after the student asked about curves
+in the other columns: the boundary layer is straight, and temperature, wind,
+humidity, pressure and rain all bend (a slope of 0.06 beyond half a unit, on
+one side each; fixed before its first run, with the same rules).
+
+| Pollutant | Right model | Main model | With the squares | Verdicts |
+| --- | --- | --- | --- | --- |
+| PM10 | −5.86% | −6.06% | −6.30% | cannot tell 19, close 1 |
+| PM2.5 | −5.48% | −5.76% | −5.88% | cannot tell 19, close 1 |
+| NO₂ | −5.00% | −5.20% | −5.42% | cannot tell 20 |
+
+The rules pass, but here the squares do not help: the main model is only 0.2 to
+0.3 points off, and the squares 0.4. So the straight lines matter for *b*
+mostly when the boundary layer bends, **"cannot tell" is not an alarm**, and the
+squares are not always closer to the right *b*.
+*What the test does not show:* each kind is one made-up world, with one shape
+and one size of the curves; others could give other numbers.
 
 ## Check with a small neural network (tried, not used)
 
