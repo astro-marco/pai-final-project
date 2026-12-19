@@ -190,10 +190,11 @@ on SIMULATED pollution):
 | File | What it holds |
 |---|---|
 | `analysis/main_model.py` | the main model, the one that answers the question: its columns, the formula for the parameters, the score, the contest |
-| `analysis/uncertainty.py` | how sure we are of *b*: the block bootstrap and the window length |
+| `analysis/uncertainty.py` | how sure we are of *b*: the block bootstrap, the window length, and the comparison of two *b* |
 | `analysis/results.py` | the commands: `contest`, `weather`, `fit` (computes and saves *b* and every check) and `show` |
-| `analysis/check_network.py` | the check with the small neural network: `run` (computes and saves the nine *b*, without printing them) and `show` |
+| `analysis/check_network.py` | the check with the small neural network: tried, replaced on 2026-12-19, not run on the real pollution |
 | `analysis/test_main_model.py` | the test of the main model on SIMULATED pollution |
+| `analysis/test_squares.py` | the test of the check with the squares of the weather, on SIMULATED pollution |
 | `analysis/test_check_network.py` | the test of the network check on SIMULATED pollution |
 
 ## Saving the result
@@ -1279,7 +1280,77 @@ range of the day before is widened. For PM10 two things changed at once
 (the window, now 14 days instead of 56, and the four yes/no), so this test
 cannot say which one moved the count from 131 to 137.
 
-## Check with a small neural network
+## Check with the squares of the weather
+
+Decided by the student on 2026-12-19, before any fit (the last point of the
+review; not chosen: taking the networks out and putting nothing in their
+place; keeping the networks). It asks what the networks asked: the main model
+uses straight lines only, so would *b* change if the weather could bend?
+
+**How.** The main model is fitted a second time with ten more columns: the
+squares of temperature, wind, rain, boundary layer (its logarithm), humidity
+and pressure from ERA5, and of temperature, wind, rain and humidity measured
+nearby, each in standard units. A column and its square together make a curve.
+The two wind directions and altitude × boundary layer get no square.
+Everything else is the same: rows, calendar, past days, winter baseline, *σ*,
+windows of the bootstrap.
+
+**How the two *b* are compared.** With the rules the student had already
+chosen for the networks (see the next section): the same bootstrap copies for
+both, a margin of 1 percentage point, and four verdicts, after Jaeger 2026.
+What the writeup says for each verdict (a technical default of the AI):
+
+- *close*: the straight lines are good enough for *b*; letting the weather
+  bend moves it by less than 1 point;
+- *close but detectably different*: the same, and that the small difference is
+  real;
+- *cannot tell*: the data cannot say, with the smallest margin that would have
+  given "close";
+- *different*: *b* changes if the weather can bend, and by how much.
+
+**Not the answer:** whatever the verdict, the main model stays the only one that
+gives the answer and the only one tested on the locked test set.
+
+**What it does not see:** curves in the past days or in the calendar, and two
+inputs that act together (altitude × boundary layer is already in the main
+model). The networks took those inputs too.
+
+**Where:** in `results.py fit`, with the other checks; `compare` is in
+`uncertainty.py`.
+
+**Test on SIMULATED pollution** (2026-12-19, `analysis/test_squares.py`; the
+real inputs and record of restrictions of each pollutant, a true *b* of −5%,
+20 data sets of each kind; the rules for passing were written in the test
+before its first run on the three pollutants, but PM2.5 had been tried before).
+**All the rules pass**, for the three pollutants (means of 20 data sets; the
+right model is the main model with the true curve as one more column):
+
+| Pollutant | Made-up pollution | Right model | Main model | With the squares | Verdicts |
+| --- | --- | --- | --- | --- | --- |
+| PM10 | straight lines | −5.02% | −5.02% | −5.05% | close 20 of 20 |
+| PM10 | curve in the boundary layer, 0.02·*z*² | −5.29% | −3.30% | −5.25% | different 20 of 20 |
+| PM10 | bend in the boundary layer, below *z* = −0.5 | −4.99% | −2.19% | −4.58% | different 20 of 20 |
+| PM2.5 | straight lines | −4.48% | −4.48% | −4.45% | close 20 of 20 |
+| PM2.5 | curve | −5.10% | −2.90% | −5.05% | different 20 of 20 |
+| PM2.5 | bend | −5.24% | −2.24% | −4.93% | different 20 of 20 |
+| NO₂ | straight lines | −4.72% | −4.72% | −4.66% | close 20 of 20 |
+| NO₂ | curve | −5.20% | −3.10% | −5.23% | different 20 of 20 |
+| NO₂ | bend | −4.96% | −2.11% | −4.55% | different 20 of 20 |
+
+With straight lines, "close" needed a margin of 0.5 to 0.7 points on average,
+so 1 point leaves room. With the bend, which is not a square, the squares stay
+0.3 to 0.4 points short of the right model: they follow it, but not exactly.
+*What the test does not show:* only curves in the boundary layer were tried,
+and both move the main model's *b* by 2 to 3 points; smaller ones may end in
+"cannot tell".
+
+## Check with a small neural network (tried, not used)
+
+**Replaced on 2026-12-19, before any fit, by the squares of the weather** (see
+the section above). It was never run on the real pollution and is not part of
+the results. The rules and the tests below stay as they were written, as a
+record of what was tried; the tests were made before the four columns for
+school closures and 1 January were added, and were not run again after.
 
 Decided by the student on 2026-12-11, before any fit (option 2 of 3). The main
 model uses straight lines only. On days *without* restrictions (fitted on
@@ -1349,7 +1420,7 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
     + 1), and "detectably different" if p ≤ 0.05. The writeup gives the same
     test as a window: centred on *d*, the same width on both sides (the
     951st of the 1,000 distances |*d*\* − *d*|), which leaves zero out
-    exactly when p ≤ 0.05. `compare` in `check_network.py`; its test checks
+    exactly when p ≤ 0.05. `compare`, now in `uncertainty.py`; its test checks
     the four verdicts, a lopsided bell where the old way and his disagree,
     and p counted by hand on four copies.
 - **Δ = 1 percentage point, the same for the three pollutants** (decided by
@@ -1607,7 +1678,8 @@ learning"; Farrell, Liang and Misra 2021, Econometrica):
     of 1 point says little. The result that stays is the same: the networks
     get closer to the right *b* than the main model with the curve, but not
     within 1 point.
-- **The check is not run on the real data until the student says so.**
+- **The check was never run on the real data** (until 2026-12-19 it waited
+  for the student's word; then it was replaced).
   Sources read on 2026-12-14 for the choices above: Jaeger 2026 (IZA DP
   18851, a working paper, not yet peer-reviewed) proposes, for estimates
   made on the same data, a bootstrap that computes all of them on each
@@ -1723,8 +1795,14 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
   2026-12-19, one sentence in the writeup (see "The final test").
 - ~~B4, how the guesses are judged~~: decided on 2026-12-19, with the range
   and no share (see "Comparison with the student's guess").
-- What to simplify (the network check): still open, for the student to decide
-  before the first fit.
+- ~~What to simplify (the network check)~~: decided on 2026-12-19, replaced
+  by the squares of the weather; the networks are named in the writeup only if
+  there is space (see "Check with the squares of the weather"). With this, all
+  the points to decide before the first fit are decided.
+- Three smaller suggestions of the review are about the writing, so they wait
+  for the PDF: one small table for the checks instead of one line each; the
+  ranges with 7-, 14- and 28-day windows only on GitHub; a short page on GitHub
+  with the final model.
 
 ## Extras not done
 
@@ -1786,11 +1864,14 @@ extra that is not done in time is named as not done.
 - **One line each:** calibration at the other five thresholds; *b* from the
   same-day model; *b* with the reconstructed weather alone and on days with all
   the measured weather; the warning check (the day before a restriction);
-  the check with the small neural networks (its verdicts, and what the test
-  on SIMULATED pollution showed); the check with
+  the check with the squares of the weather (its verdict for each pollutant);
+  the check with
   the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows; the
   test with fake restrictions (times out of 150 the range contained zero)
   and why the ranges are widened.
+- **Only if there is space** (the student's choice, 2026-12-19): one line on
+  the small neural networks, tried on SIMULATED pollution, where they could
+  never decide, and so replaced by the squares.
 - **On GitHub, linked from the PDF:** all the details and full numbers.
 
 ## Limits to state in the writeup (found in the audit of 2026-12-09)
@@ -1832,6 +1913,9 @@ extra that is not done in time is named as not done.
 - **Extras not done** (added on 2026-12-16): one *b* per region, the two
   terms for heating bans and traffic ban, Lombardy with a rebuilt record
   (see "Extras not done").
+- **Curves outside the weather** (added on 2026-12-19): the check with the
+  squares lets only the weather bend, so a curve in the past days or in the
+  calendar would not be seen.
 - **School calendars** (added on 2026-12-18): the closures decided by each
   school and the extraordinary closures for bad weather are not in the
   model (see "School closures and New Year's Day").

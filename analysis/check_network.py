@@ -1,5 +1,9 @@
 """The check with a small neural network: MODEL.md, "Check with a small neural network".
 
+NOT USED FOR THE ANSWER, and not run on the real pollution: on SIMULATED pollution it answered
+"cannot tell" 24 times out of 24, and on 2026-12-19, before any fit, the student replaced it with
+the squares of the weather (MODEL.md, "Check with the squares of the weather"). Kept as tried.
+
     .venv/bin/python -I analysis/check_network.py run    # trains, computes the nine b and saves them, without printing them
     .venv/bin/python -I analysis/check_network.py show   # prints the last saved result (shows b)
 
@@ -52,14 +56,12 @@ import pandas as pd  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from main_model import FIRST, LAST, PROJECT, design, load, percent, score, solve, sums  # noqa: E402
 from results import data_used, estimate, new_run, save, saved_runs  # noqa: E402
-from uncertainty import REPEATS, SEED, bootstrap, daily_sums  # noqa: E402
+from uncertainty import DELTA, REPEATS, SEED, bootstrap, compare, daily_sums  # noqa: E402
 
 # ------------------------------------------------ the rules decided by the student (MODEL.md)
 SIZES = (2, 8, 32)  # neurons in the one hidden layer
 MEMBERS = 5  # networks for each case, their predictions averaged
 GAP = 56  # days before and after the season predicted that are not used to train for it
-DELTA = 1.0  # percentage points: "close" if 95% of the distances between the two b are below it
-ALPHA = 0.05  # "detectably different" if the p-value of the equality test is this or less (Jaeger 2026)
 VERSIONS = ("network", "network + straight lines")  # "Best" keeps the one that predicts better
 
 # ------------------------------------------ technical details of the AI (MODEL.md, fixed before training)
@@ -329,35 +331,7 @@ def one_case(case):
     return case, rows, predict(weights, x[rows], instrument[rows], cold[rows], kind), best_pass, best_score
 
 
-# --------------------------------------------------------------------- the comparison
-
-def compare(main_weight, main_values, network_weight, network_values, delta=DELTA, alpha=ALPHA):
-    """The verdict on one pair, from the same bootstrap copies (MODEL.md, following Jaeger 2026).
-
-    The difference is the main b minus the network's b, in percentage points, found on the data
-    and on each copy. "Close" (Jaeger's minimum equivalence bound): 95% of the copies' distances
-    from zero are below delta. "Detectably different" (Jaeger's range test of equality; for two
-    estimates the range is their distance): the copies are moved so that they are centred on zero,
-    and p = (1 + copies at least as far from the difference found as it is from zero) / (copies + 1)
-    is alpha or less. The window is the same test drawn as a range: centred on the difference
-    found, the same width on both sides, and it leaves zero out exactly when p is alpha or less.
-    The smallest delta that would have given "close" is always given.
-    """
-    found = float(percent(main_weight) - percent(network_weight))
-    difference = percent(np.asarray(main_values)) - percent(np.asarray(network_values))
-    smallest = float(np.quantile(np.abs(difference), 0.95, method="inverted_cdf"))
-    distance = np.sort(np.abs(difference - found))
-    p_value = (1 + int(np.sum(distance >= abs(found)))) / (len(distance) + 1)
-    allowed = int(np.floor(alpha * (len(distance) + 1) - 1))  # copies as far as that, at most, for p <= alpha
-    width = float(distance[-allowed - 1]) if allowed >= 0 else np.inf
-    close, different = smallest < delta, p_value <= alpha
-    assert different == (abs(found) > width)
-    verdict = {(True, False): "close", (True, True): "close but detectably different",
-               (False, False): "cannot tell", (False, True): "different"}[(close, different)]
-    return {"verdict": verdict, "smallest_delta_for_close": round(smallest, 3),
-            "difference_points": round(found, 3), "equality_p_value": round(p_value, 4),
-            "difference_low_points": round(found - width, 3), "difference_high_points": round(found + width, 3)}
-
+# ------------------------------------------------------------------------ the check
 
 def season_score(prediction, target, kind, cold):
     """Mean score (log10 likelihood) of predictions of seasons the networks have not seen.

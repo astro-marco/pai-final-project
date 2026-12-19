@@ -26,19 +26,20 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from main_model import (FIRST, PROJECT, WEATHERS, contest, design, load, percent,  # noqa: E402
                         solve, sums, within_day)
-from uncertainty import REPEATS, SEED, bootstrap, daily_sums, window_length  # noqa: E402
+from uncertainty import DELTA, REPEATS, SEED, bootstrap, compare, daily_sums, window_length  # noqa: E402
 
 GUESSES = {"PM10": (-15, 15, 75), "PM2.5": (-15, 5, 80), "NO2": (-20, 0, 65)}  # from, to, how sure
 
 
 def estimate(rows, calendar, past, extra=(), lengths=(), repeats=REPEATS, weather="C", way="B", seed=SEED,
-             window=None):
+             window=None, squares=False):
     """Fit the model; return b, its bootstrap values, and what is needed to describe them.
 
-    `way` is A, B or C, as at the top of main_model.py. `window` replaces the window length
+    `way` is A, B or C, as at the top of main_model.py. `squares` lets the weather bend (MODEL.md,
+    "Check with the squares of the weather"). `window` replaces the window length
     found by the rule, when the test with fake restrictions says so (MODEL.md).
     """
-    frame = design(rows, calendar, past, extra, weather, winter=way in "BC")
+    frame = design(rows, calendar, past, extra, weather, winter=way in "BC", squares=squares)
     x, y = frame.to_numpy(), rows["y"].to_numpy()
     cold = rows["cold_half"].to_numpy()
     day = (rows["day"] - FIRST).dt.days.to_numpy()
@@ -223,7 +224,7 @@ def run_fit():
         assert low_floor[name][["station", "day"]].equals(rows[["station", "day"]])
     saved = {"made": made.isoformat(timespec="seconds"), "code_commit": commit,
              "code_changed_since_commit": changed, "reason_for_a_new_run": reason, "made_with": data_used(),
-             "repeats": REPEATS, "seed": SEED,
+             "repeats": REPEATS, "seed": SEED, "margin_points": DELTA,
              "way": "B, winter baseline (MODEL.md)", "fake_restrictions_commit": fake["code_commit"],
              "fake_days_before_commit": days_before["code_commit"],
              "pollutants": {}}
@@ -253,6 +254,11 @@ def run_fit():
                          "the_range_is": judge(main["widened_by_fake_restrictions"], low, high)}
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
         checks["same day: one parameter for each day"] = summary(fit(rows, *combination, way="C"))
+        # The same rows, windows and seed, so the two b are compared copy by copy (MODEL.md).
+        bent = fit(rows, *combination, squares=True, window=result["length"])
+        checks["with the squares of the weather"] = {
+            **summary(bent), **compare(result["weight"], result["values"][result["length"]],
+                                       bent["weight"], bent["values"][result["length"]])}
         checks["only reconstructed weather"] = summary(fit(rows, *combination, weather="A"))
         checks["only days with all the measured weather"] = summary(
             fit(rows[rows["complete"]].reset_index(drop=True), *combination))
@@ -320,6 +326,11 @@ def run_show():
         print("  the checks below: their ranges are not widened, so compare them with the one before widening")
         for label, check in part["checks"].items():
             line("check, " + label, check)
+            if "verdict" in check:
+                print(f"    against the main model: {check['verdict']} (difference {check['difference_points']:+.2f} points,"
+                      f" window {check['difference_low_points']:+.2f} to {check['difference_high_points']:+.2f},"
+                      f" p {check['equality_p_value']:.3f}; the margin is {saved['margin_points']:g} point,"
+                      f" close from {check['smallest_delta_for_close']:.2f})")
             if "widened_by_fake_days_before" in check:
                 w = check["widened_by_fake_days_before"]
                 print(f"    range widened {w['factor']:.2f} times, as the fake days before spread:"

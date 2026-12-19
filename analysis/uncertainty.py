@@ -10,10 +10,12 @@ range. The window length comes from the data (window_length).
 import numpy as np
 import pandas as pd
 
-from main_model import DAYS, FIRST, LAST
+from main_model import DAYS, FIRST, LAST, percent
 
 REPEATS = 1000
 SEED = 2026
+DELTA = 1.0  # percentage points: "close" if 95% of the distances between two b are below it
+ALPHA = 0.05  # "detectably different" if the p-value of the equality test is this or less (Jaeger 2026)
 
 
 def one_lag(series, lag):
@@ -153,3 +155,33 @@ def bootstrap(daily, length, column=0, repeats=REPEATS, seed=SEED, chunk=100):
         XX[:, :, lower[0], lower[1]] = XX[:, :, lower[1], lower[0]]
         values.append(solve_many(XX, XY, YY, N)[0][:, column])
     return np.concatenate(values)
+
+
+# ------------------------------------------------- comparing two b (MODEL.md, after Jaeger 2026)
+
+def compare(main_weight, main_values, other_weight, other_values, delta=DELTA, alpha=ALPHA):
+    """The verdict on one pair, from the same bootstrap copies (MODEL.md, following Jaeger 2026).
+
+    The difference is the main b minus the other model's b, in percentage points, found on the data
+    and on each copy. "Close" (Jaeger's minimum equivalence bound): 95% of the copies' distances
+    from zero are below delta. "Detectably different" (Jaeger's range test of equality; for two
+    estimates the range is their distance): the copies are moved so that they are centred on zero,
+    and p = (1 + copies at least as far from the difference found as it is from zero) / (copies + 1)
+    is alpha or less. The window is the same test drawn as a range: centred on the difference
+    found, the same width on both sides, and it leaves zero out exactly when p is alpha or less.
+    The smallest delta that would have given "close" is always given.
+    """
+    found = float(percent(main_weight) - percent(other_weight))
+    difference = percent(np.asarray(main_values)) - percent(np.asarray(other_values))
+    smallest = float(np.quantile(np.abs(difference), 0.95, method="inverted_cdf"))
+    distance = np.sort(np.abs(difference - found))
+    p_value = (1 + int(np.sum(distance >= abs(found)))) / (len(distance) + 1)
+    allowed = int(np.floor(alpha * (len(distance) + 1) - 1))  # copies as far as that, at most, for p <= alpha
+    width = float(distance[-allowed - 1]) if allowed >= 0 else np.inf
+    close, different = smallest < delta, p_value <= alpha
+    assert different == (abs(found) > width)
+    verdict = {(True, False): "close", (True, True): "close but detectably different",
+               (False, False): "cannot tell", (False, True): "different"}[(close, different)]
+    return {"verdict": verdict, "smallest_delta_for_close": round(smallest, 3),
+            "difference_points": round(found, 3), "equality_p_value": round(p_value, 4),
+            "difference_low_points": round(found - width, 3), "difference_high_points": round(found + width, 3)}

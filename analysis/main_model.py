@@ -40,6 +40,10 @@ WEATHERS = {
     "A": WEATHER,
     "C": WEATHER + [f"local_{name}" for name in ("temperature", "wind", "rain", "humidity")],
 }
+# The columns whose squares enter the check "the weather can bend" (MODEL.md, "Check with the
+# squares of the weather"): a square next to its column turns a straight line into a curve.
+SQUARED = [name for name in WEATHERS["C"]
+           if name not in ("wind_from_east", "wind_from_north", "altitude_x_boundary_layer")]
 # The school closures and 1 January (fireworks) were added by the student's choice of
 # 2026-12-18, before any fit (MODEL.md, "School closures and New Year's Day").
 OTHERS = ["holiday", "saturday", "strike", "years", "extraordinary",
@@ -51,8 +55,11 @@ PASTS = {
 }
 
 
-def design(rows, calendar, past, extra=(), weather="C", winter=False):
-    """The columns of the model, one for each parameter except the two sigmas."""
+def design(rows, calendar, past, extra=(), weather="C", winter=False, squares=False):
+    """The columns of the model, one for each parameter except the two sigmas.
+
+    `squares` adds the squares of the SQUARED columns, in standard units (weather C only).
+    """
     past = PASTS[past]
     if rows["pollutant"].iloc[0] != "PM10":
         past = past + ["pm10_" + name for name in past]
@@ -62,6 +69,8 @@ def design(rows, calendar, past, extra=(), weather="C", winter=False):
     keep = ["P", *extra]
     numbers = numbers.sub(numbers.mean().where(~numbers.columns.isin(keep), 0.0))
     parts = [numbers]
+    if squares:
+        parts.append(((numbers[SQUARED] / numbers[SQUARED].std()) ** 2).add_prefix("square_"))
     for name in CALENDARS[calendar]:
         if name == "heating":
             parts.append(rows[["heating"]].astype(float))
