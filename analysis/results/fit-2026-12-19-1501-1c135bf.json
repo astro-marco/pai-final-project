@@ -1,0 +1,357 @@
+{
+  "made": "2026-12-19T15:01:32",
+  "code_commit": "1c135bf",
+  "code_changed_since_commit": false,
+  "reason_for_a_new_run": null,
+  "made_with": {
+    "data_sha256": {
+      "table.parquet": "1344c94f3a8e763f2c597d0e3a020de5ef249f256076a5f1ea164ccc8367a4fc",
+      "table-floor-0.37.parquet": "10b57262c33c2474a733e4e6b1060a7f0cf7da77d148602b800bc967cfb18736",
+      "measured-weather.parquet": "023e4842dad6d640f0f89e82081264560d3d6c9573effb4e4d4b3bed8534bb06"
+    },
+    "python": "3.10.5",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1"
+  },
+  "repeats": 1000,
+  "seed": 2026,
+  "margin_points": 1.0,
+  "way": "B, winter baseline (MODEL.md)",
+  "fake_restrictions_commit": "8dab23d",
+  "fake_days_before_commit": "0e5c6b5",
+  "pollutants": {
+    "PM10": {
+      "calendar": "D",
+      "past_days": "seven days and the week before",
+      "result": {
+        "effect_percent": 1.419,
+        "low_percent": -2.453,
+        "high_percent": 6.183,
+        "rows": 102256,
+        "window_days": 14,
+        "N_days_by_station": 1,
+        "N_days_all_stations_together": 3,
+        "N_over_56": false,
+        "rows_raised_to_1": 399,
+        "window_from_the_rule_days": 7,
+        "window_from_fake_restrictions": 14,
+        "sigma_cold": 0.1728,
+        "sigma_warm": 0.1344,
+        "widened_by_fake_restrictions": {
+          "factor": 1.075,
+          "low_percent": -2.738,
+          "high_percent": 6.55
+        },
+        "guess": {
+          "from_percent": -15,
+          "to_percent": 15,
+          "how_sure_percent": 75,
+          "the_range_is": "all inside"
+        }
+      },
+      "checks": {
+        "windows of 7 days": {
+          "effect_percent": 1.419,
+          "low_percent": -2.605,
+          "high_percent": 5.856,
+          "rows": 102256,
+          "window_days": 7
+        },
+        "windows of 14 days": {
+          "effect_percent": 1.419,
+          "low_percent": -2.453,
+          "high_percent": 6.183,
+          "rows": 102256,
+          "window_days": 14
+        },
+        "windows of 28 days": {
+          "effect_percent": 1.419,
+          "low_percent": -2.706,
+          "high_percent": 6.056,
+          "rows": 102256,
+          "window_days": 28
+        },
+        "same day: one parameter for each day": {
+          "effect_percent": 2.627,
+          "low_percent": 0.029,
+          "high_percent": 5.736,
+          "rows": 102256,
+          "window_days": 14
+        },
+        "with the squares of the weather": {
+          "effect_percent": 2.434,
+          "low_percent": -1.442,
+          "high_percent": 6.878,
+          "rows": 102256,
+          "window_days": 14,
+          "verdict": "cannot tell",
+          "smallest_delta_for_close": 2.347,
+          "difference_points": -1.015,
+          "equality_p_value": 0.2158,
+          "difference_low_points": -2.673,
+          "difference_high_points": 0.644
+        },
+        "only reconstructed weather": {
+          "effect_percent": 1.816,
+          "low_percent": -2.074,
+          "high_percent": 6.514,
+          "rows": 102256,
+          "window_days": 14
+        },
+        "only days with all the measured weather": {
+          "effect_percent": 0.918,
+          "low_percent": -2.905,
+          "high_percent": 5.566,
+          "rows": 92724,
+          "window_days": 14
+        },
+        "floor of 0.37": {
+          "effect_percent": 1.683,
+          "low_percent": -2.268,
+          "high_percent": 6.51,
+          "rows": 102256,
+          "window_days": 14
+        },
+        "without the new instruments": {
+          "effect_percent": 1.353,
+          "low_percent": -2.478,
+          "high_percent": 6.05,
+          "rows": 99933,
+          "window_days": 14
+        },
+        "warning check, the day before a restriction starts": {
+          "effect_percent": 4.646,
+          "low_percent": -1.802,
+          "high_percent": 11.391,
+          "rows": 102022,
+          "window_days": 14,
+          "alarm": "none",
+          "alarm_decided_by": "the 95% range",
+          "windows_tested_by_fake_days_before": [
+            14
+          ]
+        }
+      }
+    },
+    "PM2.5": {
+      "calendar": "D",
+      "past_days": "seven days and the week before",
+      "result": {
+        "effect_percent": 0.017,
+        "low_percent": -4.879,
+        "high_percent": 5.497,
+        "rows": 55581,
+        "window_days": 7,
+        "N_days_by_station": 1,
+        "N_days_all_stations_together": 3,
+        "N_over_56": false,
+        "rows_raised_to_1": 452,
+        "window_from_the_rule_days": 7,
+        "window_from_fake_restrictions": "rule",
+        "sigma_cold": 0.1857,
+        "sigma_warm": 0.1564,
+        "widened_by_fake_restrictions": {
+          "factor": 1.081,
+          "low_percent": -5.266,
+          "high_percent": 5.955
+        },
+        "guess": {
+          "from_percent": -15,
+          "to_percent": 5,
+          "how_sure_percent": 80,
+          "the_range_is": "partly inside"
+        }
+      },
+      "checks": {
+        "windows of 7 days": {
+          "effect_percent": 0.017,
+          "low_percent": -4.879,
+          "high_percent": 5.497,
+          "rows": 55581,
+          "window_days": 7
+        },
+        "windows of 14 days": {
+          "effect_percent": 0.017,
+          "low_percent": -4.576,
+          "high_percent": 5.955,
+          "rows": 55581,
+          "window_days": 14
+        },
+        "windows of 28 days": {
+          "effect_percent": 0.017,
+          "low_percent": -5.136,
+          "high_percent": 5.696,
+          "rows": 55581,
+          "window_days": 28
+        },
+        "same day: one parameter for each day": {
+          "effect_percent": 0.615,
+          "low_percent": -2.506,
+          "high_percent": 3.835,
+          "rows": 55581,
+          "window_days": 7
+        },
+        "with the squares of the weather": {
+          "effect_percent": 2.11,
+          "low_percent": -2.68,
+          "high_percent": 7.626,
+          "rows": 55581,
+          "window_days": 7,
+          "verdict": "different",
+          "smallest_delta_for_close": 3.627,
+          "difference_points": -2.093,
+          "equality_p_value": 0.045,
+          "difference_low_points": -4.139,
+          "difference_high_points": -0.048
+        },
+        "only reconstructed weather": {
+          "effect_percent": 0.299,
+          "low_percent": -4.928,
+          "high_percent": 5.992,
+          "rows": 55581,
+          "window_days": 7
+        },
+        "only days with all the measured weather": {
+          "effect_percent": 0.147,
+          "low_percent": -4.707,
+          "high_percent": 5.702,
+          "rows": 53451,
+          "window_days": 7
+        },
+        "floor of 0.37": {
+          "effect_percent": 0.167,
+          "low_percent": -4.969,
+          "high_percent": 5.794,
+          "rows": 55581,
+          "window_days": 7
+        },
+        "without the new instruments": {
+          "effect_percent": 0.123,
+          "low_percent": -4.723,
+          "high_percent": 5.647,
+          "rows": 53614,
+          "window_days": 7
+        },
+        "warning check, the day before a restriction starts": {
+          "effect_percent": 1.221,
+          "low_percent": -5.797,
+          "high_percent": 8.908,
+          "rows": 55435,
+          "window_days": 7,
+          "alarm": "none",
+          "alarm_decided_by": "the 95% range",
+          "windows_tested_by_fake_days_before": [
+            7
+          ]
+        }
+      }
+    },
+    "NO2": {
+      "calendar": "D",
+      "past_days": "seven days and the week before",
+      "result": {
+        "effect_percent": -3.055,
+        "low_percent": -4.825,
+        "high_percent": -1.123,
+        "rows": 101379,
+        "window_days": 7,
+        "N_days_by_station": 1,
+        "N_days_all_stations_together": 4,
+        "N_over_56": false,
+        "rows_raised_to_1": 522,
+        "window_from_the_rule_days": 7,
+        "window_from_fake_restrictions": "rule",
+        "sigma_cold": 0.103,
+        "sigma_warm": 0.0949,
+        "widened_by_fake_restrictions": {
+          "factor": 1.006,
+          "low_percent": -4.836,
+          "high_percent": -1.111
+        },
+        "guess": {
+          "from_percent": -20,
+          "to_percent": 0,
+          "how_sure_percent": 65,
+          "the_range_is": "all inside"
+        }
+      },
+      "checks": {
+        "windows of 7 days": {
+          "effect_percent": -3.055,
+          "low_percent": -4.825,
+          "high_percent": -1.123,
+          "rows": 101379,
+          "window_days": 7
+        },
+        "windows of 14 days": {
+          "effect_percent": -3.055,
+          "low_percent": -4.586,
+          "high_percent": -1.098,
+          "rows": 101379,
+          "window_days": 14
+        },
+        "windows of 28 days": {
+          "effect_percent": -3.055,
+          "low_percent": -4.637,
+          "high_percent": -0.99,
+          "rows": 101379,
+          "window_days": 28
+        },
+        "same day: one parameter for each day": {
+          "effect_percent": -1.818,
+          "low_percent": -3.311,
+          "high_percent": -0.378,
+          "rows": 101379,
+          "window_days": 7
+        },
+        "with the squares of the weather": {
+          "effect_percent": -1.76,
+          "low_percent": -3.622,
+          "high_percent": 0.19,
+          "rows": 101379,
+          "window_days": 7,
+          "verdict": "different",
+          "smallest_delta_for_close": 1.684,
+          "difference_points": -1.295,
+          "equality_p_value": 0.001,
+          "difference_low_points": -1.841,
+          "difference_high_points": -0.75
+        },
+        "only reconstructed weather": {
+          "effect_percent": -2.89,
+          "low_percent": -4.747,
+          "high_percent": -1.018,
+          "rows": 101379,
+          "window_days": 7
+        },
+        "only days with all the measured weather": {
+          "effect_percent": -2.734,
+          "low_percent": -4.488,
+          "high_percent": -0.861,
+          "rows": 92576,
+          "window_days": 7
+        },
+        "floor of 0.37": {
+          "effect_percent": -3.175,
+          "low_percent": -4.976,
+          "high_percent": -1.255,
+          "rows": 101379,
+          "window_days": 7
+        },
+        "warning check, the day before a restriction starts": {
+          "effect_percent": -2.17,
+          "low_percent": -4.733,
+          "high_percent": 0.4,
+          "rows": 101147,
+          "window_days": 7,
+          "alarm": "none",
+          "alarm_decided_by": "the 95% range",
+          "windows_tested_by_fake_days_before": [
+            7
+          ]
+        }
+      }
+    }
+  }
+}
