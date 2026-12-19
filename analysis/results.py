@@ -240,8 +240,8 @@ def run_fit():
         main["window_from_the_rule_days"] = int(result["rule_length"])
         main["window_from_fake_restrictions"] = windows[name]
         main["sigma_cold"], main["sigma_warm"] = (round(float(v), 4) for v in result["sigma"][::-1])
-        # A second, wider range next to the main one, never in its place, for all three pollutants,
-        # whether or not the range passed the test (decided by the student on 2026-12-19).
+        # The range of the writeup, for all three pollutants, whether or not the range passed the
+        # test (decided by the student on 2026-12-19). The one before widening stays in the file.
         main["widened_by_fake_restrictions"] = widened(result, widening(fake["pollutants"][name]))
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
         checks["same day: one parameter for each day"] = summary(fit(rows, *combination, way="C"))
@@ -295,7 +295,10 @@ def run_show():
     for name, part in saved["pollutants"].items():
         r = part["result"]
         print(f"\n{name}: calendar {part['calendar']}, {part['past_days']}; {saved['way']}")
-        line("effect of one day of restriction", r)
+        w = r["widened_by_fake_restrictions"]
+        line("effect of one day of restriction", {**r, "low_percent": w["low_percent"], "high_percent": w["high_percent"]})
+        print(f"    the range of the writeup: widened {w['factor']:.3f} times, as the fake restrictions spread"
+              f" (before widening, for GitHub: {r['low_percent']:+.1f}% to {r['high_percent']:+.1f}%)")
         g = r["guess"]
         print(f"  the student was {g['how_sure_percent']}% sure of {g['from_percent']}% to {g['to_percent']}%:"
               f" {g['share_of_values_inside_percent']:.0f}% of the values are inside")
@@ -306,10 +309,7 @@ def run_show():
               f" rows raised to 1 µg/m³: {r['rows_raised_to_1']}")
         print(f"  windows: {r['window_days']} days (the rule found {r['window_from_the_rule_days']};"
               f" the test with fake restrictions says: {r['window_from_fake_restrictions']})")
-        if "widened_by_fake_restrictions" in r:
-            w = r["widened_by_fake_restrictions"]
-            print(f"  range widened {w['factor']:.2f} times, as the fake restrictions spread:"
-                  f" {w['low_percent']:+.1f}% to {w['high_percent']:+.1f}%")
+        print("  the checks below: their ranges are not widened, so compare them with the one before widening")
         for label, check in part["checks"].items():
             line("check, " + label, check)
             if "widened_by_fake_days_before" in check:

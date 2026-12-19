@@ -1008,6 +1008,20 @@ now in use, and never below 1 (`widening` in `results.py`):
 | PM2.5 | 7 days | 138 of 150 (92%) | **1.081** times |
 | NO₂ | 7 days | 140 of 150 (93%) | **1.006** times |
 
+**Changed by the student later on 2026-12-19, before any fit: one range only.**
+The student asked whether two ranges side by side are good practice; the AI,
+which had advised them, agreed that they are not: the reader does not know
+which one to believe. The writeup gives **only the widened range**, in the
+figure and in the text, with one line that says why (not chosen: only the
+range before widening, with a line among the limits; both). It is meant to
+be a 95% range, like the one before widening, which behaves more like 90% for
+PM10. On the 150 fake calendars the widened range contains zero 139 times
+for PM10 (93%; 136 before), 139 for PM2.5 (138 before) and 140 for NO₂ (the
+same): closer to 95%, and a range that is really 95% gives numbers like
+these by chance, but it is not proven to be 95%. The range before widening
+stays in the result file and on GitHub. The ranges of the checks are not
+widened, so they are compared with the main one before widening.
+
 The rule still chooses the window. The warning check keeps its own rule of
 2026-12-17: its alarm uses a widened range only if the test with fake days
 before finds the 95% range too narrow, and now it does not. Tried `fit` and
@@ -1080,7 +1094,8 @@ The range is widened around *b*, in log₁₀ units, by 1.96 times the spread
 (standard deviation) of the 150 fake effects divided by the mean half width
 of their ranges with 56-day windows: 1.077 for PM10 (`widening` in
 `results.py`). It is only for PM10, the one pollutant that failed the test
-(changed on 2026-12-19: for all three, see above).
+(changed on 2026-12-19: for all three, and in place of the main range, see
+above).
 The factor is itself an estimate, from 150 fakes that are not independent.
 No check with one level per winter and no price columns: with four winters
 they could not tell the cause apart.
@@ -1617,7 +1632,8 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
 - ~~C2, the sources of the method~~: decided on 2026-12-18, added to
   `SOURCES.md` with what was read of each.
 - B2, the 150 tries that are not separate: on 2026-12-19 the student chose
-  the widened range for all three pollutants and the more careful words;
+  the widened range for all three pollutants, as the only one in the
+  writeup, and the more careful words;
   whether to run the test again with evenly spaced moves is open (see "Is
   the range as wide as it should be?").
 - A1, A2, B1, B3, B4 and what to simplify (the network check): still open,
@@ -1666,7 +1682,7 @@ extra that is not done in time is named as not done.
   test, the limits, the sources; the test with fake restrictions and why it
   led to the winter baseline (added on 2026-12-12, changed on 2026-12-13).
 - **Figure 1:** the effect of restrictions on the three pollutants, with
-  the ranges.
+  the ranges (the widened ones only, decided on 2026-12-19).
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
 - **One line each:** calibration at the other five thresholds; *b* from the
   same-day model; *b* with the reconstructed weather alone and on days with all
@@ -1675,7 +1691,7 @@ extra that is not done in time is named as not done.
   on SIMULATED pollution showed); the check with
   the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows; the
   test with fake restrictions (times out of 150 the range contained zero)
-  and the widened range of each pollutant.
+  and why the ranges are widened.
 - **On GitHub, linked from the PDF:** all the details and full numbers.
 
 ## Limits to state in the writeup (found in the audit of 2026-12-09)
@@ -1705,7 +1721,8 @@ extra that is not done in time is named as not done.
   restrictions PM10's contained zero 136 times out of 150 (about 90%, but
   between about 83% and 97%, because the tries are not separate), and the
   test asks for ranges about 8% wider for PM10 and PM2.5, so the writeup
-  also gives the widened range of each pollutant. Longer windows do not
+  gives the widened range of each pollutant, which may still not be exactly
+  95%. Longer windows do not
   help, so something slower than 56 days may be missing; with
   four winters the data cannot say what. The student's ideas: fuel and
   heating prices, the renewal of cars and boilers, Saharan dust.
