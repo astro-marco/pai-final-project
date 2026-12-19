@@ -66,21 +66,21 @@ def summary(result, length=None):
 
 
 def widening(part):
-    """How much wider the range should be, from the test with fake restrictions (MODEL.md).
+    """How much wider the range should be, from a test with fake restrictions (MODEL.md).
 
-    Only for a pollutant whose range stayed too narrow: 1.96 times the spread (standard
-    deviation) of the 150 fake effects, divided by the mean half width of their 95% ranges
-    with the window used, both in log10 units. None if the range passed the test.
+    1.96 times the spread (standard deviation) of the 150 fake effects, divided by the mean
+    half width of their 95% ranges with the window used, both in log10 units. Never below 1:
+    a range is never made narrower.
     """
-    decision = part["decision"]
-    if not decision["still_too_narrow"]:
-        return None
-    window = str(decision["window_to_use"])
+    window = part["decision"]["window_to_use"]
+    if window == "rule":  # the rule found the same window for all the fakes
+        (window,) = part["decision"]["rule_windows_seen"]
+    window = str(window)
     log = lambda value: np.log10(1 + np.asarray(value) / 100)
     effects = log([f["fake_effect_percent"] for f in part["each_fake"]])
     halves = (log([f["ranges"][window]["high_percent"] for f in part["each_fake"]])
               - log([f["ranges"][window]["low_percent"] for f in part["each_fake"]])) / 2
-    return float(1.96 * effects.std(ddof=1) / halves.mean())
+    return max(1.0, float(1.96 * effects.std(ddof=1) / halves.mean()))
 
 
 def widened(result, factor):
@@ -240,9 +240,9 @@ def run_fit():
         main["window_from_the_rule_days"] = int(result["rule_length"])
         main["window_from_fake_restrictions"] = windows[name]
         main["sigma_cold"], main["sigma_warm"] = (round(float(v), 4) for v in result["sigma"][::-1])
-        factor = widening(fake["pollutants"][name])
-        if factor:  # a second, wider range next to the main one, never in its place
-            main["widened_by_fake_restrictions"] = widened(result, factor)
+        # A second, wider range next to the main one, never in its place, for all three pollutants,
+        # whether or not the range passed the test (decided by the student on 2026-12-19).
+        main["widened_by_fake_restrictions"] = widened(result, widening(fake["pollutants"][name]))
         checks = {f"windows of {n} days": summary(result, n) for n in (7, 14, 28)}
         checks["same day: one parameter for each day"] = summary(fit(rows, *combination, way="C"))
         checks["only reconstructed weather"] = summary(fit(rows, *combination, weather="A"))
@@ -257,14 +257,15 @@ def run_fit():
         warning = summary(day_before)
         # If the test with fake days before found this range too narrow, the alarm is decided only
         # by the range widened by that test's own factor (decided by the student on 2026-12-17).
-        day_before_factor = widening(days_before["pollutants"][name])
-        if day_before_factor:
+        too_narrow = days_before["pollutants"][name]["decision"]["still_too_narrow"]
+        if too_narrow:
+            day_before_factor = widening(days_before["pollutants"][name])
             warning["widened_by_fake_days_before"] = widened(day_before, day_before_factor)
         used = warning.get("widened_by_fake_days_before", warning)
         # The rule of MODEL.md, "Warning check": only a whole range on one side counts.
         warning["alarm"] = ("above zero" if used["low_percent"] > 0 else
                             "below zero" if used["high_percent"] < 0 else "none")
-        warning["alarm_decided_by"] = "the widened range" if day_before_factor else "the 95% range"
+        warning["alarm_decided_by"] = "the widened range" if too_narrow else "the 95% range"
         # The windows the test with fake days before measured; show warns if this one is not among them.
         warning["windows_tested_by_fake_days_before"] = days_before["pollutants"][name]["decision"]["windows_seen"]
         checks["warning check, the day before a restriction starts"] = warning

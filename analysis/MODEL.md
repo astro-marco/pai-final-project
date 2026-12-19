@@ -949,7 +949,9 @@ Economics), in `test_fake_restrictions.py`:
 
 - If the range from the rule's window contains zero **at least 136 times out
   of 150**, the rule stays. Below 136 would happen less than once in 100 by
-  chance if the range were really 95%.
+  chance if the range were really 95% and the 150 tries were separate. They
+  are not: it is about 2 in 100 (review of 2026-12-18, point B2; see "The
+  150 tries are not separate" below).
 - If not, *b* and every check that uses the rule's window take the first of
   14, 28 and 56 days that is longer than the rule's window and passes. If
   none passes, 56 days, and the writeup says the range is still too narrow.
@@ -987,12 +989,57 @@ replaced the file; no real *b* was computed for its output or seen):
 | NO₂ | 140 | 145 | 142 | 142 | −0.02% | the rule's window stays |
 
 By the rule, PM10 now uses 14-day windows, and since it passes, `results.py
-fit` gives it no widened range (`widening` returns none). But the count
-moved by one try only: PM10's range still contains zero 133 to 136 times out
-of 150 (89% to 91%) whatever the window, as on 2026-12-14. Whether to keep
-the widened range for PM10 anyway is open, for the student, together with
-point B2 of the review of 2026-12-18 (the 150 tries are worth fewer than
-150 separate ones).
+fit` would have given it no widened range. But the count moved by one try
+only: PM10's range still contains zero 133 to 136 times out of 150 (89% to
+91%) whatever the window, as on 2026-12-14.
+
+**Decided by the student on 2026-12-19, before any fit: a widened range for
+all three pollutants**, next to the main one and never in its place, whether
+or not the range passed (not chosen: only for PM10, as on 2026-12-14; for
+none, as the rule says). The reason: how much wider the range should be did
+not change when PM10 passed, and PM2.5, which always passed, needs as much.
+The factor is the one of 2026-12-14 (1.96 times the spread of the 150 fake
+effects, divided by the mean half width of their ranges), with the window
+now in use, and never below 1 (`widening` in `results.py`):
+
+| Pollutant | Window | Contains zero | Widened |
+| --- | --- | --- | --- |
+| PM10 | 14 days | 136 of 150 (91%) | **1.075** times |
+| PM2.5 | 7 days | 138 of 150 (92%) | **1.081** times |
+| NO₂ | 7 days | 140 of 150 (93%) | **1.006** times |
+
+The rule still chooses the window. The warning check keeps its own rule of
+2026-12-17: its alarm uses a widened range only if the test with fake days
+before finds the 95% range too narrow, and now it does not. Tried `fit` and
+`show` on SIMULATED pollution, saved outside the project.
+
+**The 150 tries are not separate** (point B2 of the review; worked out again
+on 2026-12-19 from the fake effects and the record of restrictions, without
+reading pollution). Two calendars moved by almost the same number of days
+have almost the same fake days, so their effects are alike (correlation
+about 0.8 one day apart, 0.3 at 4 to 7 days, about 0 beyond 8). The copies do
+not push the count or the factor in one direction, they make them less
+precise: taking only tries at least 8 days apart leaves about 51, with 90%,
+92% and 93% of ranges that contain zero and factors of 1.11, 1.11 and 1.03.
+The 150 are worth about 50 to 80 separate tries (the review: 65 to 110), so the typical
+error of a factor is about 0.09. In the writeup: "PM10's range contained zero 136
+times out of 150: probably a little narrow, about 90%, but the true share can
+be between about 83% and 97%".
+
+What could be done, in separate tries (each line is a range because it
+depends on how long smog is assumed to last):
+
+| Fake calendars | Worth about |
+| --- | --- |
+| 150 moved at random (now) | 50 to 80 |
+| 150 moved by evenly spaced numbers of days | 55 to 110 |
+| 300 evenly spaced | 60 to 135 |
+| all the 670 possible moves | 60 to 137 |
+| all of them, plus all of them mirrored in time | no more than without the mirror |
+
+The ceiling comes from the data: four winters hold only so many separate
+stretches of weather and smog. 300 evenly spaced moves would bring the typical
+error of a factor from about 0.09 to about 0.07. Whether to do it is open, for the student.
 
 **How to read it** (the AI's reading, 2026-12-14): the mean fake effects are
 close to zero, so the winter baseline is not biased. For PM10, the ranges
@@ -1032,7 +1079,8 @@ to its main range the writeup gives one wider range, never in its place.
 The range is widened around *b*, in log₁₀ units, by 1.96 times the spread
 (standard deviation) of the 150 fake effects divided by the mean half width
 of their ranges with 56-day windows: 1.077 for PM10 (`widening` in
-`results.py`). It is only for PM10, the one pollutant that failed the test.
+`results.py`). It is only for PM10, the one pollutant that failed the test
+(changed on 2026-12-19: for all three, see above).
 The factor is itself an estimate, from 150 fakes that are not independent.
 No check with one level per winter and no price columns: with four winters
 they could not tell the cause apart.
@@ -1568,7 +1616,11 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
   main model (see "School closures and New Year's Day").
 - ~~C2, the sources of the method~~: decided on 2026-12-18, added to
   `SOURCES.md` with what was read of each.
-- A1, A2, B1 to B4 and what to simplify (the network check): still open,
+- B2, the 150 tries that are not separate: on 2026-12-19 the student chose
+  the widened range for all three pollutants and the more careful words;
+  whether to run the test again with evenly spaced moves is open (see "Is
+  the range as wide as it should be?").
+- A1, A2, B1, B3, B4 and what to simplify (the network check): still open,
   for the student to decide before the first fit; B3 also before the locked
   test set is opened.
 
@@ -1623,7 +1675,7 @@ extra that is not done in time is named as not done.
   on SIMULATED pollution showed); the check with
   the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows; the
   test with fake restrictions (times out of 150 the range contained zero)
-  and, for PM10, the widened range.
+  and the widened range of each pollutant.
 - **On GitHub, linked from the PDF:** all the details and full numbers.
 
 ## Limits to state in the writeup (found in the audit of 2026-12-09)
@@ -1648,15 +1700,15 @@ extra that is not done in time is named as not done.
   many people followed it: *b* is the effect of declaring it.
 - **The contest is not repeated inside the bootstrap**, so the ranges for
   *b* are slightly too narrow.
-- **PM10's range is still a little too narrow** (added on 2026-12-14): in
-  the test with fake restrictions it contained zero 135 times out of 150
-  (about 90%, not 95%), with any window up to 56 days, so the writeup also
-  gives the widened range. Something slower than 56 days is missing; with
+- **The ranges of the dusts are probably a little too narrow** (added on
+  2026-12-14 for PM10, changed on 2026-12-19): in the test with fake
+  restrictions PM10's contained zero 136 times out of 150 (about 90%, but
+  between about 83% and 97%, because the tries are not separate), and the
+  test asks for ranges about 8% wider for PM10 and PM2.5, so the writeup
+  also gives the widened range of each pollutant. Longer windows do not
+  help, so something slower than 56 days may be missing; with
   four winters the data cannot say what. The student's ideas: fuel and
   heating prices, the renewal of cars and boilers, Saharan dust.
-  (2026-12-18: with the school closures, PM10 passes the rule with 14-day
-  windows, 136 out of 150, by one try; whether the writeup keeps the widened
-  range is open, see "Is the range as wide as it should be?".)
 - **Scores** are compared only within one pollutant and on the same rows.
 - **Extras not done** (added on 2026-12-16): one *b* per region, the two
   terms for heating bans and traffic ban, Lombardy with a rebuilt record
