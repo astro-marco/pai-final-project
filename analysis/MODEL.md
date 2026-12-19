@@ -230,10 +230,11 @@ bulletins hold only the colors, and no archive of Arpae's forecasts was found.
 **Could emissions and chemistry go in the model?** (asked by the student on
 2026-12-19, before anyone had opened the first run)
 
-- *Emissions.* No record of what is really emitted each day was found. Arpae's inventory (INEMAR, the
-  latest is for 2023) is an estimate of a whole year for each municipality. A
-  number that stays the same all year adds almost nothing here: the baselines,
-  the calendar and the trend already hold it (the AI's reasoning).
+- *Emissions.* No record of what is really emitted each day was found. Arpae's
+  inventory (INEMAR, the latest is for 2023) is an estimate of a whole year for
+  each municipality. A number that stays the same all year adds almost nothing
+  here: the baselines, the calendar and the trend already hold it (the AI's
+  reasoning).
 - *Chemistry, measured.* Arpae analyses what PM2.5 is made of at four sites
   only, every day in Bologna and every other day in Parma, Rimini and
   Molinella. Those substances are also part of the PM2.5 of that same day, so
@@ -249,8 +250,9 @@ bulletins hold only the colors, and no archive of Arpae's forecasts was found.
   that decided the restrictions, one cell of their grid holds several stations,
   and the system changed during our years.
 
-Not decided: whether to use the global forecasts in one more check, never in
-place of the main model.
+Decided by the student later on the same day: the global forecasts are used in
+one more check, never in place of the main model (see "Check with the forecasts
+of Copernicus").
 
 ## Where the code is
 
@@ -1371,7 +1373,7 @@ Everything else is the same: rows, calendar, past days, winter baseline, *σ*,
 windows of the bootstrap.
 
 **How the two *b* are compared.** With the rules the student had already
-chosen for the networks (see the next section): the same bootstrap copies for
+chosen for the networks (see "Check with a small neural network"): the same bootstrap copies for
 both, a margin of 1 percentage point, and four verdicts, after Jaeger 2026.
 What the writeup says for each verdict (a technical default of the AI):
 
@@ -1440,10 +1442,83 @@ squares are not always closer to the right *b*.
 *What the test does not show:* each kind is one made-up world, with one shape
 and one size of the curves; others could give other numbers.
 
+## Check with the forecasts of Copernicus
+
+Decided by the student on 2026-12-19. **When:** the first run on the real data
+was already saved, but nobody had opened it, so this check was not chosen
+because of its result. The rules below were written before downloading the
+forecasts. The details are technical defaults of the AI, unless they say
+otherwise.
+
+**What it asks.** *b* is the effect of the restrictions only if the forecast
+that switched them on knew no more than our model. We do not have Arpa's
+forecasts. We can have another one, which contains what our model does not see:
+the emissions and the chemistry of the air. If our model also sees that
+forecast, does *b* change?
+
+**The forecast.** The global forecasts of Copernicus (CAMS), PM10 near the
+ground, on a grid of 0.4° (about 40 km):
+
+- for each day, the forecast made **the day before** at 00:00 GMT, so it cannot
+  know that day's pollution. It is as recent as the one that decided the
+  restriction, or more;
+- the mean of its 8 values from 00:00 to 21:00 GMT of that day (one every 3
+  hours), in the cell of the grid nearest to the station, as a base-10
+  logarithm;
+- **PM10 in all three models**, because PM10 is what switches the restrictions
+  on (the same reason for which the student put past PM10 in the PM2.5 and NO₂
+  models on 2026-12-09);
+- the system was changed on 2021-10-12, 2023-06-27 and 2024-11-12, and each
+  version may read a little higher or lower. So each version's own level is
+  taken away first: the forecast is predicted from the weather, the calendar,
+  the baselines and one yes/no for each version, and the weights of these last
+  ones are subtracted. This reads neither the day's pollution nor the
+  restrictions.
+
+Only the training days are downloaded: forecasts made from 2021-06-30 to
+2025-06-29, for the days from 2021-07-01 to 2025-06-30.
+
+**First, two questions that do not look at *b*.** This forecast can move *b*
+only if the answer to both is yes:
+
+1. *Does it help to predict pollution?* Yes if the main model with the forecast
+   has a higher mean score per row on 2024-25 than without it (fitted on the
+   three seasons before, as in the contest).
+2. *Is it higher on days with restrictions than our model's other columns would
+   say?* Yes if, when the forecast is predicted with the main model's columns,
+   the weight of *P* is above zero with its whole 95% range (same bootstrap).
+
+**Then the check.** The main model is fitted again with the forecast as one more
+column: same rows, same copies of the bootstrap, same windows. The two *b* are
+compared with the student's rules for the squares of the weather: a margin of 1
+percentage point and the same four verdicts. The result goes in a file of its
+own, not printed, like the first run.
+
+**What the writeup says**, whatever comes out:
+
+| The two questions | Verdict | What it says |
+| --- | --- | --- |
+| both yes | close (also if detectably different) | a forecast with emissions and chemistry moves *b* by less than 1 point: the condition is more credible, but not proven |
+| both yes | different | the main model misses something that a forecast knows: *b* is given with and without it, and "effect" is used with more caution |
+| both yes | cannot tell | the data cannot say, with the smallest margin that would have given "close" |
+| at least one no | any | this forecast adds nothing that could move *b*, so the check says little about Arpa's forecasts |
+
+**Not the answer:** the main model stays the only one that gives the answer and
+the only one tested on the locked test set, and the first run stays the one that
+counts.
+
+**What it cannot say.** These are not Arpa's forecasts: they have larger cells
+(the 90 stations fall in 34 of them, up to 9 in one), no measurements from
+ground stations and no expert's judgement. "Close" does not prove that Arpa's
+forecasts knew nothing more.
+
+**Before the real data:** the program is tried on SIMULATED pollution, as the
+check with the squares was.
+
 ## Check with a small neural network (tried, not used)
 
 **Replaced on 2026-12-19, before any fit, by the squares of the weather** (see
-the section above). It was never run on the real pollution and is not part of
+"Check with the squares of the weather"). It was never run on the real pollution and is not part of
 the results. The rules and the tests below stay as they were written, as a
 record of what was tried; the tests were made before the four columns for
 school closures and 1 January were added, and were not run again after.
@@ -1961,6 +2036,8 @@ extra that is not done in time is named as not done.
   same-day model; *b* with the reconstructed weather alone and on days with all
   the measured weather; the warning check (the day before a restriction);
   the check with the squares of the weather (its verdict for each pollutant);
+  the check with the forecasts of Copernicus (its verdict, and the answers to
+  its two questions);
   the check with
   the 0.37 µg/m³ floor; the ranges with 7-, 14- and 28-day windows; the
   test with fake restrictions (times out of 150 the range contained zero)

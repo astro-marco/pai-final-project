@@ -104,11 +104,15 @@ only secondary sources. Added on 2026-12-18, after the independent review
 
 ## Emissions and chemistry: could they go in the model? (checked on 2026-12-19)
 
-Nothing here was downloaded as data or used in a calculation.
+Nothing here was downloaded as data or used in a calculation, except the CAMS
+global forecasts, planned for a check (`analysis/MODEL.md`, "Check with the
+forecasts of Copernicus") and not downloaded yet.
 
 | Source | Link | What was read, and what for |
 | --- | --- | --- |
 | Arpae, INEMAR inventory of emissions 2023 (report of February 2026) | https://www.arpae.it/it/temi-ambientali/aria/inventari-emissioni/inventario-inemar/inemar_2023_febbraio_2026.pdf | The passages on the goal and the method: estimates for a whole year, by municipality (CC BY 4.0) |
 | Arpae, report on the chemical species in PM2.5, 2025 | https://www.arpae.it/it/temi-ambientali/aria/report-aria/archivio-pdf-specie-chimiche-dal-2020/report_specie_chimiche_particolato_2025.pdf | The introduction and section 1.2: the four sites and how often each is analysed (CC BY 4.0) |
-| Copernicus Atmosphere Monitoring Service (CAMS), global atmospheric composition forecasts | https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts | The catalogue entry and the list of dates and variables: kept from 2015-01-01 (CC BY 4.0). Documentation searched only for emissions and assimilation: https://confluence.ecmwf.int/spaces/CKB/pages/212454117/CAMS+Global+atmospheric+composition+forecast+data+documentation |
+| Copernicus Atmosphere Monitoring Service (CAMS), global atmospheric composition forecasts | https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts | The catalogue entry and the list of dates and variables: kept from 2015-01-01 (CC BY 4.0). Documentation searched only for emissions and the observations it uses: https://confluence.ecmwf.int/spaces/CKB/pages/212454117/CAMS+Global+atmospheric+composition+forecast+data+documentation |
 | CAMS, European air quality forecasts | https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-forecasts | The catalogue entry: kept from 2023-12-14 on the day of the check (CC BY 4.0) |
+| Barkjohn et al. 2021, correction of PurpleAir PM2.5 in the United States, Atmospheric Measurement Techniques | https://pmc.ncbi.nlm.nih.gov/articles/PMC8422884 | Only a search summary: raw values about 40% too high, worse in humid air |
+| IQAir, where the data of the AirVisual platform come from | https://www.iqair.com/newsroom/how-iqair-ensures-data-quality-on-the-airvisual-platform | Only a search summary: about half from government stations, half from cheap sensors |
