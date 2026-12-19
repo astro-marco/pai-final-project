@@ -296,7 +296,7 @@ def run_show():
         r = part["result"]
         print(f"\n{name}: calendar {part['calendar']}, {part['past_days']}; {saved['way']}")
         w = r["widened_by_fake_restrictions"]
-        line("effect of one day of restriction", {**r, "low_percent": w["low_percent"], "high_percent": w["high_percent"]})
+        line("days with restrictions against what the model expected", {**r, "low_percent": w["low_percent"], "high_percent": w["high_percent"]})
         print(f"    the range of the writeup: widened {w['factor']:.3f} times, as the fake restrictions spread"
               f" (before widening, for GitHub: {r['low_percent']:+.1f}% to {r['high_percent']:+.1f}%)")
         g = r["guess"]

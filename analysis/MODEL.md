@@ -85,7 +85,7 @@ y(s, t) ~ Normal( a(s) + a_winter(s)·cold half + Σ w·weather + Σ g·calendar
 | *h* | How much a whole-day public transport strike changes pollution |
 | *k* | The trend: how much pollution changes in one year |
 | *e* | How different the extraordinary period (COVID-19 state of emergency) was |
-| *b* | **The effect of the restriction.** As a percentage: (10^b − 1) × 100 |
+| *b* | **The effect of the restriction**, on one condition: see "When *b* is an effect". As a percentage: (10^b − 1) × 100 |
 | *σ* (2: October to March, April to September) | How much days vary even when everything else is the same |
 
 ## How we find the parameters
@@ -133,9 +133,11 @@ passes the test is the one that gives the answer.
 **The same-day model is a check in the writeup.** On each day it compares
 stations with a restriction and stations without one (a **control group**,
 as in the studies on similar policies), so everything that is the same for
-the whole plain that day cancels out: weather the model does not see, the
-forecasts the authorities used, the season. If its *b* is close to the main
-one, these did not move the answer. How it is computed: from every column
+the whole plain that day cancels out: weather the model does not see, dust
+from the Sahara, the season. If its *b* is close to the main one, these did
+not move the answer. **The forecasts do not cancel out** (corrected on
+2026-12-19, point A1 of the review; before, the AI had written that they
+did): see "When *b* is an effect". How it is computed: from every column
 and from *y* we take away that day's mean over all stations, which gives
 exactly the same *b* as one column for each of the 1,461 days (checked on
 simulated data); columns that are the same for all stations on a day drop
@@ -146,6 +148,38 @@ only): the winner is the same for all three pollutants, calendar D with seven
 days and the week before. Run again on 2026-12-18 with the school closures
 and 1 January (scores only): the same winner for all three, and weather C
 still beats weather A (see "School closures and New Year's Day").
+
+## When *b* is an effect
+
+Decided by the student on 2026-12-19, before any fit, from point A1 of the
+review (not chosen: only correcting the sentence on the same-day check;
+leaving that check out of the PDF).
+
+Restrictions switch on when a forecast says that the air will be bad. If the
+forecast knows something that our model does not, the days with restrictions
+are more polluted than the model expects even before the restrictions act,
+and *b* mixes the two things. So *b* always says **how different the days
+with restrictions were from what the model expected**, and it is the
+**effect** of restrictions only if the forecast knew no more than our model.
+The writeup uses the word "effect" with this condition, for example: "On days
+with restrictions, pollution was X% lower than the model expected. This is
+the effect of the restrictions only if the forecast that switched them on
+knew no more than our model."
+
+The same-day check does not settle it. The forecast is made for each province
+(Emilia-Romagna, at least one station over the limit) or zone (Piedmont), so
+on the same day it differs between stations with and without a restriction,
+and the difference stays in *b*. This happens often (record of restrictions
+only, training dates, no pollution read): in Emilia-Romagna only some of the
+provinces had a restriction on 106 of the 205 days with one somewhere, in
+Piedmont on 125 of 140. On the review's SIMULATED data, with a true effect of
+−3% and a forecast that knows a quarter of what the model does not see, the
+main model found −0.9% and the same-day model −0.6%: close to each other, and
+both wrong. It shows that this can happen, not how much it happens here.
+
+The forecasts themselves cannot go in the model: the bulletins hold only the
+colors, no archive of Arpae's forecasts was found, and Copernicus keeps its
+own for three years only (read in a search summary).
 
 ## Where the code is
 
@@ -1053,7 +1087,8 @@ depends on how long smog is assumed to last):
 
 The ceiling comes from the data: four winters hold only so many separate
 stretches of weather and smog. 300 evenly spaced moves would bring the typical
-error of a factor from about 0.09 to about 0.07. Whether to do it is open, for the student.
+error of a factor from about 0.09 to about 0.07. The AI advised against it, and
+the moves stay as they are unless the student asks for it.
 
 **How to read it** (the AI's reading, 2026-12-14): the mean fake effects are
 close to zero, so the winter baseline is not biased. For PM10, the ranges
@@ -1633,10 +1668,13 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
   `SOURCES.md` with what was read of each.
 - B2, the 150 tries that are not separate: on 2026-12-19 the student chose
   the widened range for all three pollutants, as the only one in the
-  writeup, and the more careful words;
-  whether to run the test again with evenly spaced moves is open (see "Is
-  the range as wide as it should be?").
-- A1, A2, B1, B3, B4 and what to simplify (the network check): still open,
+  writeup, and the more careful words. The 150 moves stay as they are unless
+  the student asks for the longer test with evenly spaced ones (see "Is the
+  range as wide as it should be?").
+- ~~A1, the same-day check and the forecasts~~: decided on 2026-12-19, the
+  sentence is corrected and "effect" is used only with its condition (see
+  "When *b* is an effect").
+- A2, B1, B3, B4 and what to simplify (the network check): still open,
   for the student to decide before the first fit; B3 also before the locked
   test set is opened.
 
@@ -1681,8 +1719,10 @@ extra that is not done in time is named as not done.
 - **Text:** the question and the guesses, the data, the model, the final
   test, the limits, the sources; the test with fake restrictions and why it
   led to the winter baseline (added on 2026-12-12, changed on 2026-12-13).
-- **Figure 1:** the effect of restrictions on the three pollutants, with
-  the ranges (the widened ones only, decided on 2026-12-19).
+- **Figure 1:** how different the days with restrictions were from what the
+  model expected, for the three pollutants, with the ranges (the widened ones
+  only, decided on 2026-12-19). The condition for calling it an effect is in
+  the text next to it.
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
 - **One line each:** calibration at the other five thresholds; *b* from the
   same-day model; *b* with the reconstructed weather alone and on days with all
@@ -1702,8 +1742,9 @@ extra that is not done in time is named as not done.
   expectation, so *b* is pushed upwards: a real fall may look smaller than it
   is, or even like a rise. The range from the bootstrap does not include this
   (corrected after the audit of 2026-12-11; before, it only said "closer to
-  zero"). The same-day check removes the part of the forecast that is the
-  same for the whole plain, but not the differences between zones.
+  zero"). The same-day check does not remove it, because the forecasts differ
+  between provinces and zones. So *b* is called an effect only with its
+  condition (see "When *b* is an effect").
 - **Bans that are always on** for the whole season are already in the calendar
   and the baselines, so *b* measures only the extra emergency measures.
 - **One day.** The past days already hold part of the effect of a long episode,
