@@ -266,7 +266,9 @@ on SIMULATED pollution):
 | `analysis/uncertainty.py` | how sure we are of *b*: the block bootstrap, the window length, and the comparison of two *b* |
 | `analysis/results.py` | the commands: `contest`, `weather`, `fit` (computes and saves *b* and every check) and `show` |
 | `analysis/check_network.py` | the check with the small neural network: tried, replaced on 2026-12-19, not run on the real pollution |
+| `analysis/check_forecasts.py` | the check with the forecasts of Copernicus: `files`, `fit` (saved without printing it) and `show` |
 | `analysis/test_main_model.py` | the test of the main model on SIMULATED pollution |
+| `analysis/test_forecasts.py` | the test of the check with the forecasts, on SIMULATED pollution and forecasts |
 | `analysis/test_squares.py` | the test of the check with the squares of the weather, on SIMULATED pollution |
 | `analysis/test_check_network.py` | the test of the network check on SIMULATED pollution |
 
@@ -1479,7 +1481,9 @@ NO₂ near the ground, on a grid of 0.4° (about 40 km):
   restrictions.
 
 Only the training days are downloaded: forecasts made from 2021-06-30 to
-2025-06-29, for the days from 2021-07-01 to 2025-06-30.
+2025-06-29, for the days from 2021-07-01 to 2025-06-30. The final test does not
+need them, because only the main model is tested there; the program refuses a
+file with days of the locked test set.
 
 **First, two questions that do not look at *b*.** The forecasts can move *b*
 only if the answer to both is yes:
@@ -1505,7 +1509,7 @@ own, not printed, like the first run.
 | both yes | close (also if detectably different) | a forecast with emissions and chemistry moves *b* by less than 1 point: the condition is more credible, but not proven |
 | both yes | different | the main model misses something that a forecast knows: *b* is given with and without it, and "effect" is used with more caution |
 | both yes | cannot tell | the data cannot say, with the smallest margin that would have given "close" |
-| at least one no | any | these forecasts add nothing that could move *b*, so the check says little about Arpa's forecasts |
+| at least one no | any | we could not show that these forecasts add something that moves *b*, so the check says little about Arpa's forecasts; the difference between the two *b* is given with its window |
 
 **Not the answer:** the main model stays the only one that gives the answer and
 the only one tested on the locked test set, and the first run stays the one that
@@ -1514,10 +1518,28 @@ counts.
 **What it cannot say.** These are not Arpa's forecasts: they have larger cells
 (the 90 stations fall in 34 of them, up to 9 in one), no measurements from
 ground stations and no expert's judgement. "Close" does not prove that Arpa's
-forecasts knew nothing more.
+forecasts knew nothing more. A forecast also makes mistakes, so it can take away
+only a part of what our model does not see, never all of it.
 
-**Before the real data:** the program is tried on SIMULATED pollution, as the
-check with the squares was.
+(The last row was changed on 2026-12-20, after the test below and before any
+real result: it said "these forecasts add nothing that could move *b*", which is
+too strong, because in the test a "no" also came out with differences of 2 to 4
+points.)
+
+**Test on SIMULATED pollution and forecasts** (`analysis/test_forecasts.py`, run
+on 2026-12-19 and 2026-12-20, true *b* −5%, 10 data sets of each kind for each
+pollutant). Not all its rules passed:
+
+- *Nothing hidden from our model:* "close" 30 times out of 30, as it should be.
+- *Something hidden, that the forecasts see:* the main model's *b* is 6 to 7
+  points off on average, and with the forecasts it is at most 0.5 points off. The
+  verdict is "different", with yes to both questions, 10 times out of 10 for
+  PM10, but 8 out of 10 for PM2.5 and for NO₂, where the rule asked for 9: failed.
+- In those 4 data sets the difference was small by chance (2.2 to 3.6 points),
+  and the answer was "cannot tell", never "close". So the program is right, but
+  **the check can miss differences below about 4 points**, and "cannot tell" does
+  not mean that nothing is hidden. The rules of the test were not changed to make
+  it pass.
 
 ## Check with a small neural network (tried, not used)
 

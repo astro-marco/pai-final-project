@@ -105,8 +105,10 @@ only secondary sources. Added on 2026-12-18, after the independent review
 ## Emissions and chemistry: could they go in the model? (checked on 2026-12-19)
 
 Nothing here was downloaded as data or used in a calculation, except the CAMS
-global forecasts, planned for a check (`analysis/MODEL.md`, "Check with the
-forecasts of Copernicus") and not downloaded yet.
+global forecasts, for one check only (`analysis/MODEL.md`, "Check with the
+forecasts of Copernicus"). The student downloads them in four files; on
+2026-12-19 two had arrived (forecasts for 2023-06-29 to 2025-06-30), and the
+two older ones were still being prepared by Copernicus.
 
 | Source | Link | What was read, and what for |
 | --- | --- | --- |
