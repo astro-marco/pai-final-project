@@ -1144,19 +1144,21 @@ each model is fitted a second time with one more yes/no: "a restriction starts
 tomorrow" (*P* is 0 today and 1 tomorrow at that station). No restriction is
 active on that day, so its weight cannot be an effect of one.
 
-- If the weight is close to zero, there is no warning.
+- If neither of the next two cases holds, there is no warning ("none"), and
+  the writeup says that the check saw no signal, but that with a range from L
+  to H it does not rule out a shift of *b* by a few points.
 - If it is clearly above zero (its whole 95% range, from the same bootstrap,
   is above zero: decided by the student on 2026-12-11; for a pollutant whose
   range failed the test with fake days before, its widened range: see the
   next section), restrictions come on days already more polluted
-  than the model expects, and the writeup says that *b* is probably pushed
-  upwards (the effect of restrictions looks smaller than it is).
+  than the model expects, and the writeup says that *b* may be biased, more
+  probably upwards (a fall would look smaller than it is).
 - If it is clearly below zero (its whole 95% range is below zero: decided by
   the student on 2026-12-13, before any fit; for a pollutant whose range
   failed the test with fake days before, its widened range), restrictions come on days
   already cleaner than the model expects (for example, smog has just peaked),
-  and the writeup says that *b* is probably pushed downwards (the effect looks
-  bigger than it is).
+  and the writeup says that *b* may be biased, more probably downwards (a fall
+  would look bigger than it is).
 - The weight is reported in the writeup as a check, but it is **not** used as
   the size of the bias, and *b* is not corrected with it (the student chose
   this option, A, over also reading the weight as the size, C): the day before
@@ -1168,6 +1170,23 @@ active on that day, so its weight cannot be an effect of one.
 
 It is a warning, not a proof: that day's smog also helped to shape the
 forecast, so there can be false alarms. The main answer is never changed by it.
+
+**The words above were changed by the student on 2026-12-19, before any fit**
+(point A2 of the review; before, they said that *b* "is probably pushed
+upwards" or "downwards", and nothing about "none"). Not chosen: changing only
+these words and not the limit on the forecasts; leaving the check out of the
+PDF. The reasons:
+
+- **The check sees little.** On the fake days before, the half width of its
+  range is about 8.1 points for PM10, 9.5 for PM2.5 and 3.2 for NO₂, against
+  about 4.8, 5.5 and 1.9 for *b*. If *b* were pushed up by 3 points, the alarm
+  would ring about 45 to 60% of the time for PM10, 35 to 45% for PM2.5 and
+  almost always for NO₂ (an approximation: it takes from SIMULATED data that
+  the day before moves 2.5 to 3 times as much as *b*).
+- **The direction is not certain.** On SIMULATED data with a forecast that
+  knows no more than the model, the alarm "above zero" rings in 12% of the
+  data sets (2.5% expected by chance), while *b* is pushed a little
+  **down** on average: −3.7% instead of −3.0%.
 
 ### Is the range of the day before as wide as it should be?
 
@@ -1674,7 +1693,10 @@ The report is `analysis/REVIEW-2026-12-18.md` (in Italian).
 - ~~A1, the same-day check and the forecasts~~: decided on 2026-12-19, the
   sentence is corrected and "effect" is used only with its condition (see
   "When *b* is an effect").
-- A2, B1, B3, B4 and what to simplify (the network check): still open,
+- ~~A2, the warning check sees little~~: decided on 2026-12-19, more careful
+  words for its verdicts and for the limit on the forecasts (see "Warning
+  check").
+- B1, B3, B4 and what to simplify (the network check): still open,
   for the student to decide before the first fit; B3 also before the locked
   test set is opened.
 
@@ -1739,8 +1761,10 @@ extra that is not done in time is named as not done.
 - **Restrictions follow forecasts.** Restrictions switch on when pollution is
   *expected* to stay high, using forecasts and the zone's reference
   stations, not only this station's past days. The model cannot see that
-  expectation, so *b* is pushed upwards: a real fall may look smaller than it
-  is, or even like a rise. The range from the bootstrap does not include this
+  expectation, so *b* is probably pushed upwards: a real fall may look smaller
+  than it is, or even like a rise. The opposite can also happen (changed on
+  2026-12-19: before, "is pushed upwards", as if it were certain). The range
+  from the bootstrap does not include this
   (corrected after the audit of 2026-12-11; before, it only said "closer to
   zero"). The same-day check does not remove it, because the forecasts differ
   between provinces and zones. So *b* is called an effect only with its
