@@ -7,10 +7,8 @@ What goes in the two pages, the limits to state, and the extras not done. Part o
 Written on 2026-12-20, before *b* and the test were opened. Everything must be
 submitted that evening. Every choice needed before opening them is made.
 
-1. **Open *b***, when the student says so: `.venv/bin/python -I analysis/results.py
-   show` (it only prints the run saved on 2026-12-19). What to write for each
-   result is below. Then the check with the forecasts: `check_forecasts.py show`
-   (saved on 2026-12-20, not opened).
+1. **Open *b*: done** on 2026-12-20 at 14:27, with the check with the forecasts.
+   See "The results".
 2. **Final test**, when the student says so, once: commit everything first, then
    `final_test.py run` and `final_test.py show`. It opens the locked year.
    Commit right after: the result file and the date in `locked-test-set.json`.
@@ -19,7 +17,53 @@ submitted that evening. Every choice needed before opening them is made.
 4. **The rest of the submission** (`README.md`, "What you submit"): a thumbnail 16:9,
    at least 640 × 360; a video of 60 seconds at most (not for who is under 18); a
    short text on how AI was used, from `AI-NOTES.md`.
-5. **GitHub:** the commits of 2026-12-20 are not pushed yet; ask the student first.
+5. **GitHub:** the student pushed the commits up to the opening of *b* on
+   2026-12-20; ask before pushing the later ones.
+
+## The results
+
+Opened on 2026-12-20 at 14:27, at the student's word. Before opening, checked that
+nothing had to be computed again: the three data files have the same fingerprints as
+in the saved run, and the code of the model had not changed (only a comment in
+`results.py`). The numbers come from `fit-2026-12-19-1501-1c135bf.json` and
+`forecasts-2026-12-20-1415-b4fdec0.json`. The final test is still closed.
+
+| | PM10 | PM2.5 | NO₂ |
+| --- | --- | --- | --- |
+| ***b*, the answer** | **+1.4%** | **0.0%** | **−3.1%** |
+| range of the writeup (widened) | −2.7% to +6.5% | −5.3% to +6.0% | −4.8% to −1.1% |
+| which sentence | contains zero: cannot tell | contains zero: cannot tell | whole range below zero |
+| falls made unlikely (same condition) | over 2.7% | over 5.3% | over 4.8% |
+| the student's guess | all inside | partly inside | all inside |
+| rows | 102,256 | 55,581 | 101,379 |
+
+The checks (ranges not widened; "close" is less than 1 point from *b*):
+
+| Check | PM10 | PM2.5 | NO₂ |
+| --- | --- | --- | --- |
+| same-day model | +2.6%, not close (1.2 points) | +0.6%, close | −1.8% (−3.3% to −0.4%), not close (1.2 points) |
+| only reconstructed weather | +1.8%, close | +0.3%, close | −2.9%, close |
+| only days with all the measured weather | +0.9%, close | +0.1%, close | −2.7%, close |
+| floor of 0.37 | +1.7%, close | +0.2%, close | −3.2%, close |
+| without the new instruments | +1.4%, close | +0.1%, close | no new instruments |
+| windows of 7, 14, 28 days | same *b*, ranges almost the same | the same | the same |
+| squares of the weather | +2.4%, cannot tell (close from 2.35 points) | +2.1%, **different** (2.1 points) | −1.8% (−3.6% to +0.2%), **different** (1.3 points) |
+| Copernicus forecasts | +0.8%, cannot tell (close from 2.07 points) | −1.1%, cannot tell (close from 2.72 points) | −3.3%, close |
+| do they help to predict / are they higher with *P*? | yes / no | yes / no | yes / no |
+| warning check, the day before | +4.6% (−1.8% to +11.4%), no alarm | +1.2% (−5.8% to +8.9%), no alarm | −2.2% (−4.7% to +0.4%), no alarm |
+
+What the rules written before say about them:
+
+- **NO₂ is the only one with a fall, and it is not solid in every check.** If the
+  weather can bend, *b* goes from −3.1% to −1.8% and its range reaches zero; the
+  same-day model also gives −1.8%, with the range still below zero. The main model
+  stays the answer, and the writeup gives both numbers next to it.
+- **Copernicus:** one of the two questions is "no" for all three, so the writeup says
+  that we could not show that these forecasts add something that moves *b*, and that
+  the check says little about Arpa's forecasts, also for NO₂ where the verdict is
+  "close".
+- **Warning check:** no signal, but with ranges this wide a shift of *b* by a few
+  points is still possible.
 
 ## What goes in the writeup (two pages)
 
