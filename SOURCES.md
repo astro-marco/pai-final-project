@@ -118,3 +118,16 @@ two older ones were still being prepared by Copernicus.
 | CAMS, European air quality forecasts | https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-forecasts | The catalogue entry: kept from 2023-12-14 on the day of the check (CC BY 4.0) |
 | Barkjohn et al. 2021, correction of PurpleAir PM2.5 in the United States, Atmospheric Measurement Techniques | https://pmc.ncbi.nlm.nih.gov/articles/PMC8422884 | Only a search summary: raw values about 40% too high, worse in humid air |
 | IQAir, where the data of the AirVisual platform come from | https://www.iqair.com/newsroom/how-iqair-ensures-data-quality-on-the-airvisual-platform | Only a search summary: about half from government stations, half from cheap sensors |
+
+## The locked test year, 2025-26 (downloaded on 2026-12-20, not opened yet)
+
+In `data/test-2025-26/`, with `analysis/download.py ... test`. Same sources and
+licenses as the training data, listed above:
+
+| What | Source | Note |
+| --- | --- | --- |
+| PM10, PM2.5 and NO₂ | European Environment Agency, the same download service | July to December 2025 verified (E1a); January to June 2026 not verified yet (E2a), without PM2.5 for 24 stations of Emilia-Romagna |
+| Hourly ERA5 weather at the 90 stations | Open-Meteo Historical Weather API | No hour missing |
+| Measured weather | Arpae Emilia-Romagna and Arpa Piemonte open data | The weather stations paired in training |
+| Days with restrictions | Arpae's 77 bulletins of the season 2025-26; Piedmont's record was already downloaded | One bulletin has no dates and all its circles are green; the others cover its days |
+| Public transport strikes | Commissione di garanzia sciopero | 72 strikes read one by one |

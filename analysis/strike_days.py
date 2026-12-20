@@ -11,6 +11,8 @@ hours of strike that day divided by 24:
   trains   passenger trains
   general  general strikes that do not leave public transport out
 If several strikes of one kind fall on the same day, the longest one counts.
+With the word "test" at the end it does the same for 2025-26, inside
+data/test-2025-26/.
 The model uses the largest of the three values: the student chose to count
 all three kinds, because train commuters also have to travel another way.
 """
@@ -18,12 +20,17 @@ all three kinds, because train commuters also have to travel another way.
 import csv
 import html
 import re
+import sys
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
 PAGES = PROJECT / "data" / "raw" / "strikes" / "details"
+LIST, DAYS = PROJECT / "data" / "strike-list.csv", PROJECT / "data" / "strike-days.csv"
+if sys.argv[1:2] == ["test"]:  # the locked test year, in its own folder (download.py)
+    PAGES = PROJECT / "data" / "test-2025-26" / "strikes" / "details"
+    LIST, DAYS = (PROJECT / "data" / "test-2025-26" / name for name in ("strike-list.csv", "strike-days.csv"))
 EMILIA = {"PC", "PR", "RE", "MO", "BO", "FE", "RA", "FC", "RN"}
 
 # The lists below come from reading the 395 pages one by one on 2026-12-11.
@@ -81,6 +88,16 @@ NOT_THERE = {
 ONLY_THERE = {359486: {"TO"}, 359521: {"TO"}, 359466: set()}
 
 
+# The 72 strikes of 2025-26, read one by one on 2026-12-20 with the same rules (no pollution read).
+# Left out, as in training: RFI's maintenance, freight companies, Italo alone, a workshop, ticket
+# offices, and the general strikes that leave all transport out (such as 9 March and 1 May 2026).
+TRAINS_TOO |= {368903, 369700, 370663, 374452, 377657}
+TRAINS |= {369508, 369520, 369991, 373651, 374443, 374458, 375558, 375581, 377716, 378599}
+GENERAL |= {370942, 370978, 371455, 371788, 371862, 371864, 371866, 371869, 371908, 372487, 372568,
+            372617, 372784, 372802, 372817, 372846, 376970, 377739}
+HOURS |= {369508: 21, 369991: 21}  # from 21:00 to 18:00 of the day after
+
+
 def page_text(number):
     text = (PAGES / f"{number}.html").read_text(encoding="utf-8", errors="replace")
     text = re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.S)
@@ -123,7 +140,7 @@ def split(first, last, hours, text):
 def main():
     days = defaultdict(lambda: {"local": 0, "trains": 0, "general": 0})
     counts = defaultdict(int)
-    with open(PROJECT / "data" / "strike-list.csv", newline="") as file:
+    with open(LIST, newline="") as file:
         for row in csv.DictReader(file):
             number = int(row["number"])
             kinds = set()
@@ -151,7 +168,7 @@ def main():
                         value = min(hours, 24) / 24
                         days[day, place][kind] = max(days[day, place][kind], value)
 
-    with open(PROJECT / "data" / "strike-days.csv", "w", newline="") as file:
+    with open(DAYS, "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["date", "province", "local", "trains", "general"])
         for (day, place), value in sorted(days.items()):

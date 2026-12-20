@@ -39,12 +39,8 @@ PROVINCES = {
 
 # ---------------------------------------------------------------- pollution
 
-def daily_values(pollutant, stations):
-    """Daily means of one pollutant, and the instrument each one comes from.
-
-    Both are tables with one row per day and one column per station. The third
-    result lists the instruments used.
-    """
+def valid_values(pollutant, stations):
+    """The valid daily means of every instrument of one pollutant: station, Samplingpoint, day, value."""
     parts = []
     columns = ["Samplingpoint", "Start", "Value", "AggType", "Validity"]
     for path in sorted((RAW / "eea" / pollutant).glob("*.zip")):
@@ -67,7 +63,16 @@ def daily_values(pollutant, stations):
     hours = rows[rows["AggType"] == "hour"].groupby(keys)["Value"].agg(["mean", "size"])
     hourly = hours.loc[hours["size"] >= 18, "mean"]
     # The daily value is used when there is one; otherwise the mean of the hours.
-    values = daily.combine_first(hourly).rename("value").reset_index()
+    return daily.combine_first(hourly).rename("value").reset_index()
+
+
+def daily_values(pollutant, stations):
+    """Daily means of one pollutant, and the instrument each one comes from.
+
+    Both are tables with one row per day and one column per station. The third
+    result lists the instruments used.
+    """
+    values = valid_values(pollutant, stations)
 
     # If a station has several instruments (sampling points), the main one is the
     # one with the most valid days. Another one is kept only if it measured

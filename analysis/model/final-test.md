@@ -66,3 +66,28 @@ Sources for the thresholds: EEA, "Benchmark analysis against the standards in
 the revised directive (EU) 2024/2881",
 https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2025/benchmark-analysis-against-the-standards-in-the-revised-directive-eu-2024-2881
 (checked on 2026-12-09).
+
+### How the code does it (written on 2026-12-20, before opening the test)
+
+`analysis/final_table.py` makes the table of 2025-26 and `analysis/final_test.py`
+computes the scores and the calibration. The test is opened by `final_test.py
+run`, once, when the student says so; the result is saved like the first run.
+
+- **Nothing is learned from the test year.** The parameters, the instrument that
+  counts for each station, the pairs of weather stations and their usual
+  differences all come from the training years. An instrument that did not
+  measure in training has no baseline, so it is left out.
+- **Technical defaults of the AI:** a group of the calibration with fewer than
+  100 rows joins the neighbour with fewer rows; the reference model has one
+  baseline for each instrument, no winter baseline, two *σ*, and in the PM2.5 and
+  NO₂ models also the past days of PM10; "over the threshold" means strictly over.
+- **Checked without opening the test:** the same code rebuilt 2024-25, a training
+  year, and gave exactly the rows and columns of the training table. On SIMULATED
+  pollution (2024-25 in the place of the test year) all 15 rules passed: the score
+  is that of the true model, the average gap is at most 0.02 when the year is as
+  the model says and 0.05 to 0.06 when it is noisier, and other pollution in the
+  test year does not move the predictions.
+- **Pollution of January to June 2026 is not verified yet** (decided before any
+  download, see ["Data cleaning rules"](data.md)). In those files the EEA has no
+  PM2.5 for 24 of Emilia-Romagna's stations, so from January the PM2.5 test is
+  made almost only of Piedmont's stations: the writeup says so.

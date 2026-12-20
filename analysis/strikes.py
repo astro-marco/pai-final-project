@@ -9,10 +9,15 @@ how many hours it lasts.
 import csv
 import html
 import re
+import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
 PAGES = PROJECT / "data" / "raw" / "strikes" / "transport"
+LIST = PROJECT / "data" / "strike-list.csv"
+if sys.argv[1:2] == ["test"]:  # the locked test year, in its own folder (download.py)
+    PAGES = PROJECT / "data" / "test-2025-26" / "strikes" / "transport"
+    LIST = PROJECT / "data" / "test-2025-26" / "strike-list.csv"
 PIEDMONT = ["TO", "VC", "NO", "CN", "AT", "AL", "BI", "VB"]
 EMILIA = ["PC", "PR", "RE", "MO", "BO", "FE", "RA", "FC", "RN"]
 PLACES = {
@@ -61,7 +66,7 @@ def main():
         rows.append([number, days[0], days[-1], fields["Settore"], fields["Azienda"],
                      fields["Sindacato"], "national" if "sciopero nazionale" in places else "local",
                      " ".join(provinces), fields["Modalità"]])
-    with open(PROJECT / "data" / "strike-list.csv", "w", newline="") as file:
+    with open(LIST, "w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow("number,from,to,sector,company,union,scope,provinces,how".split(","))
         writer.writerows(rows)

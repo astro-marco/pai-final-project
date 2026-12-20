@@ -12,8 +12,13 @@ Run from the project folder, with the name of one source:
     .venv/bin/python -I analysis/download.py measured_emilia    (after stations.py)
     .venv/bin/python -I analysis/download.py measured_piedmont  (after stations.py)
 
-Pollution is asked for only up to the end of the training period, so the
-locked test set stays on the EEA's server until the final test.
+Pollution is asked for only up to the end of the training period.
+
+The locked test year (2025-26) is downloaded with the word "test" after the
+source, into data/test-2025-26/, a folder that no other script reads until the
+final test (the student's OK, 2026-12-20). Nothing here prints a value:
+
+    .venv/bin/python -I analysis/download.py eea test
 """
 
 import csv
@@ -28,6 +33,8 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent.parent
 RAW = PROJECT / "data" / "raw"
 LOCK = json.loads((PROJECT / "analysis" / "locked-test-set.json").read_text())
+PERIOD = LOCK["train"]
+TEST = sys.argv[2:3] == ["test"]
 
 ARPAE = (
     "https://www.arpae.it/it/temi-ambientali/aria/liberiamo-laria/"
@@ -40,6 +47,10 @@ ARPAE_SEASONS = {
     "2023-24": "stagione-2023-2024",
     "2024-25": "stagione-2024-2025",
 }
+if TEST:
+    RAW = PROJECT / "data" / "test-2025-26"
+    PERIOD = LOCK["locked_test"]
+    ARPAE_SEASONS = {"2025-26": "stagione-2025-2026"}
 ARPAE_DATA = "https://dati.arpae.it/api/explore/v2.1/catalog/datasets/"
 WEATHER = "https://archive-api.open-meteo.com/v1/archive"
 WEATHER_VARIABLES = (
@@ -133,7 +144,9 @@ def eea_period(pollutant, begin, end):
         "countries": ["IT"],
         "cities": [],
         "pollutants": [pollutant],
-        "dataset": 2,
+        # 2 is verified data, 1 is not verified yet: on 2026-12-20 the EEA had no verified
+        # data for 2026 (MODEL.md, "Data cleaning rules").
+        "dataset": 1 if TEST and begin.year == 2026 else 2,
         "source": "API",
         "dateTimeStart": f"{begin:%Y-%m-%dT00:00:00Z}",
         "dateTimeEnd": f"{end:%Y-%m-%dT00:00:00Z}",
@@ -157,8 +170,8 @@ def eea_period(pollutant, begin, end):
 
 
 def eea():
-    start = datetime.fromisoformat(LOCK["train"]["from"]) - timedelta(days=15)
-    last = datetime.fromisoformat(LOCK["train"]["to"]) + timedelta(days=1)
+    start = datetime.fromisoformat(PERIOD["from"]) - timedelta(days=15)
+    last = datetime.fromisoformat(PERIOD["to"]) + timedelta(days=1)
     edges = [start]
     while edges[-1] < last:
         year, month = edges[-1].year, edges[-1].month
@@ -182,8 +195,8 @@ def stations():
 
 def weather():
     """Download hourly ERA5 weather at each station, in Greenwich time (GMT)."""
-    first = datetime.fromisoformat(LOCK["train"]["from"]) - timedelta(days=1)
-    last = datetime.fromisoformat(LOCK["train"]["to"])
+    first = datetime.fromisoformat(PERIOD["from"]) - timedelta(days=1)
+    last = datetime.fromisoformat(PERIOD["to"])
     with open(PROJECT / "data" / "stations.csv") as file:
         places = list(csv.DictReader(file))
     for place in places:
@@ -199,8 +212,8 @@ def weather():
         hours = len(json.loads(content)["hourly"]["time"])
         assert hours == ((last - first).days + 1) * 24, (place["station"], hours)
         save(path, content)
-        # One request counts as about 105, and 5,000 an hour are free.
-        time.sleep(80)
+        # One request of four years counts as about 105, and 5,000 an hour are free.
+        time.sleep(80 * hours / (1462 * 24))
 
 
 # The calendar's own codes for the sectors that can stop buses and trains.
@@ -242,8 +255,8 @@ def strike_pages(name, sectors, start, end):
 
 def strikes():
     """Download the strikes in transport that were not called off."""
-    start = datetime.fromisoformat(LOCK["train"]["from"])
-    last = datetime.fromisoformat(LOCK["train"]["to"])
+    start = datetime.fromisoformat(PERIOD["from"])
+    last = datetime.fromisoformat(PERIOD["to"])
     while start < last:
         next_month = (start + timedelta(days=32)).replace(day=1)
         for group, sectors in STRIKE_SECTORS.items():
@@ -259,7 +272,7 @@ def strikes():
 
 def strike_details():
     """Download the page of each strike listed by strikes.py."""
-    with open(PROJECT / "data" / "strike-list.csv", newline="") as file:
+    with open(RAW / "strike-list.csv" if TEST else PROJECT / "data" / "strike-list.csv", newline="") as file:
         numbers = [row["number"] for row in csv.DictReader(file)]
     for number in numbers:
         path = RAW / "strikes" / "details" / f"{number}.html"
@@ -286,8 +299,8 @@ def measured_emilia():
 
 def months():
     """The months of the training period, such as 2021-07."""
-    start = datetime.fromisoformat(LOCK["train"]["from"])
-    last = datetime.fromisoformat(LOCK["train"]["to"])
+    start = datetime.fromisoformat(PERIOD["from"])
+    last = datetime.fromisoformat(PERIOD["to"])
     while start < last:
         yield f"{start:%Y-%m}"
         start = (start + timedelta(days=32)).replace(day=1)
@@ -295,6 +308,8 @@ def months():
 
 def measured_piedmont():
     """Download daily measured weather near our Piedmont stations."""
+    if TEST:  # the same weather stations as in training, so the pairs stay the same
+        return piedmont_days(path.stem for path in (PROJECT / "data/raw/measured/piedmont").glob("*.json"))
     path = RAW / "measured" / "piedmont-stations.json"
     if not path.exists():
         save(path, read_url(ARPA_WEATHER + "stazione_meteorologica/"))
@@ -309,9 +324,9 @@ def measured_piedmont():
                 dates = [x for x in station["sensori_meteo"] if x["id_parametro"] == sensor]
                 starts = [x["data_inizio"] for x in dates]
                 ends = [x["data_fine"] or "9999" for x in dates]
-                if not dates or min(starts) > LOCK["train"]["from"]:
+                if not dates or min(starts) > PERIOD["from"]:
                     continue
-                if max(ends) < LOCK["train"]["to"]:
+                if max(ends) < PERIOD["to"]:
                     continue
                 south = station["latitudine_n_wgs84_d"] - float(place["latitude"])
                 east = station["longitudine_e_wgs84_d"] - float(place["longitude"])
@@ -320,21 +335,27 @@ def measured_piedmont():
             near.sort(key=lambda pair: pair[0])
             # The second nearest is there in case the first has long gaps.
             points |= {x["fk_id_punto_misura_meteo"].split("/")[-2] for _, x in near[:2]}
+    piedmont_days(points)
+
+
+def piedmont_days(points):
+    """Download the daily weather of these stations, one file for each."""
+    points = sorted(points)
     print(len(points), "weather stations")
-    for point in sorted(points):
+    for point in points:
         path = RAW / "measured" / "piedmont" / f"{point}.json"
         if path.exists():
             continue
         days, url = [], (
             f"{ARPA_WEATHER}dati_giornalieri_meteo/?fk_id_punto_misura_meteo={point}"
-            f"&data_min={LOCK['train']['from']}&data_max={LOCK['train']['to']}"
+            f"&data_min={PERIOD['from']}&data_max={PERIOD['to']}"
         )
         while url:
             page = json.loads(read_url(url))
             days += page["results"]
             url = page["next"]
             time.sleep(1)
-        assert all(LOCK["train"]["from"] <= x["data"] <= LOCK["train"]["to"] for x in days)
+        assert all(PERIOD["from"] <= x["data"] <= PERIOD["to"] for x in days)
         save(path, json.dumps(days).encode())
 
 

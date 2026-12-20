@@ -10,7 +10,8 @@ Run from the project folder (OCR is the compiled ocr.swift):
     swiftc -O analysis/ocr.swift -o data/ocr
     .venv/bin/python -I analysis/read_bulletins.py
 
-Writes data/bulletins.csv: season, file, province, date, red (1 or 0).
+Writes data/bulletins.csv: season, file, province, date, red (1 or 0). With the word
+"test" at the end it does the same for 2025-26, inside data/test-2025-26/.
 """
 
 import difflib
@@ -28,6 +29,10 @@ from PIL import Image
 
 PROJECT = Path(__file__).resolve().parent.parent
 PDFS = PROJECT / "data" / "raw" / "emilia"
+TABLE = PROJECT / "data" / "bulletins.csv"
+if sys.argv[1:2] == ["test"]:  # the locked test year, in its own folder (download.py)
+    PDFS = PROJECT / "data" / "test-2025-26" / "emilia"
+    TABLE = PROJECT / "data" / "test-2025-26" / "bulletins.csv"
 OCR = PROJECT / "data" / "ocr"
 PROVINCES = [
     "Piacenza", "Parma", "Reggio Emilia", "Modena", "Ferrara",
@@ -96,7 +101,7 @@ def read_page(picture, text):
         w for x, y, w in sorted(text, key=lambda t: t[1])
         if top < y * height < bottom and x < 0.25 and len(w) > 3
     ]
-    similar = [difflib.SequenceMatcher(None, a, b_).ratio() for a, b_ in zip(PROVINCES, names)]
+    similar = [difflib.SequenceMatcher(None, a.lower(), b_.lower()).ratio() for a, b_ in zip(PROVINCES, names)]
     if len(names) != len(PROVINCES) or min(similar) < 0.7:
         raise ValueError(f"provinces read as {names}")
 
@@ -138,7 +143,7 @@ def main():
                 problems.append(f"{pdf.parent.name}/{pdf.name}: {problem}")
 
     table = pd.DataFrame(rows, columns=["season", "file", "province", "date", "red"])
-    table.to_csv(PROJECT / "data" / "bulletins.csv", index=False)
+    table.to_csv(TABLE, index=False)
     print(f"{len(files)} bulletins, {table.file.nunique()} read, {len(problems)} problems")
     print("\n".join(problems))
     clash = table.groupby(["province", "date"]).red.nunique()

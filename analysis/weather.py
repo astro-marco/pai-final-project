@@ -7,9 +7,13 @@ Run from the project folder, after "download.py weather":
 Open-Meteo has no boundary layer height from January to June 2024. We fill it
 with the same ERA5 data taken from Copernicus, after checking that the two
 sources agree in November and December 2023, where we have both.
+
+With the word "test" at the end it does the same for 2025-26, inside
+data/test-2025-26/, where nothing has to be filled.
 """
 
 import json
+import sys
 from pathlib import Path
 
 import h5py
@@ -18,6 +22,9 @@ import pandas as pd
 
 PROJECT = Path(__file__).resolve().parent.parent
 RAW = PROJECT / "data" / "raw"
+TEST = sys.argv[1:2] == ["test"]  # the locked test year, in its own folder (download.py)
+WEATHER = PROJECT / "data" / "test-2025-26" / "weather" if TEST else RAW / "weather"
+OUT = PROJECT / "data" / "test-2025-26" if TEST else PROJECT / "data"
 
 NAMES = {
     "temperature_2m": "temperature",  # degrees Celsius
@@ -44,7 +51,7 @@ def copernicus():
 
 times, heights, latitudes, longitudes = copernicus()
 tables = []
-for path in sorted((RAW / "weather").glob("*.json")):
+for path in sorted(WEATHER.glob("*.json")):
     content = json.loads(path.read_text())
     table = pd.DataFrame(content["hourly"]).rename(columns=NAMES)
     table["time"] = pd.to_datetime(table["time"])
@@ -55,7 +62,7 @@ for path in sorted((RAW / "weather").glob("*.json")):
     column = np.flatnonzero(np.isclose(longitudes, content["longitude"], atol=0.01)).item()
     ours = pd.Series(np.round(heights[:, row, column] / 5) * 5, index=times)
     ours = table["time"].map(ours)
-    assert (ours - table["boundary_layer"]).abs().max() <= 5, path.stem
+    assert TEST or (ours - table["boundary_layer"]).abs().max() <= 5, path.stem
     table["boundary_layer"] = table["boundary_layer"].fillna(ours)
 
     # Wind as two numbers: how much blows from the east, how much from the north.
@@ -68,5 +75,5 @@ for path in sorted((RAW / "weather").glob("*.json")):
 
 weather = pd.concat(tables, ignore_index=True)
 assert weather.notna().all().all()
-weather.to_parquet(PROJECT / "data" / "weather.parquet", index=False)
+weather.to_parquet(OUT / "weather.parquet", index=False)
 print(weather.station.nunique(), "stations,", len(weather), "hours, no gaps")

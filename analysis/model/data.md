@@ -243,5 +243,8 @@ people drive, so traffic and NO₂ may go up.
   there are no trains. This gives 94 to 103 strike days per province in four
   years (buses, trams and metro only would give 31 to 44; with general
   strikes but no trains, 53 to 65).
+- **The locked test year** (read on 2026-12-20, no pollution value read): 72
+  strikes of 2025-26 concern our two regions; with the same rules 29 were left
+  out and 43 are in `data/test-2025-26/strike-days.csv`.
 - **Idea for later:** a small separate question, "how much does NO₂ rise in
   Milan on strike days?"
