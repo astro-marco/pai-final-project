@@ -11,8 +11,9 @@ submitted that evening. Every choice needed before opening them is made.
    See "The results".
 2. **Final test: done**, once, on 2026-12-20 at 14:42. See "The final test" under
    "The results". From now on the model does not change because of what it showed.
-3. **The two figures and the PDF** (two pages, 11 pt or more), see "How the PDF is
-   made".
+3. **The two figures and the PDF:** first draft made on 2026-12-20, in
+   `writeup/writeup.pdf` (two pages, 11 pt, the sections of the course's template);
+   the student has to read it. See "How the PDF is made".
 4. **The rest of the submission** (`README.md`, "What you submit"): a thumbnail 16:9,
    at least 640 × 360; a video of 60 seconds at most (not for who is under 18); a
    short text on how AI was used, from `AI-NOTES.md`.
@@ -285,6 +286,13 @@ Homebrew): version 0.17.0 from its official GitHub page, fingerprint checked, in
 to be put back. Its LaTeX packages are in the venv too:
 
     TECTONIC_CACHE_DIR="$PWD/.venv/tectonic-cache" .venv/bin/tectonic writeup/NAME.tex
+
+The figures and the numbers of the results come from the saved runs, with
+`.venv/bin/python -I analysis/figures.py`; run it before Tectonic if it changes. In the
+template "The test" comes before "Results", so in the PDF the calibration is Figure 1 and
+*b* is Figure 2. Moved to GitHub only, because of the two pages: the calibration by
+half-year, the ranges with 7, 14 and 28 days, the neural networks, the chances of seeing a
+fall of 3%, and the smallest margins that would have given "close".
 
 Tried with a test page: the PDF opens in the app's browser pane, accents, µg/m³ and
 tables are right. The pane does not update by itself: the PDF must be opened again after
