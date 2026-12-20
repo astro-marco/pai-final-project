@@ -50,8 +50,18 @@ Decided by the student on 2026-12-09. For each of the three models:
    - the writeup also gives, in one line, the same number for October to
      March and for April to September.
 
-   The course files and book do not define the average gap. If the lectures
-   define it differently, we use the lectures' definition.
+   The course's instructions for AI agents (`AGENTS.md`) name the average gap,
+   but neither they nor the book define it, and the student does not remember it
+   from the lectures (2026-12-20). So we keep the definition above, and the PDF
+   explains it in one line.
+
+   **Whole numbers** (the student's choice, 2026-12-20, before opening the test):
+   PM10 and PM2.5 are published rounded to whole numbers, so "over 15" means
+   15.5 or more before rounding. The model's chance is computed from there: 0.5 is
+   added to the four thresholds of PM10 and PM2.5, not to those of NO₂. On
+   SIMULATED pollution from a perfect model the average gap goes from 0.024 and
+   0.018 to 0.021 and 0.014 for PM10, from 0.020 and 0.025 to 0.015 and 0.011 for
+   PM2.5 (mean of 6 trials). *b* does not change.
 
 | Pollutant | Daily threshold | Set by |
 | --- | --- | --- |
@@ -120,6 +130,13 @@ run`, once, when the student says so; the result is saved like the first run.
   it has no baseline. This takes away 194 rows of PM10 and 202 of NO₂, none with a
   restriction. The dates of the other 69 sensors of particles used for Piedmont
   were checked too: no other one brings in an instrument that training did not see.
+- **Instruments that started after training stay out** (the student's question,
+  2026-12-20): they would add 295 station-days of PM10 to 28,529 (272 at Baceno),
+  51 of PM2.5 to 17,249 and none of NO₂. Their baseline would have to be learned
+  from the test year, or taken from another instrument of the station, and the
+  two can differ by about 6% (["Data cleaning rules"](data.md)). *b* is not
+  touched: in training every new instrument is already in the model (2,323 rows of
+  PM10, 1,967 of PM2.5, none of NO₂), and one check leaves them out.
 - **Still missing:** Corte Brugnatella from December 2025 (Arpae closed the
   station); NO₂ in July 2025 at Druento and Biella, and from July to early
   September at Settimo (no valid value at Arpa Piemonte either); single days. The

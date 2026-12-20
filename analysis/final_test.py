@@ -26,6 +26,9 @@ from results import RESULTS, data_used, new_run, save, saved_runs  # noqa: E402
 LOCK_FILE = PROJECT / "analysis" / "locked-test-set.json"
 
 THRESHOLDS = {"PM10": (50, 45), "PM2.5": (25, 15), "NO2": (50, 25)}  # µg/m³, MODEL.md
+# PM10 and PM2.5 are published as whole numbers, so "over 50" means 50.5 or more before rounding.
+# The chance is computed from there (the student's choice, 2026-12-20, before opening the test).
+ROUNDING = {"PM10": 0.5, "PM2.5": 0.5, "NO2": 0}
 SMALLEST_GROUP = 100  # rows
 HALVES = {"all the year": (0, 1), "October to March": (1,), "April to September": (0,)}
 
@@ -106,8 +109,9 @@ def evaluate(train, test, combination):
             ahead, sigma_ahead = expected[n:], sigma[n:]
     result["calibration"] = {}
     for threshold in THRESHOLDS[name]:
-        chance = chance_over(threshold, ahead, sigma_ahead)
-        over = test["y"].to_numpy() > np.log10(threshold)
+        line = threshold + ROUNDING[name]
+        chance = chance_over(line, ahead, sigma_ahead)
+        over = test["y"].to_numpy() > np.log10(line)
         result["calibration"][str(threshold)] = {
             "days_over_percent": round(100 * float(over.mean()), 2),
             **{label: calibration(chance[np.isin(cold, half)], over[np.isin(cold, half)])

@@ -32,8 +32,17 @@ extra that is not done in time is named as not done.
     them on knew no more than our model;
   - *the range contains zero:* the data are not enough to tell; this does not mean
     that restrictions do nothing;
-  - *whole widened range above zero:* still to be decided. The student found the
-    first proposal ("this method cannot measure the effect") too pessimistic.
+  - *whole widened range above zero:* on days with restrictions pollution was X%
+    higher than the model expected. It does not mean that restrictions pollute:
+    they start when smog is forecast. The model already takes weather, season and
+    past days into account, so this number probably shows how much the forecast
+    knew in addition; to separate the two, the regions' own forecasts are needed.
+    (The first proposal, "this method cannot measure the effect", was too
+    pessimistic for the student.)
+- **6 January 2023 in Piedmont** (decided by the student on 2026-12-20): the table
+  of the school closures does not have it inside the Christmas break, by mistake.
+  It stays as it is, with one line here: the day is already counted as a holiday,
+  had no restrictions, and moves *b* by about 0.01 points.
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
 - **One line each:** calibration at the other five thresholds; *b* from the
   same-day model; *b* with the reconstructed weather alone and on days with all
