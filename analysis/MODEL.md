@@ -23,7 +23,7 @@ code and the notes cite a section as `MODEL.md, "its name"`: find the name here.
 | [check-forecasts.md](model/check-forecasts.md) | Does *b* change if the model also sees a forecast with emissions and chemistry? | Check with the forecasts of Copernicus |
 | [check-network.md](model/check-network.md) | Tried on SIMULATED pollution and replaced by the squares of the weather. Kept as a record. | Check with a small neural network (tried, not used) |
 | [final-test.md](model/final-test.md) | What is computed on the locked test set, opened once. | The final test (on the locked test set, opened once); How the code does it |
-| [writeup.md](model/writeup.md) | What goes in the two pages, the limits to state, and the extras not done. | What goes in the writeup (two pages); Limits to state in the writeup (found in the audit of 2026-12-09); Extras not done; How the PDF is made |
+| [writeup.md](model/writeup.md) | What is left to do, what goes in the two pages, when a check is close, the limits to state, and the extras not done. | What is left to do; What goes in the writeup (two pages); When a check is close; Limits to state in the writeup (found in the audit of 2026-12-09); Extras not done; How the PDF is made |
 | [code-and-results.md](model/code-and-results.md) | Which file does what, and how each run is saved. | Where the code is; Saving the result |
 | [closed-questions.md](model/closed-questions.md) | The points of the reviews and audits, with where each decision is written. | Questions from the review of 2026-12-09 (all decided); Questions from the audit of 2026-12-09 (all decided); Points from the independent review of 2026-12-18 |
 
@@ -66,11 +66,14 @@ each monitoring station *s* and each day *t*:
      instrument: a station whose instrument was replaced has one pair for
      each;
    - the day's **weather**: each weather variable has its own weight *w*,
-     plus one extra weight for *station altitude × boundary layer height*
+     plus one extra weight for *station altitude × boundary layer height*.
+     Eight variables are reconstructed (ERA5). For four of them (temperature,
+     wind, rain, humidity) a second variable says how different the weather
+     measured near the station was from the reconstructed one
      (see ["Weather variables"](model/data.md));
    - the **calendar** (months, weeks or seasons, heating season, Sunday or
-     public holiday, Saturday): each has its own weight *g*; which ones is decided by
-     the contest (see ["Calendar and past days"](model/columns.md));
+     public holiday, Saturday): each has its own weight *g*; which ones was decided by
+     the contest, won by the four seasons with the heating season (see ["Calendar and past days"](model/columns.md));
    - the **school closures and New Year's Day**: four yes/no (the Christmas
      break, the summer break, the other school closures, 1 January), each
      with its own weight *g*, the same in every combination of the contest
@@ -115,15 +118,20 @@ y(s, t) ~ Normal( a(s) + a_winter(s)·cold half + Σ w·weather + Σ g·calendar
 | --- | --- |
 | *a(s)*, one per instrument (91 for PM10, 56 for PM2.5, 88 for NO₂) | The station's baseline |
 | *a_winter(s)*, one per instrument | How much more polluted the station usually is from October to March |
-| *w*, one per weather variable (8), plus one for altitude × boundary layer height | How much that variable raises or lowers pollution; the extra one says how that of the boundary layer changes with altitude |
-| *g*, one per calendar term (6 to 53, by contest) | How much that part of the calendar raises or lowers pollution |
+| *w*, one per weather variable (8 reconstructed, 4 measured near the station), plus one for altitude × boundary layer height | How much that variable raises or lowers pollution; the extra one says how that of the boundary layer changes with altitude |
+| *g*, one per calendar term (6: three for the seasons, the heating season, Sunday or public holiday, Saturday) | How much that part of the calendar raises or lowers pollution |
 | *g*, four more: Christmas break, summer break, other school closures, 1 January | How much pollution changes on those days, on top of the rest of the calendar |
-| *c*, one per past day or past week (4 or 8, by contest; twice as many in the PM2.5 and NO₂ models, which also see past PM10) | How much of the previous days' pollution carries over to today |
+| *c*, one for each of the past seven days and one for the week before (8; 16 in the PM2.5 and NO₂ models, which also see past PM10) | How much of the previous days' pollution carries over to today |
 | *h* | How much a whole-day public transport strike changes pollution |
 | *k* | The trend: how much pollution changes in one year |
 | *e* | How different the extraordinary period (COVID-19 state of emergency) was |
 | *b* | **The effect of the restriction**, on one condition: see ["When *b* is an effect"](model/meaning-of-b.md). As a percentage: (10^b − 1) × 100 |
 | *σ* (2: October to March, April to September) | How much days vary even when everything else is the same |
+
+In all: **219 parameters for PM10, 157 for PM2.5 and 221 for NO₂**, found on
+102,256, 55,581 and 101,379 rows of 83, 50 and 88 stations (one row is one station
+on one day). The table was brought up to date on 2026-12-20, after the audit: it
+still had the choices open before the contest. The model did not change.
 
 ## How we find the parameters
 

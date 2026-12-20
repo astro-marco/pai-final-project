@@ -240,8 +240,8 @@ def run_fit():
         main["N_days_all_stations_together"] = int(result["N"][1])
         # If N is over 56, the writeup says that the model leaves a slow pattern unexplained (MODEL.md).
         main["N_over_56"] = bool(max(result["N"]) > 56)
-        # How many rows the floor of 1 µg/m³ touched (MODEL.md, "Data cleaning rules"): the only
-        # rows where the two tables differ.
+        # How many rows the floor of 1 µg/m³ touched (MODEL.md, "Data cleaning rules"). The two tables
+        # also differ in the past days of the rows after them, which are not counted here.
         main["rows_raised_to_1"] = int((rows["y"] != low_floor[name]["y"]).sum())
         main["window_from_the_rule_days"] = int(result["rule_length"])
         main["window_from_fake_restrictions"] = windows[name]

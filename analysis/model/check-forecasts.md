@@ -69,6 +69,10 @@ own, not printed, like the first run.
 | both yes | cannot tell | the data cannot say, with the smallest margin that would have given "close" |
 | at least one no | any | we could not show that these forecasts add something that moves *b*, so the check says little about Arpa's forecasts; the difference between the two *b* is given with its window |
 
+With the verdict "different" the writeup adds that the second number is not a
+corrected answer: the forecast can remove only part of the problem (audit of
+2026-12-20, tried on SIMULATED pollution).
+
 **Not the answer:** the main model stays the only one that gives the answer and
 the only one tested on the locked test set, and the first run stays the one that
 counts.

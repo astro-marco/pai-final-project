@@ -51,9 +51,10 @@ Decided by the student on 2026-12-09. For each of the three models:
      March and for April to September.
 
    The course's instructions for AI agents (`AGENTS.md`) name the average gap,
-   but neither they nor the book define it, and the student does not remember it
-   from the lectures (2026-12-20). So we keep the definition above, and the PDF
-   explains it in one line.
+   but neither they nor the book define it. The student remembers the idea from
+   the course under another name, the model's *confidence* in groups of 10
+   percentage points (2026-12-20): the same groups as here. So we keep the
+   definition above, and the PDF explains it in one line.
 
    **Whole numbers** (the student's choice, 2026-12-20, before opening the test):
    PM10 and PM2.5 are published rounded to whole numbers, so "over 15" means

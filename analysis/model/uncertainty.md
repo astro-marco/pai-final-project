@@ -114,6 +114,9 @@ contained zero:
 | PM2.5 | 138 | 139 | 136 | 136 | +0.39% | the rule's window stays |
 | NO₂ | 140 | 145 | 143 | 143 | −0.02% | the rule's window stays |
 
+(With the school closures added on 2026-12-18 the decision for PM10 became 14 days:
+see "Run again on 2026-12-18" below. The 56 days here are no longer used.)
+
 `results.py fit` now takes the window from this file: 56 days for every PM10
 fit that uses the rule's window, the rule's window for PM2.5 and NO₂. The
 lines with 7, 14 and 28 days stay as they are.
@@ -229,7 +232,8 @@ the shorter legal heating period of winter 2022-23, the gas-saving decree
 (about 90% instead of 95% for PM10) does not depend on knowing the cause.
 **Decided by the student on 2026-12-14** (options: state it only; add a
 range widened by the test; one level per winter as a further check and a
-second test; price columns): PM10 uses 56-day windows (the rule), and next
+second test; price columns): PM10 uses 56-day windows (the rule; 14 days since
+2026-12-18), and next
 to its main range the writeup gives one wider range, never in its place.
 The range is widened around *b*, in log₁₀ units, by 1.96 times the spread
 (standard deviation) of the 150 fake effects divided by the mean half width

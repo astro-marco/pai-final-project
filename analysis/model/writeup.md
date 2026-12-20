@@ -2,6 +2,25 @@
 
 What goes in the two pages, the limits to state, and the extras not done. Part of the plan: the index is in [MODEL.md](../MODEL.md).
 
+## What is left to do
+
+Written on 2026-12-20, before *b* and the test were opened. Everything must be
+submitted that evening. Every choice needed before opening them is made.
+
+1. **Open *b***, when the student says so: `.venv/bin/python -I analysis/results.py
+   show` (it only prints the run saved on 2026-12-19). What to write for each
+   result is below. Then the check with the forecasts: `check_forecasts.py show`
+   (saved on 2026-12-20, not opened).
+2. **Final test**, when the student says so, once: commit everything first, then
+   `final_test.py run` and `final_test.py show`. It opens the locked year.
+   Commit right after: the result file and the date in `locked-test-set.json`.
+3. **The two figures and the PDF** (two pages, 11 pt or more), see "How the PDF is
+   made".
+4. **The rest of the submission** (`README.md`, "What you submit"): a thumbnail 16:9,
+   at least 640 × 360; a video of 60 seconds at most (not for who is under 18); a
+   short text on how AI was used, from `AI-NOTES.md`.
+5. **GitHub:** the commits of 2026-12-20 are not pushed yet; ask the student first.
+
 ## What goes in the writeup (two pages)
 
 Decided by the student on 2026-12-10. The main answer is computed first; any
@@ -18,7 +37,8 @@ extra that is not done in time is named as not done.
   2026-12-19, before any fit; point B1 of the review; not chosen: only "the
   data cannot tell" when a range contains zero; nothing more). A range that
   contains zero does not mean "no effect", so the writeup gives:
-  - for each pollutant, the falls that the data rule out (larger than the low
+  - for each pollutant, the falls that the data make unlikely (until 2026-12-20
+    "rule out", too strong for a 95% range; larger than the low
     end of the widened range), with the condition of ["When *b* is an effect"](meaning-of-b.md):
     if the forecast pushes *b* upwards, the real fall can be larger;
   - the falls that the data could see 8 times out of 10 (whole widened range
@@ -58,6 +78,38 @@ extra that is not done in time is named as not done.
   the small neural networks, tried on SIMULATED pollution, where they could
   never decide, and so replaced by the squares.
 - **On GitHub, linked from the PDF:** all the details and full numbers.
+
+**Pieces the course's template asks for** (found by the audit of 2026-12-20; to
+be added to the list above):
+
+- the student's question first ("do they work, and by how much?"), then what *b*
+  measures; and who would care about the answer;
+- how many rows the test has, and the date it was opened;
+- next to the test: the rule that Piedmont changed on 2025-09-26, the data of 2026
+  that are not verified yet, the holes filled from the two regional agencies;
+- "what would change your mind": for example, the archive of the forecasts of
+  Arpae and Arpa Piemonte;
+- the average gap explained in one line; the guess on PM2.5 in its final version;
+- the credits asked for by the EEA, Arpa Piemonte, Arpae, Open-Meteo, Copernicus
+  and ISTAT.
+
+**If it does not fit in two pages**, the audit proposes to move to GitHub, in
+this order (the student decides when the draft is there): the ranges with 7, 14
+and 28 days; the 0.37 floor; the line on the neural networks; the two checks on
+the measured weather; the calibration by half-year; the details of the extras not
+done. And to put the checks in one small table instead of one line each.
+
+## When a check is close
+
+Decided by the student on 2026-12-20, before anyone had opened *b* (not chosen: 2
+points; only the numbers). Five checks compute *b* again with one thing changed:
+the same-day model, only the reconstructed weather, only the days with all the
+measured weather, the floor of 0.37, without the new instruments. The writeup
+calls such a *b* **close** to the main one only if the two are less than **1
+percentage point** apart, the margin the student chose on 2026-12-14 for the other
+comparisons. A check that is not close does not make the main *b* wrong: the
+writeup gives the difference in points and does not say that nothing changes.
+The squares of the weather and the Copernicus forecasts keep their own verdicts.
 
 ## Limits to state in the writeup (found in the audit of 2026-12-09)
 

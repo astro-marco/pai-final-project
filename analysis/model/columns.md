@@ -38,7 +38,8 @@ passes the test is the one that gives the answer.
 stations with a restriction and stations without one (a **control group**,
 as in the studies on similar policies), so everything that is the same for
 the whole plain that day cancels out: weather the model does not see, dust
-from the Sahara, the season. If its *b* is close to the main one, these did
+from the Sahara, the season. If its *b* is close to the main one (less than 1
+percentage point away, see ["When a check is close"](writeup.md)), these did
 not move the answer. **The forecasts do not cancel out** (corrected on
 2026-12-19, point A1 of the review; before, the AI had written that they
 did): see ["When *b* is an effect"](meaning-of-b.md). How it is computed: from every column

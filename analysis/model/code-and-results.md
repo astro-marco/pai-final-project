@@ -10,6 +10,8 @@ on SIMULATED pollution):
 
 | File | What it holds |
 |---|---|
+| `analysis/download.py` | downloads the raw data, of training and of the test year |
+| `analysis/table.py` | builds the table of the training years, one row for each station and day |
 | `analysis/main_model.py` | the main model, the one that answers the question: its columns, the formula for the parameters, the score, the contest |
 | `analysis/uncertainty.py` | how sure we are of *b*: the block bootstrap, the window length, and the comparison of two *b* |
 | `analysis/results.py` | the commands: `contest`, `weather`, `fit` (computes and saves *b* and every check) and `show` |
@@ -21,6 +23,8 @@ on SIMULATED pollution):
 | `analysis/test_main_model.py` | the test of the main model on SIMULATED pollution |
 | `analysis/test_forecasts.py` | the test of the check with the forecasts, on SIMULATED pollution and forecasts |
 | `analysis/test_squares.py` | the test of the check with the squares of the weather, on SIMULATED pollution |
+| `analysis/test_fake_restrictions.py` | the test with fake restrictions, which says how wide the ranges must be |
+| `analysis/test_fake_day_before.py` | the same test for the check of the day before |
 | `analysis/test_check_network.py` | the test of the network check on SIMULATED pollution |
 
 ## Saving the result

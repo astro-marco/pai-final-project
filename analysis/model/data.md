@@ -202,14 +202,16 @@ Still to check when downloading (several found in the audit of
   everywhere (set on 2026-12-10);
 - ~~which time zone each source uses for its hours~~: checked on
   2026-12-11, see "What 'a day' is" in "Data cleaning rules";
-- whether the verified EEA data (E1a) for Italy up to mid-2025 is already
-  published;
-- how often Emilia-Romagna's bulletins came out, and how much manual work it
-  is to turn them, province by province, into a day-by-day record;
-- the licenses still marked "To check" in `SOURCES.md`;
-- that every municipality has a climate zone, including towns created by
+- ~~whether the verified EEA data (E1a) for Italy up to mid-2025 is already
+  published~~: it is, downloaded on 2026-12-10;
+- ~~how often Emilia-Romagna's bulletins came out, and how much manual work it
+  is to turn them, province by province, into a day-by-day record~~: done by
+  `read_bulletins.py`;
+- ~~the licenses still marked "To check" in `SOURCES.md`~~: none is left; where a
+  site gives no license, `SOURCES.md` says so;
+- ~~that every municipality has a climate zone, including towns created by
   mergers after 1993 (municipalities are taken from ISTAT's list at one
-  fixed date).
+  fixed date)~~: all 90 stations have one (checked again on 2026-12-20).
 
 ## Public transport strikes
 
