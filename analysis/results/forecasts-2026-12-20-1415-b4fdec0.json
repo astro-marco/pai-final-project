@@ -1,0 +1,143 @@
+{
+  "made": "2026-12-20T14:15:12",
+  "code_commit": "b4fdec0",
+  "code_changed_since_commit": false,
+  "reason_for_a_new_run": null,
+  "made_with": {
+    "data_sha256": {
+      "table.parquet": "1344c94f3a8e763f2c597d0e3a020de5ef249f256076a5f1ea164ccc8367a4fc",
+      "table-floor-0.37.parquet": "10b57262c33c2474a733e4e6b1060a7f0cf7da77d148602b800bc967cfb18736",
+      "measured-weather.parquet": "023e4842dad6d640f0f89e82081264560d3d6c9573effb4e4d4b3bed8534bb06"
+    },
+    "python": "3.10.5",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1"
+  },
+  "forecast_files_sha256": {
+    "2023-2024.zip": "04d475b229b6cd6b8622898e88ef0b09defe2f1ee20a5421ad1441a970c2012a",
+    "2024-2025.zip": "4b35bba77d10aadcb1fbf5876a154526deb26fb8522c303a411c4334494a4e8b",
+    "dbb718cb329c1242391bbecaedc025cb.zip": "a548d1cee18256e6364debbaffdfd268f552f00a48a6965d1d039f20142ffed6",
+    "f93a9ae3ab263486da6f525642bdece6.zip": "83318aab134ca963e4d1be22bcb2d714da017d5e76842b825c1f5e400f7304eb"
+  },
+  "repeats": 1000,
+  "seed": 2026,
+  "margin_points": 1.0,
+  "pollutants": {
+    "PM10": {
+      "question_1_score_without_and_with": [
+        0.19727,
+        0.21222
+      ],
+      "question_1_yes": true,
+      "question_2_forecast_higher_on_days_with_P": {
+        "forecast_PM10": {
+          "effect_percent": 3.157,
+          "low_percent": -2.098,
+          "high_percent": 9.018
+        }
+      },
+      "question_2_yes": false,
+      "main_model": {
+        "effect_percent": 1.419,
+        "low_percent": -2.453,
+        "high_percent": 6.183
+      },
+      "with_the_forecasts": {
+        "effect_percent": 0.75,
+        "low_percent": -3.296,
+        "high_percent": 5.351
+      },
+      "main_against_with_the_forecasts": {
+        "verdict": "cannot tell",
+        "smallest_delta_for_close": 2.066,
+        "difference_points": 0.669,
+        "equality_p_value": 0.4196,
+        "difference_low_points": -0.9,
+        "difference_high_points": 2.238
+      },
+      "rows": 102256,
+      "window_days": 14
+    },
+    "PM2.5": {
+      "question_1_score_without_and_with": [
+        0.13812,
+        0.1547
+      ],
+      "question_1_yes": true,
+      "question_2_forecast_higher_on_days_with_P": {
+        "forecast_PM2.5": {
+          "effect_percent": 3.444,
+          "low_percent": -1.62,
+          "high_percent": 8.993
+        },
+        "forecast_PM10": {
+          "effect_percent": 2.472,
+          "low_percent": -2.295,
+          "high_percent": 8.04
+        }
+      },
+      "question_2_yes": false,
+      "main_model": {
+        "effect_percent": 0.017,
+        "low_percent": -4.879,
+        "high_percent": 5.497
+      },
+      "with_the_forecasts": {
+        "effect_percent": -1.141,
+        "low_percent": -6.273,
+        "high_percent": 4.301
+      },
+      "main_against_with_the_forecasts": {
+        "verdict": "cannot tell",
+        "smallest_delta_for_close": 2.724,
+        "difference_points": 1.157,
+        "equality_p_value": 0.1958,
+        "difference_low_points": -0.546,
+        "difference_high_points": 2.86
+      },
+      "rows": 55581,
+      "window_days": 7
+    },
+    "NO2": {
+      "question_1_score_without_and_with": [
+        0.39739,
+        0.39915
+      ],
+      "question_1_yes": true,
+      "question_2_forecast_higher_on_days_with_P": {
+        "forecast_NO2": {
+          "effect_percent": 4.456,
+          "low_percent": -0.717,
+          "high_percent": 9.01
+        },
+        "forecast_PM10": {
+          "effect_percent": 3.453,
+          "low_percent": -1.436,
+          "high_percent": 9.095
+        }
+      },
+      "question_2_yes": false,
+      "main_model": {
+        "effect_percent": -3.055,
+        "low_percent": -4.825,
+        "high_percent": -1.123
+      },
+      "with_the_forecasts": {
+        "effect_percent": -3.314,
+        "low_percent": -5.101,
+        "high_percent": -1.444
+      },
+      "main_against_with_the_forecasts": {
+        "verdict": "close",
+        "smallest_delta_for_close": 0.513,
+        "difference_points": 0.259,
+        "equality_p_value": 0.0879,
+        "difference_low_points": -0.031,
+        "difference_high_points": 0.549
+      },
+      "rows": 101379,
+      "window_days": 7
+    }
+  }
+}
