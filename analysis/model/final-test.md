@@ -100,5 +100,14 @@ run`, once, when the student says so; the result is saved like the first run.
   the EEA gives 0, 1 or 2. On those days of Arpae's the value is 1.31 µg/m³ for
   PM2.5 and 1.25 for PM10, the typical value of such days in training (technical
   default of the AI). Leaving them out would take the cleanest days away.
-- Two instruments of PM2.5 and five of PM10 in Piedmont have no value in
-  the EEA's files of January 2026, and stay out where they are missing.
+- **Some stations still miss months in the EEA's files**, and stay out there.
+  In Piedmont, PM10: Casale (from January 2026), Torino Lingotto (January to
+  April), Asti Baussano and Vinchio (March to May), Baceno (from October 2025);
+  PM2.5: Casale (from January), Lingotto (January to May); NO₂: Revello (from
+  April). In Emilia-Romagna, Corte Brugnatella (PM10 and NO₂, from December 2025)
+  and Parco Bertozzi (NO₂, from January).
+  Arpa Piemonte's own service has most of the PM10 (checked on 2026-12-20 by
+  counting days, no value read). They are left out (default of the AI, told to the
+  student): at Casale those months come from another instrument, which has no
+  baseline from training; at Lingotto the PM2.5 sensor could not be matched with
+  certainty; the PM10 of the other four is about 2% of the test rows.
