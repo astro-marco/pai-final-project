@@ -27,3 +27,6 @@ writeup/WRITEUP-TEMPLATE.md
 # Downloaded data: it stays on this computer and is not published,
 # because each source has its own license.
 data/
+
+# The copy of the PDF with line numbers, for corrections (analysis/number_lines.py)
+writeup/writeup-lines.pdf

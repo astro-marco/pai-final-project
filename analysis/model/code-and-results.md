@@ -21,6 +21,7 @@ on SIMULATED pollution):
 | `analysis/agency_air.py` | the agencies' own pollution values for the days the EEA misses in the test year, and which of their sensors is which instrument |
 | `analysis/final_test.py` | the final test: `simulate` (on SIMULATED pollution), `run` (opens the test, once) and `show` |
 | `analysis/figures.py` | the two figures of the PDF and the numbers of its results, read from the saved runs |
+| `analysis/number_lines.py` | a copy of the PDF with line numbers in the margins, for the corrections |
 | `analysis/test_main_model.py` | the test of the main model on SIMULATED pollution |
 | `analysis/test_forecasts.py` | the test of the check with the forecasts, on SIMULATED pollution and forecasts |
 | `analysis/test_squares.py` | the test of the check with the squares of the weather, on SIMULATED pollution |

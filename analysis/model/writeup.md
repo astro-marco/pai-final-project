@@ -294,6 +294,11 @@ template "The test" comes before "Results", so in the PDF the calibration is Fig
 half-year, the ranges with 7, 14 and 28 days, the neural networks, the chances of seeing a
 fall of 3%, and the smallest margins that would have given "close".
 
+For the corrections, `.venv/bin/python -I analysis/number_lines.py` makes
+`writeup/writeup-lines.pdf` (not in git): the same pages, with a number beside each line
+in the margins (the student's idea). Run it again after each build. The PDF to submit is
+`writeup/writeup.pdf`.
+
 Tried with a test page: the PDF opens in the app's browser pane, accents, µg/m³ and
 tables are right. The pane does not update by itself: the PDF must be opened again after
 each build. The character "₂" is missing from the font: write `$\mathrm{NO_2}$`.
