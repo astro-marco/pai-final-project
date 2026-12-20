@@ -132,3 +132,11 @@ licenses as the training data, listed above:
 | Measured weather | Arpae Emilia-Romagna and Arpa Piemonte open data | The weather stations paired in training |
 | Days with restrictions | Arpae's 77 bulletins of the season 2025-26; Piedmont's record was already downloaded | One bulletin has no dates and all its circles are green; the others cover its days |
 | Public transport strikes | Commissione di garanzia sciopero | 72 strikes read one by one |
+
+## For the video only (checked on 2026-12-20)
+
+| Source | Link | What was read, and what for |
+| --- | --- | --- |
+| Stafoggia, De' Donato, Ancona, Ranzi and Michelozzi 2023, "Health impact of air pollution and air temperature in Italy: evidence for policy actions", Epidemiologia & Prevenzione 47(3 Suppl 1): 22-31 | https://doi.org/10.19191/EP23.3.S1.A619.040 | Only the abstract, on PubMed: each year in 2016-2019, 72,083 deaths in Italy were estimated to be attributable to PM2.5 above 5 µg/m³, 39,628 of them in the regions of the Po Valley. Cite only |
+| EEA, Air quality status report 2026, PM10 | https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2026/particulate-matter-pm10 | The passage that names the Po Valley, where weather and geography favour the accumulation of pollutants (CC BY 4.0) |
+| EEA, Air pollution country fact sheets 2025, Italy | https://www.eea.europa.eu/en/topics/in-depth/air-pollution/air-pollution-country-fact-sheets-2025/quick-country-facts | The passage on Italy: 43,083 deaths in 2023 estimated to be attributable to PM2.5 above 5 µg/m³ (CC BY 4.0) |
