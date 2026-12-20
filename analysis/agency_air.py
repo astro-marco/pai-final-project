@@ -24,6 +24,10 @@ PROJECT = Path(__file__).resolve().parent.parent
 RAW = PROJECT / "data" / "raw"
 SENSORS = PROJECT / "analysis" / "agency-sensors.csv"
 HOURS = 18  # hours needed for the mean of a day of NO2, as in table.py
+# Same name, another instrument: Arpa Piemonte ended Baceno's PM10_B on 10 July 2024 and registers
+# a new one from 4 July 2025, after training. The dates of all its sensors were checked on
+# 2026-12-20: no other sensor used in the test year starts after training.
+STARTED_AFTER = [("PM10", "IT1961A", "PM10_B")]
 
 
 def daily(rows):
@@ -100,6 +104,7 @@ def recognise():
     compared = found[found["share_near"] < 0.95]
     print("compared, and not the same instrument:", compared.round(3).to_string(index=False), sep="\n")
     found = found[found["share_near"] >= 0.95]
+    found = found[[key not in STARTED_AFTER for key in zip(found["pollutant"], found["station"], found["sensor"])]]
     # Arpae's PM2.5, Parco Bertozzi and Corte Brugnatella cannot be checked like this: the EEA does not have
     # them in those months. Arpae has one instrument for each station, so the number of the station is enough.
     others = instruments[instruments["station"].map(regions) == "Emilia-Romagna"].sort_values("new")

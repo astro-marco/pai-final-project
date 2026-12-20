@@ -25,6 +25,15 @@ extra that is not done in time is named as not done.
     below zero): at least about **7% for PM10, 8% for PM2.5 and 3% for NO₂**,
     worked out from the fake restrictions only, so approximate. A real fall of
     3% would be seen about 21%, 17% and 87% of the time.
+- **What to write for each result** (decided by the student on 2026-12-20, before
+  anyone had opened *b*; the same rule for the three pollutants):
+  - *whole widened range below zero:* on days with restrictions pollution was X%
+    lower; it is an effect of the restrictions only if the forecast that switched
+    them on knew no more than our model;
+  - *the range contains zero:* the data are not enough to tell; this does not mean
+    that restrictions do nothing;
+  - *whole widened range above zero:* still to be decided. The student found the
+    first proposal ("this method cannot measure the effect") too pessimistic.
 - **Figure 2:** calibration for PM10 above 50 µg/m³.
 - **One line each:** calibration at the other five thresholds; *b* from the
   same-day model; *b* with the reconstructed weather alone and on days with all

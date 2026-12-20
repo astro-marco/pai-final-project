@@ -114,6 +114,12 @@ run`, once, when the student says so; the result is saved like the first run.
   is cut one hour too early. The effect on a daily mean is about 0.01 in log₁₀,
   against a *σ* of about 0.1, so nothing was changed; the instruments of NO₂ are
   compared on November only.
+- **Baceno's PM10 is out from October 2025** (asked by the student, checked on
+  2026-12-20): Arpa Piemonte ended that instrument on 10 July 2024 and registers
+  another one, with the same name, from 4 July 2025. It started after training, so
+  it has no baseline. This takes away 194 rows of PM10 and 202 of NO₂, none with a
+  restriction. The dates of the other 69 sensors of particles used for Piedmont
+  were checked too: no other one brings in an instrument that training did not see.
 - **Still missing:** Corte Brugnatella from December 2025 (Arpae closed the
   station); NO₂ in July 2025 at Druento and Biella, and from July to early
   September at Settimo (no valid value at Arpa Piemonte either); single days. The
@@ -129,4 +135,4 @@ run`, once, when the student says so; the result is saved like the first run.
   0.04 for PM10, 0.03 for PM2.5 over 25 and NO₂ over 50, 0.02 for the other two.
 - **The whole test was also run on the rows of 2025-26 with SIMULATED pollution**,
   each real value replaced as soon as it was read: nothing breaks, and the rows are
-  24,846 for PM10, 13,591 for PM2.5 and 25,645 for NO₂.
+  24,652 for PM10, 13,591 for PM2.5 and 25,443 for NO₂.
