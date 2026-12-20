@@ -38,8 +38,8 @@ def percent(value, digits=1):
 
 
 def effect():
-    """Figure 1: b with the range of the writeup (the widened one), over the student's guess."""
-    figure, axes = plt.subplots(figsize=(8.5 * CM, 4.6 * CM))
+    """Figure 2: b with the range of the writeup (the widened one), over the student's guess."""
+    figure, axes = plt.subplots(figsize=(8.5 * CM, 4.1 * CM))
     for row, (name, label) in enumerate(NAMES.items()):
         main = FIT[name]["result"]
         wide, guess = main["widened_by_fake_restrictions"], main["guess"]
@@ -47,7 +47,9 @@ def effect():
         axes.plot([wide["low_percent"], wide["high_percent"]], [row, row], color=BLUE, lw=2, solid_capstyle="round")
         axes.plot(main["effect_percent"], row, "o", color=BLUE, ms=7, mec="white", mew=1)
         axes.text(24, row, percent(main["effect_percent"]), ha="right", va="center")
-    axes.text(-14.5, 0, "my guess", va="center", color=GRAY)
+    axes.legend([plt.Rectangle((0, 0), 1, 1, color=BAND), plt.Line2D([], [], color=BLUE, lw=2, marker="o", ms=7, mec="white")],
+                ["my guess", "$b$ and its 95% range"], loc="lower center", bbox_to_anchor=(0.45, 0.98), ncols=2,
+                frameon=False, borderpad=0, handlelength=1.6, handletextpad=0.5, columnspacing=1.5)
     axes.axvline(0, color=GRAY, lw=1, dashes=(5, 3), zorder=1.5)
     axes.set(xlim=(-21, 24), ylim=(2.5, -0.5), yticks=range(3), yticklabels=NAMES.values(),
              xticks=(-20, -10, 0, 10), xticklabels=("−20%", "−10%", "0%", "+10%"))
@@ -58,11 +60,10 @@ def effect():
 
 
 def calibration():
-    """Figure 2: for PM10 over 50 µg/m³, the chance given by the model and how often it happened."""
+    """Figure 1: for PM10 over 50 µg/m³, the chance given by the model and how often it happened."""
     groups = TEST["PM10"]["calibration"]["50"]["all the year"]["groups"]
-    figure, axes = plt.subplots(figsize=(7.4 * CM, 5.6 * CM))
+    figure, axes = plt.subplots(figsize=(7.4 * CM, 4.4 * CM))
     axes.plot([0, 100], [0, 100], color=GRAY, lw=1, dashes=(5, 3))
-    axes.text(60, 54, "perfect", color=GRAY, va="top")
     axes.plot([100 * g["mean_chance"] for g in groups], [100 * g["share_over"] for g in groups], "o", color=BLUE,
               ms=7, mec="white", mew=1, clip_on=False, zorder=3)
     ticks = range(0, 101, 25)
@@ -111,6 +112,8 @@ def numbers():
                   f"{key} score simple": f"{test['reference_model']['score_test']:.3f}"}
         for threshold, part in test["calibration"].items():
             found[f"{key} gap {threshold}"] = f"{part['all the year']['average_gap']:.3f}"
+    others = [float(value) for name, value in found.items() if " gap " in name and name != "pm10 gap 50"]
+    found |= {"other gaps low": f"{min(others):.3f}", "other gaps high": f"{max(others):.3f}"}
     found["wider"] = f"{100 * (max(part['result']['widened_by_fake_restrictions']['factor'] for part in FIT.values()) - 1):.0f}%"
     near = min(TEST["PM10"]["calibration"]["50"]["all the year"]["groups"], key=lambda g: abs(g["mean_chance"] - 0.45))
     found |= {"group chance": f"{100 * near['mean_chance']:.0f}%", "group share": f"{100 * near['share_over']:.0f}%"}

@@ -3,8 +3,8 @@
     .venv/bin/python -I analysis/number_lines.py    # writes writeup/writeup-lines.pdf (not in git)
 
 The pages of writeup.pdf are copied as they are and the numbers are printed over them, in the
-margins, so the width and the line breaks are the real ones. Beside a figure there are two
-columns: the left one has its numbers in the left margin, the right one in the right margin.
+margins, so the width and the line breaks are the real ones. Beside a figure or the table of the
+scores there are two columns: the left one has its numbers in the left margin, the right one in the right margin.
 Needs pdftotext and pdfinfo (poppler).
 """
 
@@ -17,7 +17,10 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent.parent
 WRITEUP = PROJECT / "writeup"
 LEFT, RIGHT = 47, 548  # where the numbers go, in points: the text is between 51 and 544
-FIGURES = {"1:": "figure-calibration.pdf", "2:": "figure-effect.pdf"}
+# Where the page has two columns: the first two words of the left one (for a figure, of its caption),
+# its width in cm (writeup.tex) and the figure above the caption.
+COLUMNS = {("Mean", "score"): (7.9, None), ("Figure", "1:"): (7.5, "figure-calibration.pdf"),
+           ("Figure", "2:"): (8.6, "figure-effect.pdf")}
 
 
 def run(*words):
@@ -37,21 +40,26 @@ def lines_of(words):
 
 def places(words):
     """Where each number goes on a page, in reading order: (side, height)."""
-    caption = next(a for a, b in zip(words, words[1:]) if a["text"] == "Figure" and b["text"] in FIGURES
-                   and a["left"] < 60)
-    number = words[words.index(caption) + 1]["text"]
-    size = re.search(r"Page size:\s+([\d.]+) x ([\d.]+)", run("pdfinfo", str(WRITEUP / FIGURES[number])))
-    top = caption["top"] - float(size[2]) - 8
-    # The gap between the two columns: from the end of the left one (7.5 or 8.6 cm wide, writeup.tex).
-    gap = 51 + (7.5 if number == "1:" else 8.6) * 72 / 2.54 + 4
-    below = [w for w in words if w["top"] > caption["top"] and w["left"] < gap < w["right"]]
-    end = min([w["top"] for w in below], default=10_000) - 3
-    inside = [w for w in words if top < w["middle"] < end]
-    left = [w for w in inside if w["left"] < gap and w["middle"] > caption["top"]]  # not the figure's own text
-    right = [w for w in inside if w["left"] > gap]
-    before, after = ([w for w in words if w["middle"] <= top], [w for w in words if w["middle"] >= end])
-    return [(side, height) for side, some in (("l", before), ("l", left), ("r", right), ("l", after))
-            for height in lines_of(some)]
+    found, rest = [], words
+    for start, after in zip(words, words[1:]):
+        width, figure = COLUMNS.get((start["text"], after["text"]), (None, None))
+        if width is None or start["left"] > 60:
+            continue
+        top = start["top"] - 8
+        if figure:
+            size = re.search(r"Page size:\s+([\d.]+) x ([\d.]+)", run("pdfinfo", str(WRITEUP / figure)))
+            top -= float(size[2])
+        gap = 51 + width * 72 / 2.54 + 4  # between the two columns
+        tall = 1.08 * (start["bottom"] - start["top"])  # only a section's title is taller than the text
+        below = [w for w in rest if w["top"] > start["top"]
+                 and (w["left"] < gap < w["right"] or w["bottom"] - w["top"] > tall)]
+        end = min([w["top"] for w in below], default=10_000) - 3
+        inside = [w for w in rest if top < w["middle"] < end]
+        left = [w for w in inside if w["left"] < gap and w["bottom"] > start["top"]]  # not the figure's own text
+        right = [w for w in inside if w["left"] > gap]
+        found += [("l", [w for w in rest if w["middle"] <= top]), ("l", left), ("r", right)]
+        rest = [w for w in rest if w["middle"] >= end]
+    return [(side, height) for side, some in (*found, ("l", rest)) for height in lines_of(some)]
 
 
 def main():

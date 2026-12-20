@@ -13,7 +13,7 @@ submitted that evening. Every choice needed before opening them is made.
    "The results". From now on the model does not change because of what it showed.
 3. **The two figures and the PDF:** first draft made on 2026-12-20, in
    `writeup/writeup.pdf` (two pages, 11 pt, the sections of the course's template);
-   the student has to read it. See "How the PDF is made".
+   the student read it and asked for corrections, made on the same day. See "How the PDF is made".
 4. **The rest of the submission** (`README.md`, "What you submit"): a thumbnail 16:9,
    at least 640 × 360; a video of 60 seconds at most (not for who is under 18); a
    short text on how AI was used, from `AI-NOTES.md`.
@@ -292,7 +292,11 @@ The figures and the numbers of the results come from the saved runs, with
 template "The test" comes before "Results", so in the PDF the calibration is Figure 1 and
 *b* is Figure 2. Moved to GitHub only, because of the two pages: the calibration by
 half-year, the ranges with 7, 14 and 28 days, the neural networks, the chances of seeing a
-fall of 3%, and the smallest margins that would have given "close".
+fall of 3%, and the smallest margins that would have given "close". After the student's
+corrections of 2026-12-20, also: the average gap of each of the five other limits (the PDF
+gives the lowest and the highest), the floor of 1 µg/m³ and its check (it is one of the
+"smaller changes"), the ranges of the day before for PM2.5 and NO₂, the verdicts of the
+Copernicus check.
 
 For the corrections, `.venv/bin/python -I analysis/number_lines.py` makes
 `writeup/writeup-lines.pdf` (not in git): the same pages, with a number beside each line
