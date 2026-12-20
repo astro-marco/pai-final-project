@@ -21,7 +21,6 @@ index.html
 package.json
 vite.config.js
 thumbnail/thumbnail-template.*
-video/VIDEO-SCRIPT.md
 writeup/WRITEUP-TEMPLATE.md
 
 # Downloaded data: it stays on this computer and is not published,
@@ -30,3 +29,7 @@ data/
 
 # The copy of the PDF with line numbers, for corrections (analysis/number_lines.py)
 writeup/writeup-lines.pdf
+
+# The video: the recording, the thumbnail and the pictures shown in it stay on
+# this computer and are not committed (student, 2026-12-20).
+video/
