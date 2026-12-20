@@ -1,0 +1,1035 @@
+{
+  "made": "2026-12-20T14:42:16",
+  "code_commit": "6716c6d",
+  "code_changed_since_commit": false,
+  "reason_for_a_new_run": null,
+  "made_with": {
+    "data_sha256": {
+      "table.parquet": "1344c94f3a8e763f2c597d0e3a020de5ef249f256076a5f1ea164ccc8367a4fc",
+      "table-floor-0.37.parquet": "10b57262c33c2474a733e4e6b1060a7f0cf7da77d148602b800bc967cfb18736",
+      "measured-weather.parquet": "023e4842dad6d640f0f89e82081264560d3d6c9573effb4e4d4b3bed8534bb06"
+    },
+    "python": "3.10.5",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1"
+  },
+  "test_table_sha256": "5479690ab60f1fed82ffeb647c1d755220e4471ff43fd87d52d55dceb8a1b80d",
+  "test": {
+    "from": "2025-07-01",
+    "to": "2026-06-30",
+    "seasons": [
+      "2025-26"
+    ]
+  },
+  "pollutants": {
+    "PM10": {
+      "rows_training": 102256,
+      "rows_test": 24652,
+      "stations_test": 83,
+      "main_model": {
+        "score_training": 0.20032,
+        "score_test": 0.20364,
+        "mean_error_test": 0.00674,
+        "spread_of_errors_test": 0.15486,
+        "sigma_warm_cold": [
+          0.13437,
+          0.17284
+        ]
+      },
+      "reference_model": {
+        "score_training": 0.15584,
+        "score_test": 0.15987,
+        "mean_error_test": -0.00683,
+        "spread_of_errors_test": 0.17053,
+        "sigma_warm_cold": [
+          0.14919,
+          0.19107
+        ]
+      },
+      "calibration": {
+        "50": {
+          "days_over_percent": 4.37,
+          "all the year": {
+            "average_gap": 0.028,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 20881,
+                "mean_chance": 0.0092,
+                "share_over": 0.0047
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1508,
+                "mean_chance": 0.1459,
+                "share_over": 0.1048
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 955,
+                "mean_chance": 0.2446,
+                "share_over": 0.2209
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 579,
+                "mean_chance": 0.3455,
+                "share_over": 0.3472
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 362,
+                "mean_chance": 0.4464,
+                "share_over": 0.4696
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 216,
+                "mean_chance": 0.5417,
+                "share_over": 0.5787
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 100,
+                "rows": 151,
+                "mean_chance": 0.6835,
+                "share_over": 0.7483
+              }
+            ]
+          },
+          "October to March": {
+            "average_gap": 0.0284,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 8692,
+                "mean_chance": 0.0188,
+                "share_over": 0.0107
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1493,
+                "mean_chance": 0.1462,
+                "share_over": 0.1058
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 954,
+                "mean_chance": 0.2446,
+                "share_over": 0.2212
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 579,
+                "mean_chance": 0.3455,
+                "share_over": 0.3472
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 362,
+                "mean_chance": 0.4464,
+                "share_over": 0.4696
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 216,
+                "mean_chance": 0.5417,
+                "share_over": 0.5787
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 100,
+                "rows": 151,
+                "mean_chance": 0.6835,
+                "share_over": 0.7483
+              }
+            ]
+          },
+          "April to September": {
+            "average_gap": 0.002,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 30,
+                "rows": 12205,
+                "mean_chance": 0.0025,
+                "share_over": 0.0005
+              }
+            ]
+          }
+        },
+        "45": {
+          "days_over_percent": 7.0,
+          "all the year": {
+            "average_gap": 0.0608,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 19928,
+                "mean_chance": 0.0111,
+                "share_over": 0.0067
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1571,
+                "mean_chance": 0.1456,
+                "share_over": 0.1241
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 1073,
+                "mean_chance": 0.2478,
+                "share_over": 0.2358
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 792,
+                "mean_chance": 0.345,
+                "share_over": 0.3914
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 545,
+                "mean_chance": 0.4462,
+                "share_over": 0.5284
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 369,
+                "mean_chance": 0.5475,
+                "share_over": 0.6748
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 229,
+                "mean_chance": 0.643,
+                "share_over": 0.7729
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 100,
+                "rows": 145,
+                "mean_chance": 0.7716,
+                "share_over": 0.8345
+              }
+            ]
+          },
+          "October to March": {
+            "average_gap": 0.061,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 7788,
+                "mean_chance": 0.0209,
+                "share_over": 0.0149
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1514,
+                "mean_chance": 0.1463,
+                "share_over": 0.1242
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 1066,
+                "mean_chance": 0.248,
+                "share_over": 0.2373
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 791,
+                "mean_chance": 0.345,
+                "share_over": 0.3919
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 545,
+                "mean_chance": 0.4462,
+                "share_over": 0.5284
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 369,
+                "mean_chance": 0.5475,
+                "share_over": 0.6748
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 229,
+                "mean_chance": 0.643,
+                "share_over": 0.7729
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 100,
+                "rows": 145,
+                "mean_chance": 0.7716,
+                "share_over": 0.8345
+              }
+            ]
+          },
+          "April to September": {
+            "average_gap": 0.0036,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 40,
+                "rows": 12205,
+                "mean_chance": 0.0056,
+                "share_over": 0.002
+              }
+            ]
+          }
+        }
+      }
+    },
+    "PM2.5": {
+      "rows_training": 55581,
+      "rows_test": 13591,
+      "stations_test": 50,
+      "main_model": {
+        "score_training": 0.15169,
+        "score_test": 0.14652,
+        "mean_error_test": 0.00687,
+        "spread_of_errors_test": 0.17395,
+        "sigma_warm_cold": [
+          0.15643,
+          0.18575
+        ]
+      },
+      "reference_model": {
+        "score_training": 0.09935,
+        "score_test": 0.09795,
+        "mean_error_test": -0.0074,
+        "spread_of_errors_test": 0.19457,
+        "sigma_warm_cold": [
+          0.17402,
+          0.21242
+        ]
+      },
+      "calibration": {
+        "25": {
+          "days_over_percent": 15.43,
+          "all the year": {
+            "average_gap": 0.0833,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 9660,
+                "mean_chance": 0.0127,
+                "share_over": 0.0082
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 809,
+                "mean_chance": 0.1446,
+                "share_over": 0.1557
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 600,
+                "mean_chance": 0.2486,
+                "share_over": 0.3217
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 531,
+                "mean_chance": 0.3468,
+                "share_over": 0.4444
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 537,
+                "mean_chance": 0.4495,
+                "share_over": 0.5736
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 500,
+                "mean_chance": 0.5497,
+                "share_over": 0.708
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 423,
+                "mean_chance": 0.6489,
+                "share_over": 0.818
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 80,
+                "rows": 295,
+                "mean_chance": 0.7462,
+                "share_over": 0.8169
+              },
+              {
+                "from_percent": 80,
+                "to_percent": 100,
+                "rows": 236,
+                "mean_chance": 0.8655,
+                "share_over": 0.9068
+              }
+            ]
+          },
+          "October to March": {
+            "average_gap": 0.0844,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 2967,
+                "mean_chance": 0.0252,
+                "share_over": 0.0233
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 737,
+                "mean_chance": 0.1456,
+                "share_over": 0.1655
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 594,
+                "mean_chance": 0.249,
+                "share_over": 0.3249
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 528,
+                "mean_chance": 0.3469,
+                "share_over": 0.4451
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 537,
+                "mean_chance": 0.4495,
+                "share_over": 0.5736
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 500,
+                "mean_chance": 0.5497,
+                "share_over": 0.708
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 423,
+                "mean_chance": 0.6489,
+                "share_over": 0.818
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 80,
+                "rows": 295,
+                "mean_chance": 0.7462,
+                "share_over": 0.8169
+              },
+              {
+                "from_percent": 80,
+                "to_percent": 100,
+                "rows": 236,
+                "mean_chance": 0.8655,
+                "share_over": 0.9068
+              }
+            ]
+          },
+          "April to September": {
+            "average_gap": 0.0067,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 40,
+                "rows": 6774,
+                "mean_chance": 0.0089,
+                "share_over": 0.0022
+              }
+            ]
+          }
+        },
+        "15": {
+          "days_over_percent": 33.15,
+          "all the year": {
+            "average_gap": 0.0743,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 5771,
+                "mean_chance": 0.0265,
+                "share_over": 0.0165
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1638,
+                "mean_chance": 0.1459,
+                "share_over": 0.0922
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 1015,
+                "mean_chance": 0.2464,
+                "share_over": 0.264
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 784,
+                "mean_chance": 0.3484,
+                "share_over": 0.4286
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 621,
+                "mean_chance": 0.4475,
+                "share_over": 0.599
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 497,
+                "mean_chance": 0.5489,
+                "share_over": 0.6479
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 503,
+                "mean_chance": 0.6507,
+                "share_over": 0.7714
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 80,
+                "rows": 643,
+                "mean_chance": 0.7507,
+                "share_over": 0.8663
+              },
+              {
+                "from_percent": 80,
+                "to_percent": 90,
+                "rows": 898,
+                "mean_chance": 0.8541,
+                "share_over": 0.931
+              },
+              {
+                "from_percent": 90,
+                "to_percent": 100,
+                "rows": 1221,
+                "mean_chance": 0.9485,
+                "share_over": 0.9664
+              }
+            ]
+          },
+          "October to March": {
+            "average_gap": 0.0711,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 1260,
+                "mean_chance": 0.028,
+                "share_over": 0.0492
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 543,
+                "mean_chance": 0.1486,
+                "share_over": 0.1676
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 458,
+                "mean_chance": 0.2498,
+                "share_over": 0.3122
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 454,
+                "mean_chance": 0.3493,
+                "share_over": 0.4053
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 448,
+                "mean_chance": 0.4486,
+                "share_over": 0.5826
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 433,
+                "mean_chance": 0.5496,
+                "share_over": 0.6443
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 468,
+                "mean_chance": 0.6508,
+                "share_over": 0.7628
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 80,
+                "rows": 637,
+                "mean_chance": 0.7509,
+                "share_over": 0.8666
+              },
+              {
+                "from_percent": 80,
+                "to_percent": 90,
+                "rows": 895,
+                "mean_chance": 0.8542,
+                "share_over": 0.9318
+              },
+              {
+                "from_percent": 90,
+                "to_percent": 100,
+                "rows": 1221,
+                "mean_chance": 0.9485,
+                "share_over": 0.9664
+              }
+            ]
+          },
+          "April to September": {
+            "average_gap": 0.0987,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 4511,
+                "mean_chance": 0.026,
+                "share_over": 0.0073
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1095,
+                "mean_chance": 0.1446,
+                "share_over": 0.0548
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 557,
+                "mean_chance": 0.2436,
+                "share_over": 0.2244
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 330,
+                "mean_chance": 0.3472,
+                "share_over": 0.4606
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 173,
+                "mean_chance": 0.4445,
+                "share_over": 0.6416
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 90,
+                "rows": 108,
+                "mean_chance": 0.596,
+                "share_over": 0.75
+              }
+            ]
+          }
+        }
+      }
+    },
+    "NO2": {
+      "rows_training": 101379,
+      "rows_test": 25443,
+      "stations_test": 88,
+      "main_model": {
+        "score_training": 0.38844,
+        "score_test": 0.39863,
+        "mean_error_test": -0.00091,
+        "spread_of_errors_test": 0.09668,
+        "sigma_warm_cold": [
+          0.09487,
+          0.10296
+        ]
+      },
+      "reference_model": {
+        "score_training": 0.31071,
+        "score_test": 0.32754,
+        "mean_error_test": -0.00525,
+        "spread_of_errors_test": 0.11379,
+        "sigma_warm_cold": [
+          0.11417,
+          0.12241
+        ]
+      },
+      "calibration": {
+        "50": {
+          "days_over_percent": 0.56,
+          "all the year": {
+            "average_gap": 0.1314,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 24392,
+                "mean_chance": 0.0035,
+                "share_over": 0.0002
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 489,
+                "mean_chance": 0.1401,
+                "share_over": 0.0082
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 230,
+                "mean_chance": 0.2447,
+                "share_over": 0.0652
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 121,
+                "mean_chance": 0.3444,
+                "share_over": 0.0992
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 100,
+                "rows": 211,
+                "mean_chance": 0.5993,
+                "share_over": 0.5024
+              }
+            ]
+          },
+          "October to March": {
+            "average_gap": 0.1325,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 12169,
+                "mean_chance": 0.0063,
+                "share_over": 0.0005
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 471,
+                "mean_chance": 0.1401,
+                "share_over": 0.0085
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 228,
+                "mean_chance": 0.2448,
+                "share_over": 0.0658
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 121,
+                "mean_chance": 0.3444,
+                "share_over": 0.0992
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 100,
+                "rows": 208,
+                "mean_chance": 0.601,
+                "share_over": 0.5
+              }
+            ]
+          },
+          "April to September": {
+            "average_gap": 0.0008,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 50,
+                "rows": 12246,
+                "mean_chance": 0.001,
+                "share_over": 0.0002
+              }
+            ]
+          }
+        },
+        "25": {
+          "days_over_percent": 20.95,
+          "all the year": {
+            "average_gap": 0.0437,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 16355,
+                "mean_chance": 0.0088,
+                "share_over": 0.0051
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1481,
+                "mean_chance": 0.1469,
+                "share_over": 0.1067
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 1034,
+                "mean_chance": 0.2495,
+                "share_over": 0.2108
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 872,
+                "mean_chance": 0.3481,
+                "share_over": 0.3452
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 779,
+                "mean_chance": 0.4502,
+                "share_over": 0.4904
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 735,
+                "mean_chance": 0.5505,
+                "share_over": 0.5878
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 816,
+                "mean_chance": 0.652,
+                "share_over": 0.7328
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 80,
+                "rows": 818,
+                "mean_chance": 0.7514,
+                "share_over": 0.8362
+              },
+              {
+                "from_percent": 80,
+                "to_percent": 90,
+                "rows": 926,
+                "mean_chance": 0.8511,
+                "share_over": 0.9298
+              },
+              {
+                "from_percent": 90,
+                "to_percent": 100,
+                "rows": 1627,
+                "mean_chance": 0.9616,
+                "share_over": 0.9914
+              }
+            ]
+          },
+          "October to March": {
+            "average_gap": 0.0445,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 5648,
+                "mean_chance": 0.0156,
+                "share_over": 0.0112
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 1047,
+                "mean_chance": 0.1483,
+                "share_over": 0.1175
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 809,
+                "mean_chance": 0.2508,
+                "share_over": 0.2237
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 700,
+                "mean_chance": 0.3488,
+                "share_over": 0.3629
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 641,
+                "mean_chance": 0.4507,
+                "share_over": 0.5086
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 613,
+                "mean_chance": 0.5504,
+                "share_over": 0.5661
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 702,
+                "mean_chance": 0.652,
+                "share_over": 0.7407
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 80,
+                "rows": 711,
+                "mean_chance": 0.7517,
+                "share_over": 0.8453
+              },
+              {
+                "from_percent": 80,
+                "to_percent": 90,
+                "rows": 796,
+                "mean_chance": 0.8509,
+                "share_over": 0.9334
+              },
+              {
+                "from_percent": 90,
+                "to_percent": 100,
+                "rows": 1530,
+                "mean_chance": 0.9625,
+                "share_over": 0.9922
+              }
+            ]
+          },
+          "April to September": {
+            "average_gap": 0.0566,
+            "groups": [
+              {
+                "from_percent": 0,
+                "to_percent": 10,
+                "rows": 10707,
+                "mean_chance": 0.0052,
+                "share_over": 0.0019
+              },
+              {
+                "from_percent": 10,
+                "to_percent": 20,
+                "rows": 434,
+                "mean_chance": 0.1437,
+                "share_over": 0.0806
+              },
+              {
+                "from_percent": 20,
+                "to_percent": 30,
+                "rows": 225,
+                "mean_chance": 0.2447,
+                "share_over": 0.1644
+              },
+              {
+                "from_percent": 30,
+                "to_percent": 40,
+                "rows": 172,
+                "mean_chance": 0.3452,
+                "share_over": 0.2733
+              },
+              {
+                "from_percent": 40,
+                "to_percent": 50,
+                "rows": 138,
+                "mean_chance": 0.4478,
+                "share_over": 0.4058
+              },
+              {
+                "from_percent": 50,
+                "to_percent": 60,
+                "rows": 122,
+                "mean_chance": 0.5511,
+                "share_over": 0.6967
+              },
+              {
+                "from_percent": 60,
+                "to_percent": 70,
+                "rows": 114,
+                "mean_chance": 0.6518,
+                "share_over": 0.6842
+              },
+              {
+                "from_percent": 70,
+                "to_percent": 80,
+                "rows": 107,
+                "mean_chance": 0.7498,
+                "share_over": 0.7757
+              },
+              {
+                "from_percent": 80,
+                "to_percent": 100,
+                "rows": 227,
+                "mean_chance": 0.8932,
+                "share_over": 0.9383
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
