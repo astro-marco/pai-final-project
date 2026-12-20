@@ -11,7 +11,7 @@
 \normalsize
 \DeclareCaptionFont{same}{\normalsize}
 \captionsetup{font=same,labelfont=bf,skip=3pt,justification=raggedright,singlelinecheck=false}
-\titleformat{\section}{\fontsize{12.5}{14}\selectfont\bfseries\color[HTML]{1B5CA8}}{}{0pt}{}
+\titleformat{\section}{\fontsize{12.5}{14}\selectfont\bfseries}{}{0pt}{}
 \titlespacing*{\section}{0pt}{4pt plus 1pt}{1pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
 \setlist[itemize]{nosep,leftmargin=10pt,labelsep=4pt}
@@ -39,16 +39,18 @@ I put together four kinds of data, for each station and each day from July 2021 
 \item \textbf{Weather:} temperature, wind, rain, humidity, pressure and how high the air mixes, from ERA5 (a computer reconstruction of past weather). For the first four, also the values measured by weather stations nearby.
 \item \textbf{Calendar:} seasons, heating season, weekends, holidays, school breaks, transport strikes, COVID emergency.
 \end{itemize}
-Each region runs its restrictions, and publishes them, on its own. That was the big obstacle: for Lombardy and Veneto I found no day-by-day record of the past, so only Piedmont and Emilia-Romagna are in. I also left out values marked as not valid and 16 days with no record.
+Each region runs its restrictions, and publishes them, on its own. That was the big obstacle: for Lombardy, Veneto and the Pordenone area I found no public day-by-day record of the past, so only Piedmont and Emilia-Romagna are in. I also left out values marked as not valid and 16 days with no record.
 
 \section{The model}
-There are three separate models, one for each pollutant, built in the same way but each with its own parameters. The pollution of one day at one station is a sum of features, plus random noise:
+All my models are \textbf{linear regressions}: the pollution of one day at one station is a sum of features, each with its weight, plus random noise. The main ones are three, one for each pollutant, each with its own parameters:
 \[ \log_{10}(\text{pollution}) = \text{station} + \text{weather} + \text{calendar} + \text{past pollution} + b \cdot \text{restriction} + \text{noise} \]
-\textit{Station} is the usual level of that station, with an extra one for winter. \textit{Weather} and \textit{calendar} are the data above, plus a yearly trend. \textit{Past pollution} is that of the two weeks before. \textit{Restriction} is 1 if any ban is on, and 0 if not. The \textit{noise} follows a Normal distribution with mean 0 and standard deviation \textit{σ}, different in winter and summer. Thanks to the logarithm, \textit{b} becomes a percentage: \textbf{how different the days with restrictions were from what the model expected}.
+\textit{Station} is the usual level of that station, with an extra one for winter. \textit{Weather} and \textit{calendar} are the data above, plus a yearly trend. \textit{Past pollution} is that of the two weeks before. \textit{Restriction} is 1 if any ban is on, and 0 if not. The \textit{noise} follows a Normal distribution with mean 0 and standard deviation \textit{σ}, different in winter and summer.
 
-Each feature has a weight; that of the restriction is \textit{b}. The weights, the stations' levels and the two \textit{σ} are the parameters: 219 for PM10, 157 for PM2.5, 221 for \no{}. I used the values with the highest score (log\textsubscript{10} likelihood): with a Normal distribution, a formula gives them. A contest chose the calendar (months, weeks or seasons) and how many past days to use: each version learned from the first three years, and the best score on the fourth won.
+\textbf{What does \textit{b} mean?} It is the weight of the restriction: how different pollution was, on days with restrictions, from what the model expected. Thanks to the logarithm, it can be read as a percentage.
 
-\textbf{When is \textit{b} an effect?} Restrictions start when PM10 is \textit{forecast} over 50\ug{}, the EU limit for one day, for three days in a row. I know roughly how the regions make that forecast (a computer model of weather, emissions and chemistry, checked by experts), but I found no archive. If it knew about smog that my model cannot see, \textit{b} is probably pushed up, and a real fall looks smaller. So \textit{b} is the effect of the restrictions only if the forecast knew no more than my model.
+The weights, the stations' levels and the two \textit{σ} are the parameters: 219 for PM10, 157 for PM2.5, 221 for \no{}. I used the values with the highest score (log\textsubscript{10} likelihood): with a Normal distribution, a formula gives them. A contest chose the calendar (months, weeks or seasons) and how many past days to use: each version learned from the first three years, and the best score on the fourth won.
+
+\textbf{When is \textit{b} an effect?} Restrictions start when PM10 is \textit{forecast} over 50\ug{}, the EU limit for one day, for three days in a row. I know roughly how that forecast is made (a computer model of weather, emissions and chemistry, checked by experts), but I found no archive. If it knew about smog my model cannot see, \textit{b} is probably pushed up, and a real fall looks smaller. So \textit{b} is an effect only if the forecast knew no more than my model.
 
 \textbf{A test with fake restrictions.} I took the real list of days with restrictions and shifted it, as if they had happened on other winter days, when no ban was on. There the true change is zero, so a good model should find about zero. I did it 150 times. My first model found +2.4\% for PM10, on average, because the stations with restrictions have dirtier winters. So I added the extra winter level, and the fake effect fell to +0.2\%.
 
@@ -70,7 +72,7 @@ Rows in the test year & \val{pm10 test rows} & \val{pm2.5 test rows} & \val{no2 
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[t]{9.2cm}\vspace{0pt}
-Higher is better. The scores are close to those of training, so the model works on a year it never saw. It also beats a simpler model without the calendar, the winter levels and most of the weather (it keeps only temperature and rain). Two things were different in the test year: from 26 September 2025 Piedmont's restrictions switch on more easily, and the data of 2026 are not verified yet (I filled the holes with the values of the two regional agencies).
+Higher is better. The scores are close to those of training, so the model works on a year it never saw. It also beats a simpler linear regression without the calendar, the winter levels and most of the weather (it keeps only temperature and rain). Two things were different in the test year: from 26 September 2025 Piedmont's restrictions switch on more easily, and the data of 2026 are not verified yet (I filled the holes with the values of the two regional agencies).
 \end{minipage}
 
 \vspace{4pt}
@@ -118,11 +120,11 @@ The model also sees the pollution forecasts of Copernicus, a European service & 
 \section{How sure am I?}
 I am fairly sure that \no{} was lower on those days, and less sure that the restrictions are the reason. \textbf{My guesses:} the 95\% range is all inside for PM10 and \no{}, partly inside for PM2.5. Three guesses cannot say if I am calibrated.
 
-\textbf{The ranges} come from a bootstrap: 1,000 new data sets, made of blocks of 7 or 14 days in a row, because one day is like the next. The fake restrictions tell if they are wide enough: there the true change is zero, so a 95\% range should contain zero about 142 times in 150. Mine did \val{pm10 fake zero}, \val{pm2.5 fake zero} and \val{no2 fake zero} times: I widened them by up to \val{wider}.
+\textbf{The ranges} come from a bootstrap: 1,000 new data sets, made of blocks of 7 or 14 days, because consecutive days are often similar. The fake restrictions tell if they are wide enough: there the true change is zero, and a 95\% range should contain it about 142 times in 150. Mine did \val{pm10 fake zero}, \val{pm2.5 fake zero} and \val{no2 fake zero} times: I widened them by up to \val{wider}.
 
 \textbf{Did the regions' forecast know more than my model?} I cannot rule it out. The day before a restriction starts, pollution was not clearly different from expected, but the ranges are wide (PM10: \val{pm10 eve low} to \val{pm10 eve high}). The forecasts of Copernicus move \textit{b} by \val{pm2.5 moved} points at most, but I could not show that they are higher on days with restrictions: they say little about the regions' own. \textbf{What would change my mind:} the archive of those.
 
-\textbf{Limitations.} \textit{b} is the effect of one day, for bans on paper (I do not know how many people follow them), and the bans changed a little over the years. Air moves: areas without restrictions can get cleaner air from those with them, and this hides part of the effect. By mistake, I did not mark 6 January 2023 as a school break in Piedmont (it moves \textit{b} by about 0.01 points). Not done: one \textit{b} for each region or kind of ban, Lombardy with a rebuilt record.
+\textbf{Limitations.} \textit{b} is the effect of one day of bans as announced (I have no data on compliance), and the bans changed a little over the years. Air moves: areas without restrictions can get cleaner air from those with them, which hides part of the effect. In Piedmont, 6 January 2023 counts as a holiday, not as a school break: an oversight I chose to leave (it moves \textit{b} by about 0.01 points). Not done: one \textit{b} for each region or kind of ban, and the other regions.
 
 \section{Sources}
 \emergencystretch=2em

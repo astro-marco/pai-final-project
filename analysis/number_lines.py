@@ -2,8 +2,8 @@
 
     .venv/bin/python -I analysis/number_lines.py    # writes writeup/writeup-lines.pdf (not in git)
 
-The pages of writeup.pdf are copied as they are and the numbers are printed over them, in the
-margins, so the width and the line breaks are the real ones. Beside a figure or the table of the
+The same LaTeX is built again with the numbers printed over it, in the margins, so the width and
+the line breaks are the real ones and the links still work. Beside a figure or the table of the
 scores there are two columns: the left one has its numbers in the left margin, the right one in the right margin.
 Needs pdftotext and pdfinfo (poppler).
 """
@@ -67,21 +67,19 @@ def main():
     pages = ET.fromstring(run("pdftotext", "-bbox", str(WRITEUP / "writeup.pdf"), "-")).iter(space + "page")
     body, count = [], 0
     for number, page in enumerate(pages, 1):
-        height = float(page.get("height"))
         words = [{"text": w.text, "left": float(w.get("xMin")), "right": float(w.get("xMax")),
                   "top": float(w.get("yMin")), "bottom": float(w.get("yMax")),
                   "middle": (float(w.get("yMin")) + float(w.get("yMax"))) / 2} for w in page.iter(space + "word")]
-        body.append(f"\\begin{{picture}}(0,0)\\put(0,{-height}){{\\includegraphics[page={number}]{{writeup.pdf}}}}")
+        body.append(f"\\ifnum\\value{{page}}={number}")
         for side, middle in places(words):
             count += 1
             x, anchor = (LEFT, "r") if side == "l" else (RIGHT, "l")
             body.append(f"\\put({x},{-middle:.2f}){{\\makebox(0,0)[{anchor}]{{{count}}}}}")
-        body.append("\\end{picture}\\newpage")
+        body.append("\\fi")
+    numbers = ("\\AddToHook{shipout/foreground}{\\setlength\\unitlength{1bp}\\sffamily\\fontsize{8}{8}\\selectfont"
+               "\\color[HTML]{C0392B}%\n" + "%\n".join(body) + "}\n\\begin{document}")
     source = WRITEUP / "writeup-lines.tex"
-    source.write_text("\\documentclass{article}\\usepackage[a4paper,margin=0pt,noheadfoot]{geometry}\n"
-                      "\\usepackage{graphicx,xcolor}\\pagestyle{empty}\\parindent=0pt\\topskip=0pt\\unitlength=1bp\n"
-                      "\\begin{document}\\sffamily\\fontsize{8}{8}\\selectfont\\color[HTML]{C0392B}\n"
-                      + "\n".join(body) + "\n\\end{document}\n")
+    source.write_text((WRITEUP / "writeup.tex").read_text().replace("\\begin{document}", numbers))
     subprocess.run([PROJECT / ".venv" / "bin" / "tectonic", source], check=True, capture_output=True,
                    env={**os.environ, "TECTONIC_CACHE_DIR": str(PROJECT / ".venv" / "tectonic-cache")})
     source.unlink()
