@@ -81,9 +81,9 @@ Higher is better. The scores are close to those of training, so the model works 
 \captionof{figure}{Chance of PM10 over 50\ug{} in the test year. Dashed line: a perfect match. When the model says \val{group chance}, it happens \val{group share} of the time.}
 \end{minipage}\hfill
 \begin{minipage}[t]{9.6cm}\vspace{0pt}
-The model also gives the chance that a day goes over a limit. I put the days in groups by their chance (0–10\%, 10–20\%...) and compared it with how often it really happened. The \textbf{average gap} is the mean distance between the two. For PM10 over 50\ug{} it is \val{pm10 gap 50}. A model with perfect chances gets a gap too, by luck: up to 0.044, 95 times out of 100. So here my model is calibrated.
+The model also gives the chance that a day goes over a limit. I put the days in groups by their chance (0–10\%, 10–20\%...) and compared it with how often it really happened. The \textbf{average gap} is the mean distance between the two. For PM10 over 50\ug{} it is \val{pm10 gap 50}. A model with perfect chances gets a gap too, by luck: for this limit up to 0.044, 95 times out of 100. So here my model is calibrated.
 
-I chose this limit before seeing any result, because it switches the restrictions on, but it is also the best of the six I tried. For PM10 over 45, PM2.5 over 25 and 15, \no{} over 50 and 25 (EU and WHO limits) the gaps, \val{other gaps low} to \val{other gaps high}, are larger than luck explains: the model is overconfident for \no{} over 50, and underconfident for the other four.
+I chose this limit before seeing any result, because it switches the restrictions on, but it is also the best of the six I tried. For PM10 over 45, PM2.5 over 25 and 15, \no{} over 50 and 25 (EU and WHO limits) the gaps, \val{other gaps low} to \val{other gaps high}, are larger than luck explains there (0.019 to 0.043): the model is overconfident for \no{} over 50, and underconfident for the other four.
 \end{minipage}
 
 \section{Results}
