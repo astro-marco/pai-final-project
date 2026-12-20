@@ -83,6 +83,9 @@ def recognise():
     for label, sensors in agency.items():
         if label != "training":
             table.RAW, table.FIRST, table.LAST = RAW / "after-test", sensors["day"].min(), sensors["day"].max()
+            # In summer time the hours of the EEA's provisional files are one hour late, so a day of NO2 is
+            # cut one hour too early there (audit of 2026-12-20): only November is compared.
+            sensors = sensors[(sensors["pollutant"] != "NO2") | (sensors["day"].dt.month == 11)].copy()
         sensors["station"] = sensors["place"].where(sensors["place"] != "", sensors["sensor"].map(numbers))
         for name in ("PM10", "PM2.5", "NO2"):
             mine = instruments[instruments["pollutant"] == name]
@@ -93,12 +96,15 @@ def recognise():
             counts = both.groupby(["station", "Samplingpoint", "sensor"])["near"].agg(["size", "mean"]).reset_index()
             found.append(counts.assign(pollutant=name, checked_on=label))
     found = pd.concat(found).rename(columns={"Samplingpoint": "sampling_point", "size": "days", "mean": "share_near"})
-    found = found[(found["days"] >= 10) & (found["share_near"] >= 0.95)]
-    # Arpae's PM2.5 and the NO2 of Parco Bertozzi cannot be checked like this, because the EEA does not have
+    found = found[found["days"] >= 10]
+    compared = found[found["share_near"] < 0.95]
+    print("compared, and not the same instrument:", compared.round(3).to_string(index=False), sep="\n")
+    found = found[found["share_near"] >= 0.95]
+    # Arpae's PM2.5, Parco Bertozzi and Corte Brugnatella cannot be checked like this: the EEA does not have
     # them in those months. Arpae has one instrument for each station, so the number of the station is enough.
     others = instruments[instruments["station"].map(regions) == "Emilia-Romagna"].sort_values("new")
     others = others.drop_duplicates(["pollutant", "station"], keep="last")
-    others = others[~others["sampling_point"].isin(found["sampling_point"])]
+    others = others[~others["sampling_point"].isin(pd.concat([found, compared])["sampling_point"])]
     others["sensor"] = others["station"].map({code: number for number, code in numbers.items()})
     found = pd.concat([found, others.dropna(subset=["sensor"])[["pollutant", "station", "sampling_point", "sensor"]]
                        .assign(checked_on="the station's number")])

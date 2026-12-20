@@ -80,7 +80,12 @@ def read_url(url, body=None, timeout=120):
     if body is not None:
         command += ["--header", "Content-Type: application/json"]
         command += ["--data", json.dumps(body)]
-    return subprocess.run(command + ["--", url], check=True, stdout=subprocess.PIPE).stdout
+    for attempt in range(4):  # a connection can break halfway
+        done = subprocess.run(command + ["--", url], stdout=subprocess.PIPE)
+        if done.returncode == 0:
+            return done.stdout
+        time.sleep(5)
+    sys.exit(f"The download failed four times (curl's error {done.returncode}): {url}")
 
 
 def save(path, content):
@@ -378,24 +383,34 @@ AIR_PERIODS = {"test": [(LOCK["locked_test"]["from"], LOCK["locked_test"]["to"])
                "after": [("2026-07-01", "2026-07-31"), ("2026-11-01", "2026-11-30")]}
 
 
-def arpae_rows(name, begin, end, **only):
+def arpae_rows(name, begin, end):
     """Rows of Arpae's public archive: station, pollutant, time, value."""
     period = {"$gte": begin + "T00:00:00+01:00", "$lt": end + "T00:00:00+01:00"}
-    where = quote(json.dumps({"parameter_name": name, "reftime": period, **only}))
+    where = quote(json.dumps({"parameter_name": name, "reftime": period}))
     rows = json.loads(read_url(f"{ARPAE_ARCHIVE}?where={where}&max_results=5000", timeout=300))["_items"]
     assert len(rows) < 5000
     return [[row["station_id"], name, row["reftime"], row["value"]] for row in rows]
 
 
+def arpae_hours(begin, end):
+    """The hours of NO2 of all the stations, `end` excluded, three days at a time (5,000 rows at most)."""
+    day, last, found = datetime.fromisoformat(begin), datetime.fromisoformat(end), []
+    while day < last:
+        after = min(day + timedelta(days=3), last)
+        found += arpae_rows("NO2", f"{day:%Y-%m-%d}", f"{after:%Y-%m-%d}")
+        day = after
+    return found
+
+
 def arpae_air():
-    """Arpae's public archive, January to June 2026: PM10 and PM2.5 of all the stations, NO2 of Parco Bertozzi."""
+    """Arpae's public archive, January to June 2026: PM10, PM2.5 and NO2 of all the stations."""
     assert TEST, "only for the test year"
     found = []
     for month in range(1, 7):
         # The archive writes the day of PM10 and PM2.5 at its end: the mean of 1 January has the date of 2 January.
         for name in ("PM10", "PM2.5"):
             found += arpae_rows(name, f"2026-{month:02d}-02", f"2026-{month + 1:02d}-02")
-        found += arpae_rows("NO2", f"2026-{month:02d}-01", f"2026-{month + 1:02d}-01", station_id="1127")
+        found += arpae_hours(f"2026-{month:02d}-01", f"2026-{month + 1:02d}-01")
     save(RAW / "arpae" / "archive-2026.json", json.dumps(found).encode())
 
 
@@ -451,6 +466,7 @@ def after_test():
     for begin, end in months:
         for name in ("PM10", "PM2.5"):
             found += arpae_rows(name, begin[:-1] + "2", end[:-1] + "2")
+        found += arpae_hours(begin, begin[:-2] + "16")
     save(folder / "arpae-archive.json", json.dumps(found).encode())
     names = "aria-stazioni-di-rilevamento-qualita-dell-aria-nella-regione-emilia-romagna/exports/json"
     save(folder / "arpae-stations.json", read_url(ARPAE_DATA + names))

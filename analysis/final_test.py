@@ -23,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from main_model import CONTEST_DAY, LOCK, PASTS, PROJECT, design, load, score, solve, sums  # noqa: E402
 from results import RESULTS, data_used, new_run, save, saved_runs  # noqa: E402
 
+LOCK_FILE = PROJECT / "analysis" / "locked-test-set.json"
+
 THRESHOLDS = {"PM10": (50, 45), "PM2.5": (25, 15), "NO2": (50, 25)}  # µg/m³, MODEL.md
 SMALLEST_GROUP = 100  # rows
 HALVES = {"all the year": (0, 1), "October to March": (1,), "April to September": (0,)}
@@ -113,15 +115,34 @@ def evaluate(train, test, combination):
     return result
 
 
+def check_training(trains, winners):
+    """The model tested must be the one of the first run: the same training rows and the same sigmas.
+
+    It reads the training years only, so it runs before the test is opened (audit of 2026-12-20).
+    """
+    first = min((json.loads(file.read_text()) for file in RESULTS.glob("fit-*.json")), key=lambda r: r["made"])
+    for name, train in trains.items():
+        main = first["pollutants"][name]["result"]
+        x = design(train, *winners[name], winter=True).to_numpy()
+        _, sigma = solve(sums(x, train["y"].to_numpy(), train["cold_half"].to_numpy()))
+        if len(train) != main["rows"] or not np.allclose(sigma, [main["sigma_warm"], main["sigma_cold"]], atol=6e-5):
+            sys.exit(f"{name}: the model is not the one of the first run. The test was not opened.")
+
+
 def run():
-    """Open the locked test year, once."""
+    """Open the locked test year, once. The opening is written down before the year is read."""
     commit, changed, reason = new_run("final-test", "final_test.py run")
     if changed:
         sys.exit("The code has changes not yet committed: commit it first. The test was not opened.")
+    if LOCK["opened"] and not reason:
+        sys.exit(f"The test was already opened on {LOCK['opened']}, and stopped before saving a result. Opening it"
+                 ' again needs the reason: final_test.py run "what went wrong". Nothing was read.')
     from final_table import TEST_FOLDER, make  # only here: nothing else reads the test year
     made = datetime.now()
     winners = json.loads((PROJECT / "analysis" / "contest.json").read_text())
-    first = min((json.loads(file.read_text()) for file in RESULTS.glob("fit-*.json")), key=lambda r: r["made"])
+    trains = load()
+    check_training(trains, winners)
+    LOCK_FILE.write_text(LOCK_FILE.read_text().replace('"opened": false', f'"opened": "{made:%Y-%m-%d %H:%M}"'))
     tests = make(LOCK["locked_test"], TEST_FOLDER, TEST_FOLDER)
     file = TEST_FOLDER / "table.parquet"
     pd.concat(tests.values(), ignore_index=True).to_parquet(file, index=False)
@@ -129,16 +150,9 @@ def run():
              "code_changed_since_commit": changed, "reason_for_a_new_run": reason, "made_with": data_used(),
              "test_table_sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
              "test": LOCK["locked_test"], "pollutants": {}}
-    for name, train in load().items():
-        part = evaluate(train, tests[name], winners[name])
-        # The model tested must be the one of the first run: same sigmas, same training rows.
-        main = first["pollutants"][name]["result"]
-        assert np.allclose(part["main_model"]["sigma_warm_cold"], [main["sigma_warm"], main["sigma_cold"]], atol=6e-5)
-        assert part["rows_training"] == main["rows"]
-        saved["pollutants"][name] = part
+    for name, train in trains.items():
+        saved["pollutants"][name] = evaluate(train, tests[name], winners[name])
     file = save("final-test", saved, made, commit, changed)
-    lock = PROJECT / "analysis" / "locked-test-set.json"
-    lock.write_text(lock.read_text().replace('"opened": false', f'"opened": "{made:%Y-%m-%d}"'))
     print(f"The test was opened. Saved in {file}. To see it: final_test.py show")
 
 

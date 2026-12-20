@@ -96,8 +96,8 @@ run`, once, when the student says so; the result is saved like the first run.
   advised leaving them out). `analysis/agency_air.py` takes the values that Arpa
   Piemonte and Arpae publish, only on the days the EEA misses and only from
   instruments used in training, because the model has one baseline for each
-  instrument. They add about 2,500 station-days of PM10, 5,100 of PM2.5 and 500
-  of NO₂.
+  instrument. They add about 2,500 station-days of PM10, 5,100 of PM2.5 and
+  1,000 of NO₂.
 - **How an instrument is recognised:** its values and the EEA's are within
   1 µg/m³ on at least 95% of the days. Only training days and July and November
   2026, after the test year, were compared (`analysis/agency-sensors.csv`). For
@@ -106,11 +106,27 @@ run`, once, when the student says so; the result is saved like the first run.
   it: there the number of the station is the only link.
 - **Two instruments of a station are never mixed inside a month:** the newer one
   counts (technical default of the AI; it changes nothing in 2024-25).
+- **The audit of 2026-12-20 found a hole left open:** on ten days of 2026 (7 to 9
+  and 24 February, 2 to 7 April) the EEA has no valid NO₂ for any station of
+  Emilia-Romagna. They are now filled from Arpae too.
+- **Hours moved by one** (found by the audit): in summer time the hours of the
+  EEA's provisional files are one hour late, so from 29 March 2026 a day of NO₂
+  is cut one hour too early. The effect on a daily mean is about 0.01 in log₁₀,
+  against a *σ* of about 0.1, so nothing was changed; the instruments of NO₂ are
+  compared on November only.
 - **Still missing:** Corte Brugnatella from December 2025 (Arpae closed the
   station); NO₂ in July 2025 at Druento and Biella, and from July to early
   September at Settimo (no valid value at Arpa Piemonte either); single days. The
   stations of Emilia-Romagna have no row for 1 October 2025, because no bulletin
   covers it, as for the first days of other seasons in training.
+- **How the test is opened** (changed after the audit): the program first checks,
+  on the training years only, that the rows and the two *σ* are those of the first
+  run; then it writes the date in `locked-test-set.json`; only then it reads the
+  test year. If it breaks halfway, the opening has left a trace, and a second one
+  needs a reason. Tried on copies with SIMULATED pollution.
+- **How to read the average gap** (from the audit): the stations' errors go
+  together on the same day, so also a perfect model can have a gap up to about
+  0.04 for PM10, 0.03 for PM2.5 over 25 and NO₂ over 50, 0.02 for the other two.
 - **The whole test was also run on the rows of 2025-26 with SIMULATED pollution**,
   each real value replaced as soon as it was read: nothing breaks, and the rows are
-  24,846 for PM10, 13,591 for PM2.5 and 24,223 for NO₂.
+  24,846 for PM10, 13,591 for PM2.5 and 25,645 for NO₂.
