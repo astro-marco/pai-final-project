@@ -119,3 +119,11 @@ writeup names them in one line among the limits, with the reason on GitHub.
   often act on the same days), and their pollution on the same day as an
   input would take away part of the effect. Their weather stations would be
   a correct input, but only for a few stations near the borders.
+
+## How the PDF is made
+
+Decided by the student on 2026-12-20: in LaTeX, in a chat of its own, with the
+draft written last, after the results. A PDF inside the project opens in the
+app's browser pane, next to the chat, where the student can read it and give
+feedback. There is no LaTeX program on the computer yet: the AI suggested
+Tectonic, from Homebrew (the student has not answered yet). Otherwise Overleaf.

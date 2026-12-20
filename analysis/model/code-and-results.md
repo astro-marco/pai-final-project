@@ -16,6 +16,7 @@ on SIMULATED pollution):
 | `analysis/check_network.py` | the check with the small neural network: tried, replaced on 2026-12-19, not run on the real pollution |
 | `analysis/check_forecasts.py` | the check with the forecasts of Copernicus: `files`, `fit` (saved without printing it) and `show` |
 | `analysis/final_table.py` | the table of the locked test year, and `rehearse`, which rebuilds 2024-25 to check it |
+| `analysis/agency_air.py` | the agencies' own pollution values for the days the EEA misses in the test year, and which of their sensors is which instrument |
 | `analysis/final_test.py` | the final test: `simulate` (on SIMULATED pollution), `run` (opens the test, once) and `show` |
 | `analysis/test_main_model.py` | the test of the main model on SIMULATED pollution |
 | `analysis/test_forecasts.py` | the test of the check with the forecasts, on SIMULATED pollution and forecasts |

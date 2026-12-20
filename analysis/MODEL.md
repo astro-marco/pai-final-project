@@ -23,7 +23,7 @@ code and the notes cite a section as `MODEL.md, "its name"`: find the name here.
 | [check-forecasts.md](model/check-forecasts.md) | Does *b* change if the model also sees a forecast with emissions and chemistry? | Check with the forecasts of Copernicus |
 | [check-network.md](model/check-network.md) | Tried on SIMULATED pollution and replaced by the squares of the weather. Kept as a record. | Check with a small neural network (tried, not used) |
 | [final-test.md](model/final-test.md) | What is computed on the locked test set, opened once. | The final test (on the locked test set, opened once); How the code does it |
-| [writeup.md](model/writeup.md) | What goes in the two pages, the limits to state, and the extras not done. | What goes in the writeup (two pages); Limits to state in the writeup (found in the audit of 2026-12-09); Extras not done |
+| [writeup.md](model/writeup.md) | What goes in the two pages, the limits to state, and the extras not done. | What goes in the writeup (two pages); Limits to state in the writeup (found in the audit of 2026-12-09); Extras not done; How the PDF is made |
 | [code-and-results.md](model/code-and-results.md) | Which file does what, and how each run is saved. | Where the code is; Saving the result |
 | [closed-questions.md](model/closed-questions.md) | The points of the reviews and audits, with where each decision is written. | Questions from the review of 2026-12-09 (all decided); Questions from the audit of 2026-12-09 (all decided); Points from the independent review of 2026-12-18 |
 

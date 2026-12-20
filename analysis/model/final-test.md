@@ -88,26 +88,29 @@ run`, once, when the student says so; the result is saved like the first run.
   the model says and 0.05 to 0.06 when it is noisier, and other pollution in the
   test year does not move the predictions.
 - **Pollution of January to June 2026 is not verified yet** (decided before any
-  download, see ["Data cleaning rules"](data.md)). In those files the EEA has no
-  PM2.5 for Emilia-Romagna's 24 stations, and no PM10 for one of them.
-- **Those stations come from Arpae itself** (the student's idea, 2026-12-20,
-  before opening the test; the AI had advised leaving them out). Arpae's open data
-  have all 24, on 97% of the days. It is the same measure: on PM10 in July and
-  November 2026, outside training and test, 2,353 station-days out of 2,353 are
-  equal to the EEA's. It is used only for the instruments without a single value in
-  the EEA's files of 2026.
-- **Days under what the instrument can see** (3 µg/m³): Arpae gives no number,
-  the EEA gives 0, 1 or 2. On those days of Arpae's the value is 1.31 µg/m³ for
-  PM2.5 and 1.25 for PM10, the typical value of such days in training (technical
-  default of the AI). Leaving them out would take the cleanest days away.
-- **Some stations still miss months in the EEA's files**, and stay out there.
-  In Piedmont, PM10: Casale (from January 2026), Torino Lingotto (January to
-  April), Asti Baussano and Vinchio (March to May), Baceno (from October 2025);
-  PM2.5: Casale (from January), Lingotto (January to May); NO₂: Revello (from
-  April). In Emilia-Romagna, Corte Brugnatella (PM10 and NO₂, from December 2025)
-  and Parco Bertozzi (NO₂, from January).
-  Arpa Piemonte's own service has most of the PM10 (checked on 2026-12-20 by
-  counting days, no value read). They are left out (default of the AI, told to the
-  student): at Casale those months come from another instrument, which has no
-  baseline from training; at Lingotto the PM2.5 sensor could not be matched with
-  certainty; the PM10 of the other four is about 2% of the test rows.
+  download, see ["Data cleaning rules"](data.md)), and those files of the EEA
+  have holes: no PM2.5 for Emilia-Romagna's 24 stations, few days in many months
+  for Piedmont's PM10.
+- **The holes are filled from the two agencies** that send the EEA its data (the
+  student's idea and choice, 2026-12-20, before opening the test; the AI had
+  advised leaving them out). `analysis/agency_air.py` takes the values that Arpa
+  Piemonte and Arpae publish, only on the days the EEA misses and only from
+  instruments used in training, because the model has one baseline for each
+  instrument. They add about 2,500 station-days of PM10, 5,100 of PM2.5 and 500
+  of NO₂.
+- **How an instrument is recognised:** its values and the EEA's are within
+  1 µg/m³ on at least 95% of the days. Only training days and July and November
+  2026, after the test year, were compared (`analysis/agency-sensors.csv`). For
+  Arpae, 2,376 days of PM10 out of 2,376 and 92 of PM2.5 out of 92 are equal. The
+  PM2.5 of its other stations cannot be compared, because the EEA does not have
+  it: there the number of the station is the only link.
+- **Two instruments of a station are never mixed inside a month:** the newer one
+  counts (technical default of the AI; it changes nothing in 2024-25).
+- **Still missing:** Corte Brugnatella from December 2025 (Arpae closed the
+  station); NO₂ in July 2025 at Druento and Biella, and from July to early
+  September at Settimo (no valid value at Arpa Piemonte either); single days. The
+  stations of Emilia-Romagna have no row for 1 October 2025, because no bulletin
+  covers it, as for the first days of other seasons in training.
+- **The whole test was also run on the rows of 2025-26 with SIMULATED pollution**,
+  each real value replaced as soon as it was read: nothing breaks, and the rows are
+  24,846 for PM10, 13,591 for PM2.5 and 24,223 for NO₂.

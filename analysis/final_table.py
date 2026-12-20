@@ -11,8 +11,6 @@ with the rows of data/table.parquet: they must be the same. So the code is check
 opening the test. The real table is made only by final_test.py, when the test is opened.
 """
 
-import json
-import re
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agency_air  # noqa: E402
 import main_model  # noqa: E402
 import measured_weather  # noqa: E402
 import table  # noqa: E402
@@ -28,54 +27,27 @@ import table  # noqa: E402
 PROJECT = main_model.PROJECT
 DATA = PROJECT / "data"
 TEST_FOLDER = DATA / "test-2025-26"
-ARPAE = Path("arpae") / "particles-2026.json"  # inside TEST_FOLDER (download.py)
-# Below 3 µg/m³, what the instrument can see, Arpae gives no number, and the EEA gives 0, 1 or 2.
-# On those days we use the typical value of such days in training, in Emilia-Romagna: the mean of
-# their logarithms, with 0 raised to 1 as everywhere (903 days of PM10 and 1,543 of PM2.5).
-UNDER_THE_LIMIT = {"PM10": 1.25, "PM2.5": 1.31}
-
-
-def arpae_values(name, instruments, file):
-    """Arpae's daily means of one pollutant, in the shape of table.valid_values.
-
-    Arpae names the stations, so they are matched by name and province. Its numbers are those of
-    the EEA (checked on PM10 in July and November 2026, outside training and test).
-    """
-    stations = pd.read_csv(DATA / "stations.csv").set_index("station")
-    stations = stations[stations["region"] == "Emilia-Romagna"]
-    short = lambda text: re.sub(r"[^a-z]", "", re.sub(r"\b(san|s\.) ", "s", text.lower()))
-    mine = instruments[(instruments["pollutant"] == name) & instruments["station"].isin(stations.index)]
-    mine = mine.sort_values("new").drop_duplicates("station", keep="last").set_index("station")["sampling_point"]
-    known = {(short(stations.at[s, "name"]), stations.at[s, "province"]): s for s in mine.index}
-    assert len(known) == len(mine)
-    rows = pd.DataFrame(json.loads(file.read_text()))
-    rows = rows[rows["inquinante"] == {"PM10": "pm10", "PM2.5": "pm25"}[name]]
-    rows["station"] = [known.get((short(n), p)) for n, p in zip(rows["nome_stazione"], rows["sigla_provincia"])]
-    under = rows["dato_sotto_soglia_rilevamento"].astype(str) == "True"
-    rows["value"] = rows["valore"].astype(float).where(~under, UNDER_THE_LIMIT[name])
-    rows = rows.dropna(subset=["station", "value"])
-    rows["day"] = pd.to_datetime(rows["data"])
-    rows["Samplingpoint"] = rows["station"].map(mine)
-    assert not rows.duplicated(["station", "day"]).any() and (rows["value"] >= 0).all()
-    return rows[["station", "Samplingpoint", "day", "value"]]
 
 
 def pollution_of(name, instruments, days, raw):
     """Daily means (days x stations) of the instruments used in training, and their baselines."""
     mine = instruments[instruments["pollutant"] == name]
     values = table.valid_values(name, set(mine["station"]))
-    if (raw / ARPAE).exists() and name in UNDER_THE_LIMIT:
-        # Arpae's values, only for the instruments without a single one in the EEA's files of 2026.
-        arpae = arpae_values(name, instruments, raw / ARPAE)
-        there = set(values.loc[values["day"] >= arpae["day"].min(), "Samplingpoint"])
-        arpae = arpae[~arpae["Samplingpoint"].isin(there)]
-        print(f"{name}: {arpae['station'].nunique()} stations from Arpae in 2026")
-        values = pd.concat([values, arpae], ignore_index=True)
+    if (raw / "piedmont-air").exists():  # the test year: the agencies' values, only on the days the EEA misses
+        agency = agency_air.values(name, raw)
+        agency = agency[agency["day"].isin(days)].merge(values, on=["station", "Samplingpoint", "day"], how="left",
+                                                        suffixes=("", "_eea"))
+        agency = agency[agency["value_eea"].isna()].drop(columns="value_eea")
+        print(f"{name}: {len(agency)} daily values of single instruments from the two agencies")
+        values = pd.concat([values, agency], ignore_index=True)
     # An instrument that did not measure in training has no baseline, so it is left out.
     values = values.merge(mine[["sampling_point", "baseline", "new"]],
                           left_on="Samplingpoint", right_on="sampling_point")
-    # If an old and a new instrument of a station measured on the same day, the new one counts.
-    values = values.sort_values("new").drop_duplicates(["station", "day"], keep="last")
+    # If an old and a new instrument of a station measured in the same month, the new one counts for
+    # the whole month, so two instruments with different baselines are never mixed day by day.
+    months = [values["station"], values["day"].dt.to_period("M")]
+    values = values[values["new"] == values.groupby(months)["new"].transform("max")]
+    assert not values.duplicated(["station", "day"]).any()
     return [values.pivot(index="day", columns="station", values=column).reindex(days)
             for column in ("value", "baseline")]
 

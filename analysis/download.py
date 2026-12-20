@@ -19,6 +19,13 @@ source, into data/test-2025-26/, a folder that no other script reads until the
 final test (the student's OK, 2026-12-20). Nothing here prints a value:
 
     .venv/bin/python -I analysis/download.py eea test
+    .venv/bin/python -I analysis/download.py arpae_air test
+    .venv/bin/python -I analysis/download.py piedmont_air test
+
+To recognise the agencies' instruments (analysis/agency_air.py), outside the test year:
+
+    .venv/bin/python -I analysis/download.py piedmont_air
+    .venv/bin/python -I analysis/download.py after_test
 """
 
 import csv
@@ -29,6 +36,7 @@ import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import quote
 
 PROJECT = Path(__file__).resolve().parent.parent
 RAW = PROJECT / "data" / "raw"
@@ -359,19 +367,96 @@ def piedmont_days(points):
         save(path, json.dumps(days).encode())
 
 
-def arpae_particles():
-    """Arpae's daily PM10 and PM2.5 of January to June 2026, for the test year only.
+# The agencies' own pollution data, to fill what the EEA's files of the test year do not have yet
+# (the student's idea, 2026-12-20). `agency_air.py` uses them.
+ARPAE_ARCHIVE = "https://apps.arpae.it/REST/qa_archivio_dati_public"
+PIEDMONT_AIR = "https://aria.ambiente.piemonte.it/ariaweb/"
+# The test year, and the two periods used only to recognise the instruments: one inside the
+# training years, one after the test year (the EEA's files of 2026 are needed there).
+AIR_PERIODS = {"test": [(LOCK["locked_test"]["from"], LOCK["locked_test"]["to"])],
+               "training": [("2024-01-01", "2024-04-30"), ("2024-09-01", "2024-12-31"), ("2025-03-01", "2025-06-30")],
+               "after": [("2026-07-01", "2026-07-31"), ("2026-11-01", "2026-11-30")]}
 
-    The EEA has no PM2.5 of Emilia-Romagna for those months yet (the student's idea, 2026-12-20).
-    """
+
+def arpae_rows(name, begin, end, **only):
+    """Rows of Arpae's public archive: station, pollutant, time, value."""
+    period = {"$gte": begin + "T00:00:00+01:00", "$lt": end + "T00:00:00+01:00"}
+    where = quote(json.dumps({"parameter_name": name, "reftime": period, **only}))
+    rows = json.loads(read_url(f"{ARPAE_ARCHIVE}?where={where}&max_results=5000", timeout=300))["_items"]
+    assert len(rows) < 5000
+    return [[row["station_id"], name, row["reftime"], row["value"]] for row in rows]
+
+
+def arpae_air():
+    """Arpae's public archive, January to June 2026: PM10 and PM2.5 of all the stations, NO2 of Parco Bertozzi."""
     assert TEST, "only for the test year"
-    query = "where=inquinante%20in%20('pm10','pm25')%20and%20data%3E=date'2026-01-01'"
-    query += f"%20and%20data%3C=date'{PERIOD['to']}'"
-    url = f"{ARPAE_DATA}aria-indicatori-giornalieri-di-qualita-dell-aria/exports/json?{query}"
-    save(RAW / "arpae" / "particles-2026.json", read_url(url, timeout=300))
+    found = []
+    for month in range(1, 7):
+        # The archive writes the day of PM10 and PM2.5 at its end: the mean of 1 January has the date of 2 January.
+        for name in ("PM10", "PM2.5"):
+            found += arpae_rows(name, f"2026-{month:02d}-02", f"2026-{month + 1:02d}-02")
+        found += arpae_rows("NO2", f"2026-{month:02d}-01", f"2026-{month + 1:02d}-01", station_id="1127")
+    save(RAW / "arpae" / "archive-2026.json", json.dumps(found).encode())
+
+
+def piedmont_air():
+    """Arpa Piemonte's daily PM10 and PM2.5 and hourly NO2: every sensor of our stations."""
+    with (PROJECT / "data" / "stations.csv").open() as file:
+        ours = {row["station"] for row in csv.DictReader(file) if row["region"] == "Piedmont"}
+    service = PIEDMONT_AIR + "awws/airdbService/"
+    places = {record["codice_eoi"]: f"{place['codice_istat_comune']}.{place['progr_punto_com']}"
+              for place in json.loads(read_url(service + "stations")) for record in place["records"]
+              if record["codice_eoi"] in ours and record["data_fine"] is None}
+    assert set(places) == ours
+    milliseconds = lambda day: int(datetime.fromisoformat(day).timestamp() * 1000)
+    for label in (["test"] if TEST else ["training", "after"]):
+        for station, place in sorted(places.items()):
+            path = RAW / "piedmont-air" / label / f"{station}.json"
+            if path.exists():
+                continue
+            found = []
+            for begin, end in AIR_PERIODS[label]:
+                when = f"?beginDate={milliseconds(begin)}&endDate={milliseconds(end)}&publicView=true"
+                sensors = [("NO2", "04")]
+                for kind in json.loads(read_url(f"{service}sensorcategories/{place}.13/sensortypenames{when}")):
+                    if kind["name"] in ("PM10", "PM2.5"):
+                        names = json.loads(read_url(f"{service}sensortypes/{kind['key']}/sensornames{when}"))
+                        # "H": the same instrument hour by hour; the daily means are enough.
+                        sensors += [(kind["name"], n["key"].split(".", 2)[2]) for n in names if n["key"][-1] != "H"]
+                for name, sensor in sensors:
+                    body = {"periodo_da": f"{datetime.fromisoformat(begin):%d%m%Y}",
+                            "periodo_a": f"{datetime.fromisoformat(end):%d%m%Y}", "flag_validato": False,
+                            "formato": "json", "stazioni": [{"id_stazione": place, "parametri": [sensor]}]}
+                    url = PIEDMONT_AIR + "ariaws/rest/getRilevamenti?offset=0&limit=20000"
+                    answer = json.loads(read_url(url, body, timeout=300))
+                    assert answer["resultTotalCount"] == len(answer["risultati"])
+                    # State V: validated by the agency. The others are missing, not valid or not yet checked.
+                    found += [[name, sensor, r["data"], r["ora"], r["valore"]]
+                              for r in answer["risultati"] if r["stato"] == "V"]
+            save(path, json.dumps(found).encode())
+
+
+def after_test():
+    """July and November 2026, after the test year, used only to recognise the instruments: EEA and Arpae."""
+    folder = RAW / "after-test"
+    months = (("2026-07-01", "2026-08-01"), ("2026-11-01", "2026-12-01"))
+    for pollutant in ("PM10", "PM2.5", "NO2"):
+        for begin, end in months:
+            body = {"countries": ["IT"], "cities": [], "pollutants": [pollutant], "dataset": 1, "source": "API",
+                    "dateTimeStart": begin + "T00:00:00Z", "dateTimeEnd": end + "T00:00:00Z"}
+            path = folder / "eea" / pollutant / f"{begin}_{end}.zip"
+            if not path.exists():
+                save(path, read_url(EEA, body, timeout=600))
+    found = []
+    for begin, end in months:
+        for name in ("PM10", "PM2.5"):
+            found += arpae_rows(name, begin[:-1] + "2", end[:-1] + "2")
+    save(folder / "arpae-archive.json", json.dumps(found).encode())
+    names = "aria-stazioni-di-rilevamento-qualita-dell-aria-nella-regione-emilia-romagna/exports/json"
+    save(folder / "arpae-stations.json", read_url(ARPAE_DATA + names))
 
 
 if __name__ == "__main__":
-    sources = [piedmont, istat, emilia, eea, arpae_particles, stations, weather, strikes, strike_details,
+    sources = [piedmont, istat, emilia, eea, after_test, arpae_air, piedmont_air, stations, weather, strikes, strike_details,
                measured_emilia, measured_piedmont]
     {source.__name__: source for source in sources}[sys.argv[1]]()
