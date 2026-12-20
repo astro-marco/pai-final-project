@@ -9,9 +9,8 @@ submitted that evening. Every choice needed before opening them is made.
 
 1. **Open *b*: done** on 2026-12-20 at 14:27, with the check with the forecasts.
    See "The results".
-2. **Final test**, when the student says so, once: commit everything first, then
-   `final_test.py run` and `final_test.py show`. It opens the locked year.
-   Commit right after: the result file and the date in `locked-test-set.json`.
+2. **Final test: done**, once, on 2026-12-20 at 14:42. See "The final test" under
+   "The results". From now on the model does not change because of what it showed.
 3. **The two figures and the PDF** (two pages, 11 pt or more), see "How the PDF is
    made".
 4. **The rest of the submission** (`README.md`, "What you submit"): a thumbnail 16:9,
@@ -26,7 +25,7 @@ Opened on 2026-12-20 at 14:27, at the student's word. Before opening, checked th
 nothing had to be computed again: the three data files have the same fingerprints as
 in the saved run, and the code of the model had not changed (only a comment in
 `results.py`). The numbers come from `fit-2026-12-19-1501-1c135bf.json` and
-`forecasts-2026-12-20-1415-b4fdec0.json`. The final test is still closed.
+`forecasts-2026-12-20-1415-b4fdec0.json`.
 
 | | PM10 | PM2.5 | NO₂ |
 | --- | --- | --- | --- |
@@ -64,6 +63,45 @@ What the rules written before say about them:
   "close".
 - **Warning check:** no signal, but with ranges this wide a shift of *b* by a few
   points is still possible.
+
+### The final test
+
+Opened once, on 2026-12-20 at 14:42, with committed code (`6716c6d`); the numbers are
+in `final-test-2026-12-20-1442-6716c6d.json`. It checks the predictions and the
+calibration, not *b*. Scores are compared only within one pollutant.
+
+| | PM10 | PM2.5 | NO₂ |
+| --- | --- | --- | --- |
+| rows, stations | 24,652, 83 | 13,591, 50 | 25,443, 88 |
+| **score on the test year** | **0.204** | **0.147** | **0.399** |
+| score on training | 0.200 | 0.152 | 0.388 |
+| score of the simpler reference model on the test year | 0.160 | 0.098 | 0.328 |
+| spread of the errors, log₁₀ (as a factor) | 0.155 (× or ÷ 1.43) | 0.174 (1.49) | 0.097 (1.25) |
+| mean error, log₁₀ | +0.007 | +0.007 | −0.001 |
+
+| Threshold (µg/m³) | Days over | Average gap | A perfect model stays under (95 times out of 100) | What the groups show |
+| --- | --- | --- | --- | --- |
+| PM10 over 50 (Figure 2) | 4.4% | **0.028** | 0.044 | calibrated, as far as this test can see |
+| PM10 over 45 | 7.0% | 0.061 | 0.043 | underconfident: 55% predicted, 67% happened |
+| PM2.5 over 25 | 15.4% | 0.083 | 0.029 | underconfident: 55% predicted, 71% happened |
+| PM2.5 over 15 | 33.1% | 0.074 | 0.020 | underconfident: 55% predicted, 65% happened |
+| NO₂ over 50 | 0.6% | 0.131 | 0.029 | overconfident: 14% predicted, 1% happened |
+| NO₂ over 25 | 20.9% | 0.044 | 0.019 | underconfident: 85% predicted, 93% happened |
+
+October to March gives almost the same gaps as the whole year (0.028, 0.061, 0.084,
+0.071, 0.133, 0.045). April to September: 0.002, 0.004, 0.007, 0.099, 0.001, 0.057, but
+all except the fourth and the last come from one group only, so they say little. The
+limits of the perfect model are those of the audit of 2026-12-20, simulated on the rows
+of 2024-25.
+
+- **The predictions hold on a year never seen:** the scores are close to those of
+  training, higher for PM10 and NO₂ and a little lower for PM2.5.
+- **The calendar and the less obvious weather help:** on the test year the main model
+  gives the real values a probability density about 11% (PM10), 12% (PM2.5) and 18%
+  (NO₂) higher than the reference model, as a typical (geometric) mean over the rows.
+- **The chances of going over a threshold are good only for PM10 over 50.** That
+  threshold was chosen for Figure 2 on 2026-12-10, before any result, and it is also the
+  one that came out best: the writeup must say so and give the other five next to it.
 
 ## What goes in the writeup (two pages)
 

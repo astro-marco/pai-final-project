@@ -118,7 +118,7 @@ one on 2026-12-20: together they cover all the 1,461 days of training.
 | Barkjohn et al. 2021, correction of PurpleAir PM2.5 in the United States, Atmospheric Measurement Techniques | https://pmc.ncbi.nlm.nih.gov/articles/PMC8422884 | Only a search summary: raw values about 40% too high, worse in humid air |
 | IQAir, where the data of the AirVisual platform come from | https://www.iqair.com/newsroom/how-iqair-ensures-data-quality-on-the-airvisual-platform | Only a search summary: about half from government stations, half from cheap sensors |
 
-## The locked test year, 2025-26 (downloaded on 2026-12-20, not opened yet)
+## The locked test year, 2025-26 (downloaded and opened on 2026-12-20)
 
 In `data/test-2025-26/`, with `analysis/download.py ... test`. Same sources and
 licenses as the training data, listed above:
