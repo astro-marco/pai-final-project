@@ -277,5 +277,15 @@ writeup names them in one line among the limits, with the reason on GitHub.
 Decided by the student on 2026-12-20: in LaTeX, in a chat of its own, with the
 draft written last, after the results. A PDF inside the project opens in the
 app's browser pane, next to the chat, where the student can read it and give
-feedback. There is no LaTeX program on the computer yet: the AI suggested
-Tectonic, from Homebrew (the student has not answered yet). Otherwise Overleaf.
+feedback.
+
+**Tectonic** (the student's choice on 2026-12-20: inside the venv, not from
+Homebrew): version 0.17.0 from its official GitHub page, fingerprint checked, in
+`.venv/bin/tectonic`. It is not a Python package, so if the venv is made again it has
+to be put back. Its LaTeX packages are in the venv too:
+
+    TECTONIC_CACHE_DIR="$PWD/.venv/tectonic-cache" .venv/bin/tectonic writeup/NAME.tex
+
+Tried with a test page: the PDF opens in the app's browser pane, accents, µg/m³ and
+tables are right. The pane does not update by itself: the PDF must be opened again after
+each build. The character "₂" is missing from the font: write `$\mathrm{NO_2}$`.
