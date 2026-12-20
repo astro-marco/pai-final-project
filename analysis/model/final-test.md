@@ -89,5 +89,16 @@ run`, once, when the student says so; the result is saved like the first run.
   test year does not move the predictions.
 - **Pollution of January to June 2026 is not verified yet** (decided before any
   download, see ["Data cleaning rules"](data.md)). In those files the EEA has no
-  PM2.5 for 24 of Emilia-Romagna's stations, so from January the PM2.5 test is
-  made almost only of Piedmont's stations: the writeup says so.
+  PM2.5 for Emilia-Romagna's 24 stations, and no PM10 for one of them.
+- **Those stations come from Arpae itself** (the student's idea, 2026-12-20,
+  before opening the test; the AI had advised leaving them out). Arpae's open data
+  have all 24, on 97% of the days. It is the same measure: on PM10 in July and
+  November 2026, outside training and test, 2,353 station-days out of 2,353 are
+  equal to the EEA's. It is used only for the instruments without a single value in
+  the EEA's files of 2026.
+- **Days under what the instrument can see** (3 µg/m³): Arpae gives no number,
+  the EEA gives 0, 1 or 2. On those days of Arpae's the value is 1.31 µg/m³ for
+  PM2.5 and 1.25 for PM10, the typical value of such days in training (technical
+  default of the AI). Leaving them out would take the cleanest days away.
+- Two instruments of PM2.5 and five of PM10 in Piedmont have no value in
+  the EEA's files of January 2026, and stay out where they are missing.

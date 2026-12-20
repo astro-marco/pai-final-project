@@ -11,6 +11,8 @@ with the rows of data/table.parquet: they must be the same. So the code is check
 opening the test. The real table is made only by final_test.py, when the test is opened.
 """
 
+import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -26,12 +28,49 @@ import table  # noqa: E402
 PROJECT = main_model.PROJECT
 DATA = PROJECT / "data"
 TEST_FOLDER = DATA / "test-2025-26"
+ARPAE = Path("arpae") / "particles-2026.json"  # inside TEST_FOLDER (download.py)
+# Below 3 µg/m³, what the instrument can see, Arpae gives no number, and the EEA gives 0, 1 or 2.
+# On those days we use the typical value of such days in training, in Emilia-Romagna: the mean of
+# their logarithms, with 0 raised to 1 as everywhere (903 days of PM10 and 1,543 of PM2.5).
+UNDER_THE_LIMIT = {"PM10": 1.25, "PM2.5": 1.31}
 
 
-def pollution_of(name, instruments, days):
+def arpae_values(name, instruments, file):
+    """Arpae's daily means of one pollutant, in the shape of table.valid_values.
+
+    Arpae names the stations, so they are matched by name and province. Its numbers are those of
+    the EEA (checked on PM10 in July and November 2026, outside training and test).
+    """
+    stations = pd.read_csv(DATA / "stations.csv").set_index("station")
+    stations = stations[stations["region"] == "Emilia-Romagna"]
+    short = lambda text: re.sub(r"[^a-z]", "", re.sub(r"\b(san|s\.) ", "s", text.lower()))
+    mine = instruments[(instruments["pollutant"] == name) & instruments["station"].isin(stations.index)]
+    mine = mine.sort_values("new").drop_duplicates("station", keep="last").set_index("station")["sampling_point"]
+    known = {(short(stations.at[s, "name"]), stations.at[s, "province"]): s for s in mine.index}
+    assert len(known) == len(mine)
+    rows = pd.DataFrame(json.loads(file.read_text()))
+    rows = rows[rows["inquinante"] == {"PM10": "pm10", "PM2.5": "pm25"}[name]]
+    rows["station"] = [known.get((short(n), p)) for n, p in zip(rows["nome_stazione"], rows["sigla_provincia"])]
+    under = rows["dato_sotto_soglia_rilevamento"].astype(str) == "True"
+    rows["value"] = rows["valore"].astype(float).where(~under, UNDER_THE_LIMIT[name])
+    rows = rows.dropna(subset=["station", "value"])
+    rows["day"] = pd.to_datetime(rows["data"])
+    rows["Samplingpoint"] = rows["station"].map(mine)
+    assert not rows.duplicated(["station", "day"]).any() and (rows["value"] >= 0).all()
+    return rows[["station", "Samplingpoint", "day", "value"]]
+
+
+def pollution_of(name, instruments, days, raw):
     """Daily means (days x stations) of the instruments used in training, and their baselines."""
     mine = instruments[instruments["pollutant"] == name]
     values = table.valid_values(name, set(mine["station"]))
+    if (raw / ARPAE).exists() and name in UNDER_THE_LIMIT:
+        # Arpae's values, only for the instruments without a single one in the EEA's files of 2026.
+        arpae = arpae_values(name, instruments, raw / ARPAE)
+        there = set(values.loc[values["day"] >= arpae["day"].min(), "Samplingpoint"])
+        arpae = arpae[~arpae["Samplingpoint"].isin(there)]
+        print(f"{name}: {arpae['station'].nunique()} stations from Arpae in 2026")
+        values = pd.concat([values, arpae], ignore_index=True)
     # An instrument that did not measure in training has no baseline, so it is left out.
     values = values.merge(mine[["sampling_point", "baseline", "new"]],
                           left_on="Samplingpoint", right_on="sampling_point")
@@ -71,7 +110,7 @@ def make(period, folder, raw):
     stations["municipality_code"] = stations["municipality_code"].str.zfill(6)
     instruments = pd.read_csv(PROJECT / "analysis" / "instruments.csv")
     everyday = pd.date_range(first - pd.Timedelta(days=table.PAST), last)
-    pollution = {name: pollution_of(name, instruments, everyday) for name in main_model.POLLUTANTS}
+    pollution = {name: pollution_of(name, instruments, everyday, raw) for name in main_model.POLLUTANTS}
     pm10_from = table.nearest_pm10(stations, set(instruments.loc[instruments["pollutant"] == "PM10", "station"]))
 
     table.RAW = DATA / "raw"  # Piedmont's record of restrictions is one file for all the years

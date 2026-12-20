@@ -359,7 +359,19 @@ def piedmont_days(points):
         save(path, json.dumps(days).encode())
 
 
+def arpae_particles():
+    """Arpae's daily PM10 and PM2.5 of January to June 2026, for the test year only.
+
+    The EEA has no PM2.5 of Emilia-Romagna for those months yet (the student's idea, 2026-12-20).
+    """
+    assert TEST, "only for the test year"
+    query = "where=inquinante%20in%20('pm10','pm25')%20and%20data%3E=date'2026-01-01'"
+    query += f"%20and%20data%3C=date'{PERIOD['to']}'"
+    url = f"{ARPAE_DATA}aria-indicatori-giornalieri-di-qualita-dell-aria/exports/json?{query}"
+    save(RAW / "arpae" / "particles-2026.json", read_url(url, timeout=300))
+
+
 if __name__ == "__main__":
-    sources = [piedmont, istat, emilia, eea, stations, weather, strikes, strike_details,
+    sources = [piedmont, istat, emilia, eea, arpae_particles, stations, weather, strikes, strike_details,
                measured_emilia, measured_piedmont]
     {source.__name__: source for source in sources}[sys.argv[1]]()

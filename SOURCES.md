@@ -126,7 +126,8 @@ licenses as the training data, listed above:
 
 | What | Source | Note |
 | --- | --- | --- |
-| PM10, PM2.5 and NO₂ | European Environment Agency, the same download service | July to December 2025 verified (E1a); January to June 2026 not verified yet (E2a), without PM2.5 for 24 stations of Emilia-Romagna |
+| PM10, PM2.5 and NO₂ | European Environment Agency, the same download service | July to December 2025 verified (E1a); January to June 2026 not verified yet (E2a), without PM2.5 for the 24 stations of Emilia-Romagna |
+| PM2.5 of 24 stations and PM10 of one, January to June 2026 | Arpae Emilia-Romagna, "Aria - Indicatori Giornalieri di Qualità dell'Aria": https://dati.arpae.it/explore/dataset/aria-indicatori-giornalieri-di-qualita-dell-aria/ | CC BY 4.0; used where the EEA has nothing yet. Also July and November 2026, only to check that the two sources agree |
 | Hourly ERA5 weather at the 90 stations | Open-Meteo Historical Weather API | No hour missing |
 | Measured weather | Arpae Emilia-Romagna and Arpa Piemonte open data | The weather stations paired in training |
 | Days with restrictions | Arpae's 77 bulletins of the season 2025-26; Piedmont's record was already downloaded | One bulletin has no dates and all its circles are green; the others cover its days |
