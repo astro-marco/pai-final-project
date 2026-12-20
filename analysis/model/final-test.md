@@ -1,0 +1,68 @@
+# The final test
+
+What is computed on the locked test set, opened once. Part of the plan: the index is in [MODEL.md](../MODEL.md).
+
+## The final test (on the locked test set, opened once)
+
+Piedmont's rule for switching the measures on changed on 2025-09-26 (see
+["Weather variables"](data.md), checks), so in the test winter "measures on" means milder
+smog than in training. The writeup says so next to the test's score.
+
+**The test checks the predictions, not *b*** (decided by the student on
+2026-12-19, before any fit; point B3 of the review). The writeup says it in
+one sentence: "The test checks the predictions and the calibration, not the
+effect of the restrictions." Only about 7% of the rows have a restriction, so
+a *b* wrong by 3 points would change the mean score per row by only about
+0.00015 (an approximation), and a model with a wrong *b* can pass the test.
+Not chosen: also scoring the model with and without *b* on the locked test
+set (one winter instead of four gives a range about twice as wide, the bias
+from the forecasts stays, and Piedmont's rule changed that winter); nothing
+more.
+
+Decided by the student on 2026-12-09. For each of the three models:
+
+1. **Score on new data.** The mean score per row on the locked test set
+   (2025-26), next to the mean score per row on the training data. If they are
+   close, the model works on a winter it has never seen.
+2. **Comparison with a reference model** (the student's design): a simpler
+   model with only the station baseline *a(s)*, the past days (the version
+   that won the contest), daily temperature, daily rain (mm per day) and the
+   restriction *P*. No calendar, no wind, no boundary layer, no humidity, no
+   pressure. Both models are scored on the same test rows. The difference
+   shows how much the less obvious weather variables and the calendar add.
+   Rain may act two ways at once (it washes particles out, but more people
+   drive when it rains); the model only sees the net effect.
+3. **Calibration at the daily thresholds set by different bodies** (the
+   student's "extended option 2"). For each threshold, the model gives each
+   day a chance of going over it; days are grouped by that chance and
+   compared with how often the threshold was really passed. The calibration
+   number is the course's **average gap**. How it is computed (decided by
+   the student on 2026-12-10):
+   - the chance of going over a threshold *T* is 1 minus the Normal's chance
+     of being below log₁₀ *T*, with the day's expected value and its *σ*;
+   - all days of the test year are used, summer included, in 10 groups of
+     predicted chance (0–10%, 10–20%, up to 90–100%);
+   - in each group, the gap is the distance between the mean predicted
+     chance and the share of days that really went over;
+   - the average gap is the plain mean of the groups' gaps: every group
+     counts the same, so the many days when the model is almost sure do not
+     hide the others. A group with fewer than 100 rows joins its neighbour;
+   - the writeup also gives, in one line, the same number for October to
+     March and for April to September.
+
+   The course files and book do not define the average gap. If the lectures
+   define it differently, we use the lectures' definition.
+
+| Pollutant | Daily threshold | Set by |
+| --- | --- | --- |
+| PM10 | 50 µg/m³ | EU limit today (Directive 2008/50/EC, applied in Italy), also the level behind the regional traffic-light systems |
+| PM10 | 45 µg/m³ | EU limit from 2030 (Directive 2024/2881) and WHO 2021 guideline |
+| PM2.5 | 25 µg/m³ | EU limit from 2030 (no daily EU limit today) |
+| PM2.5 | 15 µg/m³ | WHO 2021 guideline |
+| NO₂ | 50 µg/m³ | EU limit from 2030 (no daily EU limit today) |
+| NO₂ | 25 µg/m³ | WHO 2021 guideline |
+
+Sources for the thresholds: EEA, "Benchmark analysis against the standards in
+the revised directive (EU) 2024/2881",
+https://www.eea.europa.eu/en/analysis/publications/air-quality-status-report-2025/benchmark-analysis-against-the-standards-in-the-revised-directive-eu-2024-2881
+(checked on 2026-12-09).
